@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conduit Bimetallic — Level 1 · Phase 1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <!-- Top Industrial HUD Bar -->
+    <header class="hud-header" aria-label="Game Heads-Up Display">
+      <div class="hud-brand">
+        <div class="brand-badge">G1715</div>
+        <div class="brand-titles">
+          <h1 id="hudGameTitle" class="game-title">CONDUIT BIMETALLIC</h1>
+          <div class="level-badges">
+            <span id="hudLevel" class="badge badge-level">LEVEL 1</span>
+            <span id="hudPhase" class="badge badge-phase">PHASE 1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Telemetry Readouts -->
+      <div class="hud-telemetry">
+        <div class="telemetry-card meter-card">
+          <div class="telemetry-label-row">
+            <span class="telemetry-label">TEMPERATURE METER</span>
+            <span id="hudCurrentTemp" class="telemetry-value temp-cool">24.0°C</span>
+          </div>
+          <div class="temp-meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="120" aria-valuenow="24">
+            <div class="temp-target-zone" title="Target Zone: 73°C - 77°C"></div>
+            <div id="hudTempFill" class="temp-meter-fill" style="width: 20%;"></div>
+            <div class="temp-target-pin" title="Required: 75°C"></div>
+          </div>
+        </div>
+
+        <div class="telemetry-card compact-card">
+          <span class="telemetry-label">TARGET TEMP</span>
+          <span id="hudTargetTemp" class="telemetry-value target-accent">75°C</span>
+          <span class="telemetry-sub">Range 73–77°C</span>
+        </div>
+
+        <div class="telemetry-card compact-card">
+          <span class="telemetry-label">STRIP ANGLE</span>
+          <span id="hudStripAngle" class="telemetry-value angle-accent">0.0°</span>
+          <span class="telemetry-sub">Bend A / D</span>
+        </div>
+
+        <div class="telemetry-card status-card">
+          <span class="telemetry-label">CIRCUIT STATUS</span>
+          <div class="status-pill-wrap">
+            <span id="hudCircuitDot" class="status-dot status-locked"></span>
+            <span id="hudCircuitStatus" class="telemetry-value status-text-locked">LOCKED</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Menu Action Buttons -->
+      <nav class="hud-actions" aria-label="Game Menu Controls">
+        <button id="btnSoundHud" class="btn btn-hud" type="button" title="Toggle Sound">Sound: ON</button>
+        <button id="btnHowToHud" class="btn btn-hud" type="button" title="How to Play">How to Play</button>
+        <button id="btnRestartHud" class="btn btn-hud btn-warn" type="button" title="Restart Phase">Restart</button>
+        <button id="btnPauseHud" class="btn btn-hud btn-primary" type="button" title="Pause Game (ESC)">Pause</button>
+      </nav>
+    </header>
+
+    <!-- Main Game Stage -->
+    <main class="stage-container">
+      <div class="canvas-wrapper">
+        <canvas id="gameCanvas" width="1200" height="600" aria-label="Conduit Bimetallic Substation Canvas"></canvas>
+
+        <!-- Tutorial Instruction Panel -->
+        <aside id="tutorialPanel" class="tutorial-panel" aria-live="polite">
+          <div class="tutorial-header">
+            <span class="tutorial-tag">INSTRUCTIONS · TUTORIAL</span>
+            <span id="tutorialStepCounter" class="tutorial-step">1 / 6</span>
+          </div>
+          <p id="tutorialMessage" class="tutorial-message">Welcome to Conduit Bimetallic!</p>
+          <div class="tutorial-footer">
+            <div id="tutorialDots" class="tutorial-dots" aria-hidden="true"></div>
+            <button id="btnTutorialNext" class="btn btn-next" type="button">NEXT</button>
+          </div>
+        </aside>
+
+        <!-- Dynamic Circuit Alert / Station Inspection Banner -->
+        <div id="alertBanner" class="alert-banner hidden" role="status" aria-live="assertive">
+          <span id="alertBannerText"></span>
+        </div>
+
+        <!-- Station Interaction Readout Popover -->
+        <div id="interactToast" class="interact-toast hidden" role="status">
+          <div class="interact-toast-title" id="interactToastTitle">SUBSTATION SCAN</div>
+          <div class="interact-toast-body" id="interactToastBody"></div>
+        </div>
+
+        <!-- Start Menu Overlay -->
+        <section id="overlayStart" class="game-overlay active" aria-label="Start Menu">
+          <div class="modal-card start-card">
+            <div class="modal-eyebrow">SUBSTATION SECTOR 01 · LEVEL 1 · PHASE 1</div>
+            <h2 class="modal-title neon-title">CONDUIT BIMETALLIC</h2>
+            <p class="modal-subtitle">
+              Calibrate the bimetallic thermal strip inside the high-voltage substation, match the plasma conduit to <strong>75°C</strong>, and engage the circuit latch.
+            </p>
+            <div class="modal-actions-stack">
+              <button id="btnStartGame" class="btn btn-cta" type="button">Start Game</button>
+              <button id="btnHowToStart" class="btn btn-secondary" type="button">How to Play</button>
+              <button id="btnSoundStart" class="btn btn-secondary" type="button">Sound: ON</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pause Menu Overlay -->
+        <section id="overlayPause" class="game-overlay" aria-label="Pause Menu">
+          <div class="modal-card">
+            <div class="modal-eyebrow">SYSTEM STANDBY</div>
+            <h2 class="modal-title">GAME PAUSED</h2>
+            <p class="modal-subtitle">Press <strong>ESC</strong> or click Resume to return to Substation Sector 01.</p>
+            <div class="modal-actions-stack">
+              <button id="btnResumeGame" class="btn btn-cta" type="button">Resume</button>
+              <button id="btnHowToPause" class="btn btn-secondary" type="button">How to Play</button>
+              <button id="btnSoundPause" class="btn btn-secondary" type="button">Sound: ON</button>
+              <button id="btnRestartPause" class="btn btn-warn" type="button">Restart</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- How to Play Overlay -->
+        <section id="overlayHowTo" class="game-overlay" aria-label="How to Play">
+          <div class="modal-card howto-card">
+            <div class="modal-eyebrow">OPERATING MANUAL · PHASE 1</div>
+            <h2 class="modal-title">HOW TO PLAY</h2>
+            <div class="howto-grid">
+              <div class="howto-block">
+                <h3>1. Substation Objective</h3>
+                <p>Regulate the plasma conduit thermal flow using the bimetallic strip until the circuit latch locks onto the safe activation window of <strong>73°C–77°C</strong> (target <strong>75°C</strong>).</p>
+              </div>
+              <div class="howto-block">
+                <h3>2. Bimetallic Physics</h3>
+                <p>Press <strong>D</strong> to bend the dual-metal strip closer to the plasma coil (temperature rises). Press <strong>A</strong> to retract and cool it down.</p>
+              </div>
+              <div class="howto-block">
+                <h3>3. Controls</h3>
+                <ul class="howto-list">
+                  <li><kbd>←</kbd> / <kbd>→</kbd> — Move technician left &amp; right</li>
+                  <li><kbd>A</kbd> / <kbd>D</kbd> — Bend bimetallic strip angle</li>
+                  <li><kbd>SPACE</kbd> — Activate circuit latch</li>
+                  <li><kbd>E</kbd> — Interact / scan nearby station</li>
+                  <li><kbd>ESC</kbd> — Pause / resume game</li>
+                </ul>
+              </div>
+              <div class="howto-block">
+                <h3>4. Latch Activation</h3>
+                <p>When the indicator turns <span class="text-green">GREEN</span> and reads <strong>TEMPERATURE MATCHED</strong>, press <kbd>SPACE</kbd> to complete Phase 1.</p>
+              </div>
+            </div>
+            <div class="modal-actions-row">
+              <button id="btnCloseHowTo" class="btn btn-cta" type="button">Back</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Phase 1 Completion Overlay -->
+        <section id="overlayComplete" class="game-overlay" aria-label="Phase 1 Completed">
+          <div class="modal-card complete-card">
+            <div class="modal-eyebrow text-green">CIRCUIT ONLINE · SUBSTATION STABILIZED</div>
+            <h2 class="modal-title complete-title">PHASE 1 COMPLETED</h2>
+            <p class="modal-subtitle">Plasma conduit synchronized and circuit latch engaged cleanly.</p>
+            <div class="score-panel">
+              <div class="score-row">
+                <span>Thermal Precision Bonus</span>
+                <span id="scorePrecision">+0</span>
+              </div>
+              <div class="score-row">
+                <span>Substation Inspection Bonus</span>
+                <span id="scoreInspect">+0</span>
+              </div>
+              <div class="score-row">
+                <span>Time Efficiency Bonus</span>
+                <span id="scoreTime">+0</span>
+              </div>
+              <div class="score-divider"></div>
+              <div class="score-row score-total-row">
+                <span>TOTAL SCORE</span>
+                <span id="scoreTotal" class="score-total-value">0</span>
+              </div>
+            </div>
+            <div class="modal-actions-row">
+              <button id="btnRestartComplete" class="btn btn-secondary" type="button">Restart</button>
+              <button id="btnContinuePhase2" class="btn btn-cta btn-success" type="button">CONTINUE</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Phase 2 Placeholder Overlay -->
+        <section id="overlayPhase2" class="game-overlay" aria-label="Phase 2 Placeholder">
+          <div class="modal-card phase2-card">
+            <div class="modal-eyebrow">LEVEL 1 · PHASE 2</div>
+            <h2 class="modal-title neon-title">Phase 2 Coming Next</h2>
+            <p class="modal-subtitle">
+              Phase 2 will expand the substation grid with dual thermal feedback and dynamic load shifts.
+              Your Phase 1 score (<strong id="phase2CarryScore">0</strong>) has been recorded in the level state.
+            </p>
+            <div class="modal-actions-row">
+              <button id="btnReplayFromPhase2" class="btn btn-secondary" type="button">Replay Phase 1</button>
+              <button id="btnMenuFromPhase2" class="btn btn-cta" type="button">Main Menu</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- On-Screen Controls Legend Bar -->
+      <footer class="controls-bar" aria-label="Player Controls">
+        <div class="control-chip"><kbd>←</kbd><kbd>→</kbd><span>Move Player</span></div>
+        <div class="control-chip"><kbd>A</kbd><kbd>D</kbd><span>Adjust Bimetallic Strip</span></div>
+        <div class="control-chip"><kbd>SPACE</kbd><span>Activate Circuit Latch</span></div>
+        <div class="control-chip"><kbd>E</kbd><span>Interact</span></div>
+        <div class="control-chip"><kbd>ESC</kbd><span>Pause</span></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

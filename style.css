@@ -1,0 +1,797 @@
+/* ==========================================================================
+   Conduit Bimetallic — Industrial Neon Substation Stylesheet
+   ========================================================================== */
+
+:root {
+  --bg-deep: #060911;
+  --bg-panel: #0c1320;
+  --bg-card: #121c2e;
+  --border-steel: #243652;
+  --border-glow: rgba(0, 229, 255, 0.35);
+
+  --neon-blue: #00e5ff;
+  --neon-orange: #ff7b00;
+  --neon-yellow: #ffd500;
+  --neon-green: #00ff88;
+  --neon-red: #ff3b5c;
+
+  --text-main: #e8f1ff;
+  --text-muted: #8ea5c8;
+  --font-sans: "Segoe UI", "Roboto", "Helvetica Neue", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background: radial-gradient(circle at 50% 10%, #101b2e 0%, var(--bg-deep) 75%);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  user-select: none;
+}
+
+.app-shell {
+  min-height: 100vh;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 12px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   Top HUD Header
+   -------------------------------------------------------------------------- */
+.hud-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, rgba(18, 28, 46, 0.96), rgba(10, 16, 28, 0.96));
+  border: 1px solid var(--border-steel);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-badge {
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(255, 123, 0, 0.22));
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  color: var(--neon-blue);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.game-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-main);
+  text-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+}
+
+.level-badges {
+  display: flex;
+  gap: 6px;
+}
+
+.badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.06em;
+}
+
+.badge-level {
+  background: rgba(0, 229, 255, 0.14);
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  color: var(--neon-blue);
+}
+
+.badge-phase {
+  background: rgba(255, 123, 0, 0.16);
+  border: 1px solid rgba(255, 123, 0, 0.45);
+  color: var(--neon-orange);
+}
+
+/* Telemetry Strip */
+.hud-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.telemetry-card {
+  background: rgba(7, 11, 19, 0.85);
+  border: 1px solid var(--border-steel);
+  border-radius: 9px;
+  padding: 6px 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+
+.meter-card {
+  min-width: 215px;
+}
+
+.compact-card {
+  min-width: 104px;
+}
+
+.status-card {
+  min-width: 175px;
+}
+
+.telemetry-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.telemetry-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--text-muted);
+}
+
+.telemetry-value {
+  font-family: var(--font-mono);
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.telemetry-sub {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.target-accent {
+  color: var(--neon-yellow);
+}
+
+.angle-accent {
+  color: var(--neon-blue);
+}
+
+.temp-cool {
+  color: var(--neon-blue);
+}
+
+.temp-warm {
+  color: var(--neon-orange);
+}
+
+.temp-match {
+  color: var(--neon-green);
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.temp-over {
+  color: var(--neon-red);
+}
+
+/* Temperature Progress Bar */
+.temp-meter-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: #0c1422;
+  border: 1px solid #263954;
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+/* 73°C to 77°C on a 0–120°C scale = 60.83% to 64.17% */
+.temp-target-zone {
+  position: absolute;
+  left: 60.8%;
+  width: 3.4%;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 255, 136, 0.35);
+  border-left: 1px solid var(--neon-green);
+  border-right: 1px solid var(--neon-green);
+  z-index: 2;
+}
+
+.temp-target-pin {
+  position: absolute;
+  left: 62.5%;
+  top: -1px;
+  bottom: -1px;
+  width: 2px;
+  background: var(--neon-yellow);
+  box-shadow: 0 0 6px var(--neon-yellow);
+  z-index: 3;
+}
+
+.temp-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-orange) 70%, var(--neon-red));
+  transition: width 0.08s linear;
+}
+
+/* Status Pill */
+.status-pill-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-locked {
+  background: var(--neon-orange);
+  box-shadow: 0 0 8px var(--neon-orange);
+}
+
+.status-matched {
+  background: var(--neon-green);
+  box-shadow: 0 0 12px var(--neon-green);
+}
+
+.status-error {
+  background: var(--neon-red);
+  box-shadow: 0 0 12px var(--neon-red);
+}
+
+.status-text-locked {
+  color: var(--neon-orange);
+  font-size: 0.84rem;
+}
+
+.status-text-matched {
+  color: var(--neon-green);
+  font-size: 0.8rem;
+}
+
+.status-text-error {
+  color: var(--neon-red);
+  font-size: 0.78rem;
+}
+
+/* HUD Action Buttons */
+.hud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--border-steel);
+  border-radius: 8px;
+  background: #142036;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-hud {
+  padding: 7px 11px;
+  font-size: 0.78rem;
+}
+
+.btn-primary {
+  background: rgba(0, 229, 255, 0.16);
+  border-color: rgba(0, 229, 255, 0.5);
+  color: var(--neon-blue);
+}
+
+.btn-warn {
+  background: rgba(255, 123, 0, 0.16);
+  border-color: rgba(255, 123, 0, 0.5);
+  color: #ffb067;
+}
+
+.btn-warn:hover {
+  border-color: var(--neon-orange);
+  box-shadow: 0 0 12px rgba(255, 123, 0, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   Stage & Canvas Wrapper
+   -------------------------------------------------------------------------- */
+.stage-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+}
+
+.canvas-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  max-height: 640px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-steel);
+  background: #05080f;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 229, 255, 0.08);
+}
+
+#gameCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Tutorial Instructions Card (Top-Left of Stage)
+   -------------------------------------------------------------------------- */
+.tutorial-panel {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: min(370px, calc(100% - 28px));
+  padding: 12px 14px;
+  border-radius: 11px;
+  background: rgba(8, 14, 24, 0.9);
+  border: 1px solid rgba(0, 229, 255, 0.42);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  z-index: 5;
+}
+
+.tutorial-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.tutorial-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--neon-yellow);
+}
+
+.tutorial-step {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--neon-blue);
+  background: rgba(0, 229, 255, 0.14);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.tutorial-message {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-main);
+  min-height: 2.6em;
+}
+
+.tutorial-footer {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.tutorial-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.tutorial-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #273b59;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.tutorial-dot.active {
+  background: var(--neon-blue);
+  box-shadow: 0 0 8px var(--neon-blue);
+  transform: scale(1.15);
+}
+
+.tutorial-dot.completed {
+  background: var(--neon-green);
+}
+
+.btn-next {
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  background: linear-gradient(135deg, #00c6e0, #0088cc);
+  border-color: var(--neon-blue);
+  color: #03111c;
+}
+
+.btn-next:hover {
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   Dynamic Alert Banner & Interact Toast
+   -------------------------------------------------------------------------- */
+.alert-banner {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 9px 16px;
+  border-radius: 9px;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  z-index: 6;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.alert-banner.hidden {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.alert-banner.match {
+  background: rgba(0, 42, 26, 0.92);
+  border: 1px solid var(--neon-green);
+  color: var(--neon-green);
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.35);
+}
+
+.alert-banner.error {
+  background: rgba(52, 10, 20, 0.94);
+  border: 1px solid var(--neon-red);
+  color: #ff7b93;
+  box-shadow: 0 0 20px rgba(255, 59, 92, 0.4);
+}
+
+.interact-toast {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 280px;
+  max-width: 520px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(9, 16, 28, 0.94);
+  border: 1px solid rgba(255, 213, 0, 0.55);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.6);
+  z-index: 6;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.interact-toast.hidden {
+  opacity: 0;
+}
+
+.interact-toast-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--neon-yellow);
+  margin-bottom: 3px;
+}
+
+.interact-toast-body {
+  font-size: 0.86rem;
+  color: var(--text-main);
+}
+
+/* --------------------------------------------------------------------------
+   Modal Overlays (Start, Pause, How to Play, Complete, Phase 2)
+   -------------------------------------------------------------------------- */
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(4, 7, 13, 0.8);
+  backdrop-filter: blur(6px);
+  z-index: 20;
+}
+
+.game-overlay.active {
+  display: flex;
+}
+
+.modal-card {
+  width: min(500px, 100%);
+  padding: 26px 28px;
+  border-radius: 14px;
+  background: linear-gradient(165deg, #111b2e 0%, #09101d 100%);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75), 0 0 32px rgba(0, 229, 255, 0.12);
+  text-align: center;
+}
+
+.howto-card {
+  width: min(680px, 100%);
+  text-align: left;
+}
+
+.modal-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--neon-orange);
+  margin-bottom: 8px;
+}
+
+.modal-title {
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.neon-title {
+  color: var(--neon-blue);
+  text-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+}
+
+.complete-title {
+  color: var(--neon-green);
+  text-shadow: 0 0 18px rgba(0, 255, 136, 0.45);
+}
+
+.modal-subtitle {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.modal-actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-actions-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.btn-cta {
+  padding: 12px 24px;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  background: linear-gradient(135deg, #00d9f5, #0084d6);
+  border-color: var(--neon-blue);
+  color: #04121f;
+}
+
+.btn-cta:hover {
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.45);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #00ff88, #00b86b);
+  border-color: var(--neon-green);
+  color: #031d12;
+}
+
+.btn-success:hover {
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.45);
+}
+
+.btn-secondary {
+  padding: 11px 20px;
+  font-size: 0.9rem;
+  background: #142238;
+  border-color: #2d4466;
+}
+
+/* How to Play Grid */
+.howto-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.howto-block {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(7, 12, 22, 0.78);
+  border: 1px solid #22344f;
+}
+
+.howto-block h3 {
+  font-size: 0.85rem;
+  color: var(--neon-yellow);
+  margin-bottom: 6px;
+}
+
+.howto-block p,
+.howto-list {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+}
+
+.howto-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Score Breakdown */
+.score-panel {
+  background: rgba(6, 11, 19, 0.85);
+  border: 1px solid #243958;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.score-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.score-row span:last-child {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.score-divider {
+  height: 1px;
+  background: #223552;
+  margin: 2px 0;
+}
+
+.score-total-row {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.score-total-value {
+  color: var(--neon-yellow) !important;
+  font-size: 1.2rem;
+}
+
+.text-green {
+  color: var(--neon-green);
+}
+
+/* --------------------------------------------------------------------------
+   Bottom Controls Legend Bar
+   -------------------------------------------------------------------------- */
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  background: rgba(11, 18, 31, 0.95);
+  border: 1px solid var(--border-steel);
+  border-radius: 10px;
+}
+
+.control-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+kbd {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: #17263f;
+  border: 1px solid #35517a;
+  color: var(--neon-blue);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .hud-header {
+    justify-content: center;
+  }
+
+  .canvas-wrapper {
+    aspect-ratio: 16 / 10;
+  }
+
+  .tutorial-panel {
+    width: min(310px, calc(100% - 20px));
+    padding: 9px 11px;
+  }
+
+  .tutorial-message {
+    font-size: 0.84rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .howto-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .meter-card {
+    min-width: 170px;
+  }
+
+  .modal-card {
+    padding: 18px;
+  }
+}

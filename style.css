@@ -95,8 +95,16 @@ body {
   text-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
 }
 
+.badge-subtitle.hidden,
+.telemetry-card.hidden,
+.controls-group.hidden {
+  display: none;
+}
+
 .level-badges {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
 }
 
@@ -119,6 +127,12 @@ body {
   background: rgba(255, 123, 0, 0.16);
   border: 1px solid rgba(255, 123, 0, 0.45);
   color: var(--neon-orange);
+}
+
+.badge-subtitle {
+  background: rgba(255, 213, 0, 0.12);
+  border: 1px solid rgba(255, 213, 0, 0.38);
+  color: var(--neon-yellow);
 }
 
 /* Telemetry Strip */
@@ -148,6 +162,27 @@ body {
 
 .compact-card {
   min-width: 104px;
+}
+
+.progress-card {
+  min-width: 150px;
+}
+
+.progress-track {
+  position: relative;
+  height: 9px;
+  border-radius: 999px;
+  background: #0c1422;
+  border: 1px solid #263954;
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
+  transition: width 0.1s linear;
 }
 
 .status-card {
@@ -644,6 +679,16 @@ body {
   border-color: #2d4466;
 }
 
+.btn-phase2-entry {
+  border-color: rgba(255, 123, 0, 0.55);
+  color: #ffc388;
+}
+
+.btn-phase2-entry:hover {
+  border-color: var(--neon-orange);
+  box-shadow: 0 0 14px rgba(255, 123, 0, 0.35);
+}
+
 /* How to Play Grid */
 .howto-grid {
   display: grid;
@@ -737,6 +782,14 @@ body {
   background: rgba(11, 18, 31, 0.95);
   border: 1px solid var(--border-steel);
   border-radius: 10px;
+}
+
+.controls-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
 }
 
 .control-chip {

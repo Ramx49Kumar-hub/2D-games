@@ -17,6 +17,7 @@
           <div class="level-badges">
             <span id="hudLevel" class="badge badge-level">LEVEL 1</span>
             <span id="hudPhase" class="badge badge-phase">PHASE 1</span>
+            <span id="hudPhaseSubtitle" class="badge badge-subtitle hidden">Phase 2: Basic Bimetallic Bending</span>
           </div>
         </div>
       </div>
@@ -28,27 +29,37 @@
             <span class="telemetry-label">TEMPERATURE METER</span>
             <span id="hudCurrentTemp" class="telemetry-value temp-cool">24.0°C</span>
           </div>
-          <div class="temp-meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="120" aria-valuenow="24">
-            <div class="temp-target-zone" title="Target Zone: 73°C - 77°C"></div>
+          <div id="hudTempTrack" class="temp-meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="120" aria-valuenow="24">
+            <div id="hudTempTargetZone" class="temp-target-zone" title="Target Zone: 73°C - 77°C"></div>
             <div id="hudTempFill" class="temp-meter-fill" style="width: 20%;"></div>
-            <div class="temp-target-pin" title="Required: 75°C"></div>
+            <div id="hudTempTargetPin" class="temp-target-pin" title="Required: 75°C"></div>
           </div>
         </div>
 
         <div class="telemetry-card compact-card">
-          <span class="telemetry-label">TARGET TEMP</span>
+          <span id="hudTargetLabel" class="telemetry-label">TARGET TEMP</span>
           <span id="hudTargetTemp" class="telemetry-value target-accent">75°C</span>
-          <span class="telemetry-sub">Range 73–77°C</span>
+          <span id="hudTargetSub" class="telemetry-sub">Range 73–77°C</span>
         </div>
 
         <div class="telemetry-card compact-card">
-          <span class="telemetry-label">STRIP ANGLE</span>
+          <span id="hudAngleLabel" class="telemetry-label">STRIP ANGLE</span>
           <span id="hudStripAngle" class="telemetry-value angle-accent">0.0°</span>
-          <span class="telemetry-sub">Bend A / D</span>
+          <span id="hudAngleSub" class="telemetry-sub">Bend A / D</span>
+        </div>
+
+        <div id="hudProgressCard" class="telemetry-card progress-card hidden">
+          <div class="telemetry-label-row">
+            <span class="telemetry-label">PROGRESS</span>
+            <span id="hudProgressValue" class="telemetry-value angle-accent">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="hudProgressFill" class="progress-fill" style="width: 0%;"></div>
+          </div>
         </div>
 
         <div class="telemetry-card status-card">
-          <span class="telemetry-label">CIRCUIT STATUS</span>
+          <span id="hudStatusLabel" class="telemetry-label">CIRCUIT STATUS</span>
           <div class="status-pill-wrap">
             <span id="hudCircuitDot" class="status-dot status-locked"></span>
             <span id="hudCircuitStatus" class="telemetry-value status-text-locked">LOCKED</span>
@@ -61,6 +72,7 @@
         <button id="btnSoundHud" class="btn btn-hud" type="button" title="Toggle Sound">Sound: ON</button>
         <button id="btnHowToHud" class="btn btn-hud" type="button" title="How to Play">How to Play</button>
         <button id="btnRestartHud" class="btn btn-hud btn-warn" type="button" title="Restart Phase">Restart</button>
+        <button id="btnMainMenuHud" class="btn btn-hud" type="button" title="Return to Main Menu">Main Menu</button>
         <button id="btnPauseHud" class="btn btn-hud btn-primary" type="button" title="Pause Game (ESC)">Pause</button>
       </nav>
     </header>
@@ -103,7 +115,8 @@
               Calibrate the bimetallic thermal strip inside the high-voltage substation, match the plasma conduit to <strong>75°C</strong>, and engage the circuit latch.
             </p>
             <div class="modal-actions-stack">
-              <button id="btnStartGame" class="btn btn-cta" type="button">Start Game</button>
+              <button id="btnStartGame" class="btn btn-cta" type="button">Start Phase 1</button>
+              <button id="btnStartPhase2" class="btn btn-secondary btn-phase2-entry" type="button">Play Phase 2: Basic Bimetallic Bending</button>
               <button id="btnHowToStart" class="btn btn-secondary" type="button">How to Play</button>
               <button id="btnSoundStart" class="btn btn-secondary" type="button">Sound: ON</button>
             </div>
@@ -121,6 +134,7 @@
               <button id="btnHowToPause" class="btn btn-secondary" type="button">How to Play</button>
               <button id="btnSoundPause" class="btn btn-secondary" type="button">Sound: ON</button>
               <button id="btnRestartPause" class="btn btn-warn" type="button">Restart</button>
+              <button id="btnMainMenuPause" class="btn btn-secondary" type="button">Main Menu</button>
             </div>
           </div>
         </section>
@@ -128,30 +142,28 @@
         <!-- How to Play Overlay -->
         <section id="overlayHowTo" class="game-overlay" aria-label="How to Play">
           <div class="modal-card howto-card">
-            <div class="modal-eyebrow">OPERATING MANUAL · PHASE 1</div>
+            <div id="howToEyebrow" class="modal-eyebrow">OPERATING MANUAL · LEVEL 1</div>
             <h2 class="modal-title">HOW TO PLAY</h2>
             <div class="howto-grid">
               <div class="howto-block">
-                <h3>1. Substation Objective</h3>
-                <p>Regulate the plasma conduit thermal flow using the bimetallic strip until the circuit latch locks onto the safe activation window of <strong>73°C–77°C</strong> (target <strong>75°C</strong>).</p>
+                <h3>Phase 1: Substation Intro</h3>
+                <p>Use <kbd>←</kbd>/<kbd>→</kbd> to move, <kbd>A</kbd>/<kbd>D</kbd> to bend the strip until <strong>73°C–77°C</strong>, <kbd>E</kbd> to scan, and <kbd>SPACE</kbd> to activate the circuit latch.</p>
               </div>
               <div class="howto-block">
-                <h3>2. Bimetallic Physics</h3>
-                <p>Press <strong>D</strong> to bend the dual-metal strip closer to the plasma coil (temperature rises). Press <strong>A</strong> to retract and cool it down.</p>
+                <h3>Phase 2: Bimetallic Bending</h3>
+                <p>Heating (<kbd>↑</kbd>) bends the copper/invar strip right; cooling (<kbd>↓</kbd>) bends it left. Smoothly align the strip with the <strong>30.0°</strong> target marker and press <kbd>SPACE</kbd> to verify.</p>
               </div>
               <div class="howto-block">
-                <h3>3. Controls</h3>
+                <h3>Controls Overview</h3>
                 <ul class="howto-list">
-                  <li><kbd>←</kbd> / <kbd>→</kbd> — Move technician left &amp; right</li>
-                  <li><kbd>A</kbd> / <kbd>D</kbd> — Bend bimetallic strip angle</li>
-                  <li><kbd>SPACE</kbd> — Activate circuit latch</li>
-                  <li><kbd>E</kbd> — Interact / scan nearby station</li>
-                  <li><kbd>ESC</kbd> — Pause / resume game</li>
+                  <li><strong>Phase 1:</strong> <kbd>←</kbd>/<kbd>→</kbd> Move · <kbd>A</kbd>/<kbd>D</kbd> Bend · <kbd>E</kbd> Inspect · <kbd>SPACE</kbd> Latch</li>
+                  <li><strong>Phase 2:</strong> <kbd>↑</kbd>/<kbd>↓</kbd> Adjust Temp · <kbd>SPACE</kbd> Check Position</li>
+                  <li><strong>Global:</strong> <kbd>ESC</kbd> Pause / Resume</li>
                 </ul>
               </div>
               <div class="howto-block">
-                <h3>4. Latch Activation</h3>
-                <p>When the indicator turns <span class="text-green">GREEN</span> and reads <strong>TEMPERATURE MATCHED</strong>, press <kbd>SPACE</kbd> to complete Phase 1.</p>
+                <h3>Completion &amp; Unlock</h3>
+                <p>When the indicator turns <span class="text-green">GREEN</span> (<strong>TEMPERATURE MATCHED</strong> in Phase 1 or <strong>SUCCESS</strong> in Phase 2), advance via <strong>CONTINUE</strong>.</p>
               </div>
             </div>
             <div class="modal-actions-row">
@@ -160,23 +172,23 @@
           </div>
         </section>
 
-        <!-- Phase 1 Completion Overlay -->
-        <section id="overlayComplete" class="game-overlay" aria-label="Phase 1 Completed">
+        <!-- Phase Completion Overlay (Shared across Phases) -->
+        <section id="overlayComplete" class="game-overlay" aria-label="Phase Completed">
           <div class="modal-card complete-card">
-            <div class="modal-eyebrow text-green">CIRCUIT ONLINE · SUBSTATION STABILIZED</div>
-            <h2 class="modal-title complete-title">PHASE 1 COMPLETED</h2>
-            <p class="modal-subtitle">Plasma conduit synchronized and circuit latch engaged cleanly.</p>
+            <div id="completeEyebrow" class="modal-eyebrow text-green">CIRCUIT ONLINE · SUBSTATION STABILIZED</div>
+            <h2 id="completeTitle" class="modal-title complete-title">PHASE 1 COMPLETED</h2>
+            <p id="completeSubtitle" class="modal-subtitle">Plasma conduit synchronized and circuit latch engaged cleanly.</p>
             <div class="score-panel">
               <div class="score-row">
-                <span>Thermal Precision Bonus</span>
+                <span id="scorePrecisionLabel">Thermal Precision Bonus</span>
                 <span id="scorePrecision">+0</span>
               </div>
               <div class="score-row">
-                <span>Substation Inspection Bonus</span>
+                <span id="scoreInspectLabel">Substation Inspection Bonus</span>
                 <span id="scoreInspect">+0</span>
               </div>
               <div class="score-row">
-                <span>Time Efficiency Bonus</span>
+                <span id="scoreTimeLabel">Time Efficiency Bonus</span>
                 <span id="scoreTime">+0</span>
               </div>
               <div class="score-divider"></div>
@@ -187,23 +199,24 @@
             </div>
             <div class="modal-actions-row">
               <button id="btnRestartComplete" class="btn btn-secondary" type="button">Restart</button>
+              <button id="btnMainMenuComplete" class="btn btn-secondary" type="button">Main Menu</button>
               <button id="btnContinuePhase2" class="btn btn-cta btn-success" type="button">CONTINUE</button>
             </div>
           </div>
         </section>
 
-        <!-- Phase 2 Placeholder Overlay -->
-        <section id="overlayPhase2" class="game-overlay" aria-label="Phase 2 Placeholder">
+        <!-- Phase 3 Unlock Placeholder Overlay -->
+        <section id="overlayPhase3" class="game-overlay" aria-label="Phase 3 Placeholder">
           <div class="modal-card phase2-card">
-            <div class="modal-eyebrow">LEVEL 1 · PHASE 2</div>
-            <h2 class="modal-title neon-title">Phase 2 Coming Next</h2>
+            <div class="modal-eyebrow text-green">PHASE 3 UNLOCKED · LEVEL 1</div>
+            <h2 class="modal-title neon-title">Phase 3 Coming Next</h2>
             <p class="modal-subtitle">
-              Phase 2 will expand the substation grid with dual thermal feedback and dynamic load shifts.
-              Your Phase 1 score (<strong id="phase2CarryScore">0</strong>) has been recorded in the level state.
+              Phase 3 has been unlocked in the substation progression registry.
+              Your cumulative score (<strong id="phase3CarryScore">0</strong>) is saved and ready for future thermal circuit challenges.
             </p>
             <div class="modal-actions-row">
-              <button id="btnReplayFromPhase2" class="btn btn-secondary" type="button">Replay Phase 1</button>
-              <button id="btnMenuFromPhase2" class="btn btn-cta" type="button">Main Menu</button>
+              <button id="btnReplayFromPhase3" class="btn btn-secondary" type="button">Replay Phase 2</button>
+              <button id="btnMenuFromPhase3" class="btn btn-cta" type="button">Main Menu</button>
             </div>
           </div>
         </section>
@@ -211,11 +224,19 @@
 
       <!-- On-Screen Controls Legend Bar -->
       <footer class="controls-bar" aria-label="Player Controls">
-        <div class="control-chip"><kbd>←</kbd><kbd>→</kbd><span>Move Player</span></div>
-        <div class="control-chip"><kbd>A</kbd><kbd>D</kbd><span>Adjust Bimetallic Strip</span></div>
-        <div class="control-chip"><kbd>SPACE</kbd><span>Activate Circuit Latch</span></div>
-        <div class="control-chip"><kbd>E</kbd><span>Interact</span></div>
-        <div class="control-chip"><kbd>ESC</kbd><span>Pause</span></div>
+        <div id="controlsPhase1" class="controls-group">
+          <div class="control-chip"><kbd>←</kbd><kbd>→</kbd><span>Move Player</span></div>
+          <div class="control-chip"><kbd>A</kbd><kbd>D</kbd><span>Adjust Bimetallic Strip</span></div>
+          <div class="control-chip"><kbd>SPACE</kbd><span>Activate Circuit Latch</span></div>
+          <div class="control-chip"><kbd>E</kbd><span>Interact</span></div>
+          <div class="control-chip"><kbd>ESC</kbd><span>Pause</span></div>
+        </div>
+        <div id="controlsPhase2" class="controls-group hidden">
+          <div class="control-chip"><kbd>↑</kbd><span>Increase Temperature</span></div>
+          <div class="control-chip"><kbd>↓</kbd><span>Decrease Temperature</span></div>
+          <div class="control-chip"><kbd>SPACE</kbd><span>Check Strip Position</span></div>
+          <div class="control-chip"><kbd>ESC</kbd><span>Pause</span></div>
+        </div>
       </footer>
     </main>
   </div>

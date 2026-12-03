@@ -62,10 +62,119 @@
     "1-3": {
       level: 1,
       phase: 3,
-      name: "Phase 3 Coming Next",
+      name: "Heat Threshold Challenge",
+      subtitle: "Phase 3: Heat Threshold Challenge",
+      implemented: true,
+      unlocked: false,
+      startTemp: 25,
+      neutralTemp: 25,
+      minTemp: 10,
+      maxTemp: 135,
+      targetTemp: 100,
+      matchMinTemp: 98,
+      matchMaxTemp: 102,
+      anglePerDegC: 0.56, // 25°C -> 0°, 100°C -> 42.0°, 135°C -> 61.6°
+      tempAdjustSpeed: 24, // Smooth & responsive °C/s while holding UP or DOWN
+      minAngle: -8.4,
+      maxAngle: 61.6,
+      startAngle: 0
+    },
+    "1-4": {
+      level: 1,
+      phase: 4,
+      name: "First Circuit Challenge",
+      subtitle: "Phase 4: First Circuit Challenge",
+      implemented: true,
+      unlocked: false,
+      circuitA: {
+        startTemp: 25,
+        neutralTemp: 25,
+        minTemp: 10,
+        maxTemp: 115,
+        targetTemp: 75,
+        matchMinTemp: 73,
+        matchMaxTemp: 77,
+        anglePerDegC: 0.6, // 25°C -> 0°, 75°C -> 30.0°
+        tempAdjustSpeed: 22
+      },
+      circuitB: {
+        startTemp: 25,
+        neutralTemp: 25,
+        minTemp: 10,
+        maxTemp: 135,
+        targetTemp: 100,
+        matchMinTemp: 98,
+        matchMaxTemp: 102,
+        anglePerDegC: 0.52, // 25°C -> 0°, 100°C -> 39.0°
+        tempAdjustSpeed: 24
+      }
+    },
+    "1-5": {
+      level: 2,
+      phase: 5,
+      name: "Phase 5 Coming Next",
       subtitle: "",
       implemented: false,
       unlocked: false
+    },
+    "5-17": {
+      level: 5,
+      phase: 17,
+      name: "Final Training",
+      subtitle: "Phase 5 · Stage 17: Final Training",
+      implemented: true,
+      unlocked: false,
+      circuits: [{ name: "TRAINING BUS", targetTemp: 65, minTemp: 10, maxTemp: 120, matchMinTemp: 63, matchMaxTemp: 67 }],
+      requiredTokens: 1,
+      windStrength: 0,
+      surgeWindow: false
+    },
+    "5-18": {
+      level: 5,
+      phase: 18,
+      name: "Master Thermal Control",
+      subtitle: "Phase 5 · Stage 18: Master Thermal Control",
+      implemented: true,
+      unlocked: false,
+      circuits: [
+        { name: "NORTH BUS", targetTemp: 75, minTemp: 10, maxTemp: 120, matchMinTemp: 73, matchMaxTemp: 77 },
+        { name: "SOUTH BUS", targetTemp: 95, minTemp: 10, maxTemp: 125, matchMinTemp: 93, matchMaxTemp: 97 }
+      ],
+      requiredTokens: 2,
+      windStrength: 38,
+      surgeWindow: false
+    },
+    "5-19": {
+      level: 5,
+      phase: 19,
+      name: "Ultimate Challenge",
+      subtitle: "Phase 5 · Stage 19: Ultimate Challenge",
+      implemented: true,
+      unlocked: false,
+      circuits: [
+        { name: "NORTH BUS", targetTemp: 70, minTemp: 10, maxTemp: 120, matchMinTemp: 68, matchMaxTemp: 72 },
+        { name: "CENTER BUS", targetTemp: 90, minTemp: 10, maxTemp: 125, matchMinTemp: 88, matchMaxTemp: 92 },
+        { name: "SOUTH BUS", targetTemp: 110, minTemp: 10, maxTemp: 130, matchMinTemp: 108, matchMaxTemp: 112 }
+      ],
+      requiredTokens: 3,
+      windStrength: 52,
+      surgeWindow: true
+    },
+    "5-20": {
+      level: 5,
+      phase: 20,
+      name: "Final Circuit",
+      subtitle: "Phase 5 · Stage 20: Final Circuit",
+      implemented: true,
+      unlocked: false,
+      circuits: [
+        { name: "PHASE A", targetTemp: 72, minTemp: 10, maxTemp: 120, matchMinTemp: 70, matchMaxTemp: 74 },
+        { name: "PHASE B", targetTemp: 92, minTemp: 10, maxTemp: 125, matchMinTemp: 90, matchMaxTemp: 94 },
+        { name: "PHASE C", targetTemp: 112, minTemp: 10, maxTemp: 135, matchMinTemp: 110, matchMaxTemp: 114 }
+      ],
+      requiredTokens: 3,
+      windStrength: 62,
+      surgeWindow: true
     }
   };
 
@@ -86,6 +195,54 @@
       "Press UP ARROW to increase temperature and DOWN ARROW to decrease it.",
       "Bend the strip smoothly to the 30.0° target marker.",
       "When aligned, press SPACE to verify the strip's position!"
+    ],
+    "1-3": [
+      "Phase 3: Heat Threshold Challenge!",
+      "Heat the central bimetallic strip to reach the 100°C circuit threshold.",
+      "Press UP ARROW to heat up and DOWN ARROW to cool down smoothly.",
+      "Watch the strip bend toward the circuit contact as temperature rises.",
+      "Stay inside the 98°C–102°C green zone (avoid overheating above 102°C).",
+      "When the circuit indicator turns GREEN, press SPACE to activate!"
+    ],
+    "1-4": [
+      "Phase 4: First Circuit Challenge — Dual-Circuit Substation!",
+      "Use A / D to tune Circuit A (Blue) to 75°C (range 73–77°C).",
+      "Press SPACE while Circuit A is selected to activate it and unlock Circuit B.",
+      "Press TAB to switch circuits, then use LEFT / RIGHT to tune Circuit B (Orange) to 100°C.",
+      "Activate Circuit B (98–102°C) with SPACE to bridge both plasma conduits.",
+      "Once both circuits are active, press SPACE to bring the MAIN RELAY ONLINE!"
+    ],
+    "5-17": [
+      "Final level training: learn the controls before the four-stage circuit run.",
+      "Use LEFT / RIGHT to move the technician and collect the moving energy token.",
+      "Use A / D to cool or heat the selected circuit; each tap changes 1°C.",
+      "Reach the displayed green temperature range before activating with SPACE.",
+      "The activated circuit stays latched and its energy path remains online.",
+      "Collect the token, match temperature, then press SPACE to finish training."
+    ],
+    "5-18": [
+      "Master Thermal Control: two buses must be tuned and activated in order.",
+      "Collect both moving energy tokens while the crosswind shifts their paths.",
+      "Use TAB to select a bus; A / D adjusts only the selected bus temperature.",
+      "Activate each bus inside its displayed range with SPACE before selecting the next.",
+      "Wind direction and strength are shown in the stage HUD and change over time.",
+      "Latch both buses in sequence to advance to the ultimate challenge."
+    ],
+    "5-19": [
+      "Ultimate Challenge: three buses, moving tokens, and a timed surge window.",
+      "Collect three tokens, then tune the selected bus inside its green range.",
+      "TAB selects buses in order; an active surge window permits activation.",
+      "The surge indicator cycles between SAFE and SURGE; SPACE during SURGE is rejected.",
+      "Wait for SAFE, activate the next bus, and use LEFT / RIGHT to manage wind-blown tokens.",
+      "Activate all three buses in order to unlock the Final Circuit."
+    ],
+    "5-20": [
+      "Final Circuit: the last relay requires every bus, every token, and correct order.",
+      "Collect all three moving tokens; stronger wind accelerates their drift.",
+      "Tune each selected bus precisely inside its green temperature range.",
+      "Activate Phase A, then Phase B, then Phase C while the surge is SAFE.",
+      "After all buses are online, press SPACE during SAFE to engage the final relay.",
+      "Hold the last connection through the electrical surge to complete G1715."
     ]
   };
 
@@ -143,6 +300,18 @@
       this.playTone(base, base + 35, 0.045, "sawtooth", 0.024);
     },
 
+    heatTick(temp) {
+      // Warm ascending hum indicating active thermal heating
+      const freq = 160 + Math.max(0, temp) * 2.4;
+      this.playTone(freq, freq + 28, 0.08, "triangle", 0.026);
+    },
+
+    coolTick(temp) {
+      // Crisp descending tone indicating active thermal cooling
+      const freq = 360 + Math.max(0, temp) * 1.1;
+      this.playTone(freq, Math.max(90, freq - 45), 0.08, "sine", 0.024);
+    },
+
     scan() {
       this.playTone(440, 880, 0.14, "sine", 0.06);
     },
@@ -168,6 +337,7 @@
   // --------------------------------------------------------------------------
   let canvas, ctx;
   let animationFrameId = null;
+  let phase4CompletionTimer = null;
   let lastTimestamp = 0;
 
   const dom = {};
@@ -178,13 +348,21 @@
     right: false,
     bendCool: false, // A key (Phase 1)
     bendHeat: false, // D key (Phase 1)
-    tempUp: false,   // Up Arrow (Phase 2)
-    tempDown: false  // Down Arrow (Phase 2)
+    tempUp: false,   // Up Arrow (Phases 2 & 3)
+    tempDown: false, // Down Arrow (Phases 2 & 3)
+    p4CoolA: false,  // A key (Phase 4 Circuit A)
+    p4HeatA: false,  // D key (Phase 4 Circuit A)
+    p4CoolB: false,  // Left Arrow (Phase 4 Circuit B)
+    p4HeatB: false,  // Right Arrow (Phase 4 Circuit B)
+    p5Cool: false,
+    p5Heat: false,
+    p5Left: false,
+    p5Right: false
   };
 
   // Core simulation state isolated in one object for deterministic restarts
   const state = {
-    mode: "START", // START | PLAYING | PAUSED | ACTIVATING | COMPLETED | PHASE3
+    mode: "START", // START | PLAYING | PAUSED | ACTIVATING | COMPLETED | PHASE5
     previousModeBeforeHowTo: "START",
     activePhaseKey: "1-1",
     completedPhaseKey: "1-1",
@@ -207,13 +385,48 @@
       nearbyStation: null
     },
 
-    // Bimetallic strip & thermal simulation state (shared across Phases 1 & 2)
+    // Bimetallic strip & thermal simulation state (Phases 1, 2 & 3)
     stripAngle: 0,
     stripAngularSpeed: 34, // degrees per second when holding A or D in Phase 1
     lastTickAngle: 0,
+    lastThermalSoundTime: 0,
     currentTemperature: 24,
     wasInMatchRange: false,
     phase2Checks: 0,
+    phase3Attempts: 0,
+
+    // Phase 4 dual-circuit & main relay state
+    phase4: {
+      selectedCircuit: "A",
+      tempA: 25,
+      angleA: 0,
+      wasReadyA: false,
+      activatedA: false,
+      tempB: 25,
+      angleB: 0,
+      wasReadyB: false,
+      activatedB: false,
+      relayOnline: false,
+      liveScore: 0,
+      attempts: 0,
+      flashA: 0,
+      flashB: 0
+    },
+
+    phase5: {
+      circuits: [],
+      selectedCircuit: 0,
+      expectedCircuit: 0,
+      playerX: 150,
+      tokenX: 470,
+      tokenDirection: 1,
+      tokensCollected: 0,
+      wind: 0,
+      surgeTime: 0,
+      surgeActive: false,
+      finalRelayOnline: false,
+      completedStages: []
+    },
 
     // Circuit / verification & visual feedback state
     circuitActivated: false,
@@ -303,6 +516,36 @@
     dom.hudCircuitDot = document.getElementById("hudCircuitDot");
     dom.hudCircuitStatus = document.getElementById("hudCircuitStatus");
 
+    dom.hudSingleTelemetry = document.getElementById("hudSingleTelemetry");
+    dom.hudPhase4Telemetry = document.getElementById("hudPhase4Telemetry");
+    dom.p4CardA = document.getElementById("p4CardA");
+    dom.p4CardB = document.getElementById("p4CardB");
+    dom.p4TempA = document.getElementById("p4TempA");
+    dom.p4ZoneA = document.getElementById("p4ZoneA");
+    dom.p4FillA = document.getElementById("p4FillA");
+    dom.p4AngleA = document.getElementById("p4AngleA");
+    dom.p4StatusA = document.getElementById("p4StatusA");
+    dom.p4TempB = document.getElementById("p4TempB");
+    dom.p4ZoneB = document.getElementById("p4ZoneB");
+    dom.p4FillB = document.getElementById("p4FillB");
+    dom.p4AngleB = document.getElementById("p4AngleB");
+    dom.p4StatusB = document.getElementById("p4StatusB");
+    dom.p4Score = document.getElementById("p4Score");
+    dom.p4RelayDot = document.getElementById("p4RelayDot");
+    dom.p4RelayStatus = document.getElementById("p4RelayStatus");
+
+    dom.hudPhase5Telemetry = document.getElementById("hudPhase5Telemetry");
+    dom.p5CircuitName = document.getElementById("p5CircuitName");
+    dom.p5Temperature = document.getElementById("p5Temperature");
+    dom.p5TargetZone = document.getElementById("p5TargetZone");
+    dom.p5TemperatureFill = document.getElementById("p5TemperatureFill");
+    dom.p5TargetRange = document.getElementById("p5TargetRange");
+    dom.p5CircuitStatus = document.getElementById("p5CircuitStatus");
+    dom.p5CircuitList = document.getElementById("p5CircuitList");
+    dom.p5Score = document.getElementById("p5Score");
+    dom.p5RunStatus = document.getElementById("p5RunStatus");
+    dom.p5WindStatus = document.getElementById("p5WindStatus");
+
     dom.tutorialPanel = document.getElementById("tutorialPanel");
     dom.tutorialStepCounter = document.getElementById("tutorialStepCounter");
     dom.tutorialMessage = document.getElementById("tutorialMessage");
@@ -319,7 +562,7 @@
     dom.overlayPause = document.getElementById("overlayPause");
     dom.overlayHowTo = document.getElementById("overlayHowTo");
     dom.overlayComplete = document.getElementById("overlayComplete");
-    dom.overlayPhase3 = document.getElementById("overlayPhase3");
+    dom.overlayPhase5 = document.getElementById("overlayPhase5");
 
     dom.btnSoundHud = document.getElementById("btnSoundHud");
     dom.btnHowToHud = document.getElementById("btnHowToHud");
@@ -329,6 +572,8 @@
 
     dom.btnStartGame = document.getElementById("btnStartGame");
     dom.btnStartPhase2 = document.getElementById("btnStartPhase2");
+    dom.btnStartPhase3 = document.getElementById("btnStartPhase3");
+    dom.btnStartPhase4 = document.getElementById("btnStartPhase4");
     dom.btnHowToStart = document.getElementById("btnHowToStart");
     dom.btnSoundStart = document.getElementById("btnSoundStart");
 
@@ -353,12 +598,16 @@
     dom.btnMainMenuComplete = document.getElementById("btnMainMenuComplete");
     dom.btnContinuePhase2 = document.getElementById("btnContinuePhase2");
 
-    dom.phase3CarryScore = document.getElementById("phase3CarryScore");
-    dom.btnReplayFromPhase3 = document.getElementById("btnReplayFromPhase3");
-    dom.btnMenuFromPhase3 = document.getElementById("btnMenuFromPhase3");
+    dom.phase5CarryScore = document.getElementById("phase5CarryScore");
+    dom.phase5CompletedStages = document.getElementById("phase5CompletedStages");
+    dom.btnReplayFromPhase5 = document.getElementById("btnReplayFromPhase5");
+    dom.btnMenuFromPhase5 = document.getElementById("btnMenuFromPhase5");
 
     dom.controlsPhase1 = document.getElementById("controlsPhase1");
     dom.controlsPhase2 = document.getElementById("controlsPhase2");
+    dom.controlsPhase3 = document.getElementById("controlsPhase3");
+    dom.controlsPhase4 = document.getElementById("controlsPhase4");
+    dom.controlsPhase5 = document.getElementById("controlsPhase5");
   }
 
   // Initializes the game engine, DOM bindings, particle pools, and render loop
@@ -408,9 +657,57 @@
 
     state.stripAngle = cfg.startAngle || 0;
     state.lastTickAngle = state.stripAngle;
-    state.currentTemperature = phaseKey === "1-2" ? cfg.startTemp : cfg.ambientTemp;
+    state.lastThermalSoundTime = 0;
+    state.currentTemperature = phaseKey === "1-2" || phaseKey === "1-3"
+      ? cfg.startTemp
+      : phaseKey === "1-4"
+        ? cfg.circuitA.startTemp
+        : cfg.ambientTemp;
     state.wasInMatchRange = false;
     state.phase2Checks = 0;
+    state.phase3Attempts = 0;
+
+    const p4Cfg = PHASE_REGISTRY["1-4"];
+    state.phase4 = {
+      selectedCircuit: "A",
+      tempA: p4Cfg.circuitA.startTemp,
+      angleA: 0,
+      wasReadyA: false,
+      activatedA: false,
+      tempB: p4Cfg.circuitB.startTemp,
+      angleB: 0,
+      wasReadyB: false,
+      activatedB: false,
+      relayOnline: false,
+      liveScore: 0,
+      attempts: 0,
+      flashA: 0,
+      flashB: 0
+    };
+
+    if (phaseKey.startsWith("5-")) {
+      const stageCfg = PHASE_REGISTRY[phaseKey];
+      state.phase5.circuits = stageCfg.circuits.map((circuit, index) => ({
+        ...circuit,
+        temperature: 25,
+        active: false,
+        index
+      }));
+      state.phase5.selectedCircuit = 0;
+      state.phase5.expectedCircuit = 0;
+      state.phase5.playerX = 150;
+      state.phase5.tokenX = 480;
+      state.phase5.tokenDirection = 1;
+      state.phase5.tokensCollected = 0;
+      state.phase5.wind = 0;
+      state.phase5.surgeTime = 0;
+      state.phase5.surgeActive = false;
+      state.phase5.finalRelayOnline = false;
+      state.phase5.liveScore = 0;
+      if (phaseKey === "5-17") state.phase5.completedStages = [];
+      state.currentTemperature = 25;
+      state.stripAngle = 0;
+    }
 
     state.circuitActivated = false;
     state.activationTimer = 0;
@@ -432,18 +729,27 @@
     syncPhaseChrome();
   }
 
-  // Updates page title, phase subtitle badge, and on-screen controls legend
+  // Updates page title, phase subtitle badge, telemetry view, and controls legend
   function syncPhaseChrome() {
     const cfg = PHASE_REGISTRY[state.activePhaseKey] || PHASE_REGISTRY["1-1"];
-    const isPhase2 = state.activePhaseKey === "1-2";
+    const showProgress = state.activePhaseKey === "1-2" || state.activePhaseKey === "1-3";
+    const isPhase4 = state.activePhaseKey === "1-4";
+    const isPhase5 = state.activePhaseKey.startsWith("5-");
 
     document.title = `Conduit Bimetallic — Level ${cfg.level} · Phase ${cfg.phase}`;
     dom.hudPhaseSubtitle.textContent = cfg.subtitle || "";
     dom.hudPhaseSubtitle.classList.toggle("hidden", !cfg.subtitle);
 
-    dom.hudProgressCard.classList.toggle("hidden", !isPhase2);
-    dom.controlsPhase1.classList.toggle("hidden", isPhase2);
-    dom.controlsPhase2.classList.toggle("hidden", !isPhase2);
+    dom.hudSingleTelemetry.classList.toggle("hidden", isPhase4 || isPhase5);
+    dom.hudPhase4Telemetry.classList.toggle("hidden", !isPhase4);
+    dom.hudPhase5Telemetry.classList.toggle("hidden", !isPhase5);
+    dom.hudProgressCard.classList.toggle("hidden", !showProgress);
+
+    dom.controlsPhase1.classList.toggle("hidden", state.activePhaseKey !== "1-1");
+    dom.controlsPhase2.classList.toggle("hidden", state.activePhaseKey !== "1-2");
+    dom.controlsPhase3.classList.toggle("hidden", state.activePhaseKey !== "1-3");
+    dom.controlsPhase4.classList.toggle("hidden", !isPhase4);
+    dom.controlsPhase5.classList.toggle("hidden", !isPhase5);
   }
 
   function clearHeldKeys() {
@@ -453,6 +759,14 @@
     keys.bendHeat = false;
     keys.tempUp = false;
     keys.tempDown = false;
+    keys.p4CoolA = false;
+    keys.p4HeatA = false;
+    keys.p4CoolB = false;
+    keys.p4HeatB = false;
+    keys.p5Cool = false;
+    keys.p5Heat = false;
+    keys.p5Left = false;
+    keys.p5Right = false;
   }
 
   // Connects all HUD and menu overlay buttons to their respective actions
@@ -465,6 +779,18 @@
     dom.btnStartPhase2.addEventListener("click", () => {
       AudioEngine.click();
       startPhase("1-2");
+    });
+
+    dom.btnStartPhase3.addEventListener("click", () => {
+      AudioEngine.click();
+      PHASE_REGISTRY["1-3"].unlocked = true;
+      startPhase("1-3");
+    });
+
+    dom.btnStartPhase4.addEventListener("click", () => {
+      AudioEngine.click();
+      PHASE_REGISTRY["1-4"].unlocked = true;
+      startPhase("1-4");
     });
 
     dom.btnTutorialNext.addEventListener("click", () => {
@@ -499,7 +825,7 @@
       });
     });
 
-    [dom.btnMainMenuHud, dom.btnMainMenuPause, dom.btnMainMenuComplete, dom.btnMenuFromPhase3].forEach((btn) => {
+    [dom.btnMainMenuHud, dom.btnMainMenuPause, dom.btnMainMenuComplete, dom.btnMenuFromPhase5].forEach((btn) => {
       btn.addEventListener("click", () => {
         AudioEngine.click();
         returnToMainMenu();
@@ -511,9 +837,11 @@
       proceedToNextPhase();
     });
 
-    dom.btnReplayFromPhase3.addEventListener("click", () => {
+    dom.btnReplayFromPhase5.addEventListener("click", () => {
       AudioEngine.click();
-      startPhase("1-2");
+      state.cumulativeScore = 0;
+      state.phase5.completedStages = [];
+      startPhase("5-17");
     });
   }
 
@@ -556,8 +884,8 @@
         return;
       }
 
-      // Phase 2 controls: UP/DOWN temperature, SPACE verify position
-      if (state.activePhaseKey === "1-2") {
+      // Phase 2 & Phase 3 shared temperature controls (UP/DOWN) + phase-specific SPACE
+      if (state.activePhaseKey === "1-2" || state.activePhaseKey === "1-3") {
         if (code === "ArrowUp") {
           event.preventDefault();
           keys.tempUp = true;
@@ -566,19 +894,90 @@
           keys.tempDown = true;
         } else if (code === "Space") {
           event.preventDefault();
-          if (!event.repeat) checkPhase2StripPosition();
+          if (!event.repeat) {
+            if (state.activePhaseKey === "1-2") {
+              checkPhase2StripPosition();
+            } else {
+              attemptPhase3CircuitActivation();
+            }
+          }
+        }
+        return;
+      }
+
+      // Phase 4 controls: A/D Circuit A, LEFT/RIGHT Circuit B, TAB switch, SPACE activate
+      if (state.activePhaseKey === "1-4") {
+        if (code === "KeyA") {
+          if (!event.repeat) adjustPhase4Temperature("A", -1);
+          keys.p4CoolA = true;
+        } else if (code === "KeyD") {
+          if (!event.repeat) adjustPhase4Temperature("A", 1);
+          keys.p4HeatA = true;
+        } else if (code === "ArrowLeft") {
+          event.preventDefault();
+          if (!event.repeat) adjustPhase4Temperature("B", -1);
+          keys.p4CoolB = true;
+        } else if (code === "ArrowRight") {
+          event.preventDefault();
+          if (!event.repeat) adjustPhase4Temperature("B", 1);
+          keys.p4HeatB = true;
+        } else if (code === "Tab") {
+          event.preventDefault();
+          if (!event.repeat) switchPhase4Circuit();
+        } else if (code === "Space") {
+          event.preventDefault();
+          if (!event.repeat) attemptPhase4Action();
+        }
+        return;
+      }
+
+      if (state.activePhaseKey.startsWith("5-")) {
+        if (code === "ArrowLeft") {
+          event.preventDefault();
+          keys.p5Left = true;
+        } else if (code === "ArrowRight") {
+          event.preventDefault();
+          keys.p5Right = true;
+        } else if (code === "KeyA") {
+          if (!event.repeat) adjustPhase5Temperature(-1);
+          keys.p5Cool = true;
+        } else if (code === "KeyD") {
+          if (!event.repeat) adjustPhase5Temperature(1);
+          keys.p5Heat = true;
+        } else if (code === "Tab") {
+          event.preventDefault();
+          if (!event.repeat) selectNextPhase5Circuit();
+        } else if (code === "Space") {
+          event.preventDefault();
+          if (!event.repeat) attemptPhase5Action();
         }
       }
     });
 
     window.addEventListener("keyup", (event) => {
       const code = event.code;
-      if (code === "ArrowLeft") keys.left = false;
-      if (code === "ArrowRight") keys.right = false;
-      if (code === "KeyA") keys.bendCool = false;
-      if (code === "KeyD") keys.bendHeat = false;
+      if (code === "ArrowLeft") {
+        keys.left = false;
+        keys.p4CoolB = false;
+      }
+      if (code === "ArrowRight") {
+        keys.right = false;
+        keys.p4HeatB = false;
+      }
+      if (code === "KeyA") {
+        keys.bendCool = false;
+        keys.p4CoolA = false;
+      }
+      if (code === "KeyD") {
+        keys.bendHeat = false;
+        keys.p4HeatA = false;
+      }
       if (code === "ArrowUp") keys.tempUp = false;
       if (code === "ArrowDown") keys.tempDown = false;
+      if (code === "KeyA") keys.p5Cool = false;
+      if (code === "KeyD") keys.p5Heat = false;
+      if (code === "ArrowLeft") keys.p5Left = false;
+      if (code === "ArrowRight") keys.p5Right = false;
     });
 
     // Clear held keys if window loses focus so motion never gets stuck
@@ -593,14 +992,17 @@
     dom.overlayStart.classList.toggle("active", newMode === "START");
     dom.overlayPause.classList.toggle("active", newMode === "PAUSED");
     dom.overlayComplete.classList.toggle("active", newMode === "COMPLETED");
-    dom.overlayPhase3.classList.toggle("active", newMode === "PHASE3");
+    dom.overlayPhase5.classList.toggle("active", newMode === "PHASE5");
     dom.overlayHowTo.classList.remove("active");
   }
 
-  // Starts the requested phase ("1-1" or "1-2") cleanly
+  // Starts the requested phase ("1-1", "1-2", "1-3", or "1-4") cleanly
   function startPhase(phaseKey) {
+    clearTimeout(phase4CompletionTimer);
+    phase4CompletionTimer = null;
     resetPhaseState(phaseKey);
     setOverlayState("PLAYING");
+    canvas.focus({ preventScroll: true });
     updateHUD();
     updateTutorialDisplay();
     lastTimestamp = performance.now();
@@ -612,7 +1014,7 @@
   }
 
   function returnToMainMenu() {
-    const fallbackKey = state.activePhaseKey === "1-3" ? "1-1" : state.activePhaseKey;
+    const fallbackKey = state.activePhaseKey === "1-5" ? "1-1" : state.activePhaseKey;
     resetPhaseState(fallbackKey);
     setOverlayState("START");
     updateHUD();
@@ -643,7 +1045,7 @@
     dom.overlayStart.classList.remove("active");
     dom.overlayPause.classList.remove("active");
     dom.overlayComplete.classList.remove("active");
-    dom.overlayPhase3.classList.remove("active");
+    dom.overlayPhase5.classList.remove("active");
     dom.overlayHowTo.classList.add("active");
   }
 
@@ -663,9 +1065,11 @@
     if (state.soundEnabled) AudioEngine.click();
   }
 
-  // Restarts the currently active phase (Phase 1 or Phase 2) cleanly
+  // Restarts the currently active phase (Phase 1, Phase 2, or Phase 3) only
   function restartGame() {
-    const targetPhase = state.activePhaseKey === "1-2" ? "1-2" : "1-1";
+    const targetPhase = PHASE_REGISTRY[state.activePhaseKey]?.implemented
+      ? state.activePhaseKey
+      : "1-1";
     startPhase(targetPhase);
   }
 
@@ -740,9 +1144,8 @@
     state.wasInMatchRange = inMatchRange;
   }
 
-  // Phase 2: Player controls temperature directly (UP/DOWN); strip bends gradually
-  function updatePhase2ThermalBending(dt) {
-    const cfg = PHASE_REGISTRY["1-2"];
+  // Shared smooth thermal control & gradual bimetallic bending for Phases 2 & 3
+  function updateThermalControlAndStrip(dt, cfg) {
     let tempDelta = 0;
     if (keys.tempUp) tempDelta += 1;
     if (keys.tempDown) tempDelta -= 1;
@@ -751,10 +1154,20 @@
       state.currentTemperature += tempDelta * cfg.tempAdjustSpeed * dt;
       state.currentTemperature = Math.max(cfg.minTemp, Math.min(cfg.maxTemp, state.currentTemperature));
 
-      // Emit subtle heating/cooling particles while adjusting temperature
-      if (Math.random() < dt * 14) {
+      // Throttle heating/cooling audio cues to keep feedback pleasant while holding keys
+      if (state.elapsedTime - state.lastThermalSoundTime >= 0.14) {
+        state.lastThermalSoundTime = state.elapsedTime;
+        if (tempDelta > 0) {
+          AudioEngine.heatTick(state.currentTemperature);
+        } else {
+          AudioEngine.coolTick(state.currentTemperature);
+        }
+      }
+
+      // Emit heating or cooling thermal particles around the central strip
+      if (Math.random() < dt * 15) {
         const particleColor = tempDelta > 0 ? "#ff9a3c" : "#00e5ff";
-        const spawnX = tempDelta > 0 ? 640 : 560;
+        const spawnX = tempDelta > 0 ? 635 : 565;
         spawnSparks(spawnX, GAME_META.floorY - 125, 1, particleColor);
       }
     }
@@ -770,6 +1183,12 @@
       state.lastTickAngle = state.stripAngle;
       AudioEngine.stripTick(state.stripAngle);
     }
+  }
+
+  // Phase 2: Player controls temperature directly (UP/DOWN); strip bends gradually
+  function updatePhase2ThermalBending(dt) {
+    const cfg = PHASE_REGISTRY["1-2"];
+    updateThermalControlAndStrip(dt, cfg);
 
     const aligned = isPhase2AngleMatched();
     if (aligned && !state.wasInMatchRange) {
@@ -777,6 +1196,22 @@
       showAlert("TARGET RANGE REACHED — PRESS SPACE", "match", 2.0);
     }
     state.wasInMatchRange = aligned;
+  }
+
+  // Phase 3: Heat Threshold Challenge (target 100°C, valid range 98°C–102°C)
+  function updatePhase3HeatThreshold(dt) {
+    const cfg = PHASE_REGISTRY["1-3"];
+    updateThermalControlAndStrip(dt, cfg);
+
+    const matched = isPhase3ThresholdMatched();
+    if (matched && !state.wasInMatchRange) {
+      AudioEngine.matchLock();
+      showAlert("THRESHOLD REACHED (98–102°C) — PRESS SPACE", "match", 2.4);
+    } else if (state.currentTemperature > cfg.matchMaxTemp && Math.random() < dt * 6) {
+      // Visual overheat embers when exceeding 102°C
+      spawnSparks(600 + (Math.random() - 0.5) * 34, GAME_META.floorY - 95, 1, "#ff3b5c");
+    }
+    state.wasInMatchRange = matched;
   }
 
   function isTemperatureMatched() {
@@ -795,6 +1230,14 @@
     );
   }
 
+  function isPhase3ThresholdMatched() {
+    const cfg = PHASE_REGISTRY["1-3"];
+    return (
+      state.currentTemperature >= cfg.matchMinTemp &&
+      state.currentTemperature <= cfg.matchMaxTemp
+    );
+  }
+
   // Computes 0–100% calibration progress for Phase 2 HUD progress bar
   function getPhase2ProgressPercent() {
     const cfg = PHASE_REGISTRY["1-2"];
@@ -802,6 +1245,322 @@
     const maxSpan = 45;
     const dist = Math.abs(state.stripAngle - cfg.targetAngle);
     return Math.round(Math.max(0, Math.min(99, (1 - dist / maxSpan) * 100)));
+  }
+
+  // Computes 0–100% thermal threshold progress for Phase 3 HUD progress bar
+  function getPhase3ProgressPercent() {
+    const cfg = PHASE_REGISTRY["1-3"];
+    if (isPhase3ThresholdMatched()) return 100;
+    const maxSpan = cfg.targetTemp - cfg.startTemp;
+    const dist = Math.abs(state.currentTemperature - cfg.targetTemp);
+    return Math.round(Math.max(0, Math.min(99, (1 - dist / maxSpan) * 100)));
+  }
+
+  function isPhase4ReadyA() {
+    const c = PHASE_REGISTRY["1-4"].circuitA;
+    return state.phase4.tempA >= c.matchMinTemp && state.phase4.tempA <= c.matchMaxTemp;
+  }
+
+  function isPhase4ReadyB() {
+    const c = PHASE_REGISTRY["1-4"].circuitB;
+    return state.phase4.tempB >= c.matchMinTemp && state.phase4.tempB <= c.matchMaxTemp;
+  }
+
+  function adjustPhase4Temperature(circuit, direction) {
+    const p4 = state.phase4;
+    if (p4.selectedCircuit !== circuit) return;
+    if (circuit === "B" && !p4.activatedA) return;
+    if ((circuit === "A" && p4.activatedA) || (circuit === "B" && p4.activatedB)) return;
+
+    const cfg = PHASE_REGISTRY["1-4"][circuit === "A" ? "circuitA" : "circuitB"];
+    const tempKey = circuit === "A" ? "tempA" : "tempB";
+    p4[tempKey] = Math.max(cfg.minTemp, Math.min(cfg.maxTemp, p4[tempKey] + direction));
+    updateHUD();
+  }
+
+  function stepPhase4Strip(temp, angle, delta, chCfg, sparkX, sparkColor, dt) {
+    let nextTemp = temp;
+    if (delta !== 0) {
+      nextTemp = Math.max(chCfg.minTemp, Math.min(chCfg.maxTemp, temp + delta * chCfg.tempAdjustSpeed * dt));
+      if (state.elapsedTime - state.lastThermalSoundTime >= 0.14) {
+        state.lastThermalSoundTime = state.elapsedTime;
+        if (delta > 0) AudioEngine.heatTick(nextTemp);
+        else AudioEngine.coolTick(nextTemp);
+      }
+      if (Math.random() < dt * 13) {
+        spawnSparks(sparkX, GAME_META.floorY - 120, 1, delta > 0 ? sparkColor : "#ffffff");
+      }
+    }
+
+    const desiredAngle = (nextTemp - chCfg.neutralTemp) * chCfg.anglePerDegC;
+    return { temp: nextTemp, angle: angle + (desiredAngle - angle) * Math.min(1, 5.2 * dt) };
+  }
+
+  function updatePhase4Circuits(dt) {
+    const cfg = PHASE_REGISTRY["1-4"];
+    const p4 = state.phase4;
+    const deltaA = p4.activatedA || p4.selectedCircuit !== "A"
+      ? 0
+      : (keys.p4HeatA ? 1 : 0) - (keys.p4CoolA ? 1 : 0);
+    const resA = stepPhase4Strip(p4.tempA, p4.angleA, deltaA, cfg.circuitA, 250, "#00e5ff", dt);
+    p4.tempA = resA.temp;
+    p4.angleA = resA.angle;
+
+    const deltaB = !p4.activatedA || p4.activatedB || p4.selectedCircuit !== "B"
+      ? 0
+      : (keys.p4HeatB ? 1 : 0) - (keys.p4CoolB ? 1 : 0);
+    const resB = stepPhase4Strip(p4.tempB, p4.angleB, deltaB, cfg.circuitB, 950, "#ff7b00", dt);
+    p4.tempB = resB.temp;
+    p4.angleB = resB.angle;
+
+    p4.flashA = Math.max(0, p4.flashA - dt);
+    p4.flashB = Math.max(0, p4.flashB - dt);
+
+    const readyA = isPhase4ReadyA();
+    if (readyA && !p4.wasReadyA && !p4.activatedA) {
+      AudioEngine.matchLock();
+      showAlert("CIRCUIT A READY", "match", 2.0);
+    }
+    p4.wasReadyA = readyA;
+
+    const readyB = isPhase4ReadyB();
+    if (readyB && !p4.wasReadyB && p4.activatedA && !p4.activatedB) {
+      AudioEngine.matchLock();
+      showAlert("CIRCUIT B READY", "match", 2.0);
+    }
+    p4.wasReadyB = readyB;
+  }
+
+  function switchPhase4Circuit() {
+    const p4 = state.phase4;
+    if (!p4.activatedA) {
+      showAlert("CIRCUIT B LOCKED — ACTIVATE CIRCUIT A FIRST", "error", 2.0);
+      updateHUD();
+      return;
+    }
+    p4.selectedCircuit = p4.selectedCircuit === "A" ? "B" : "A";
+    AudioEngine.click();
+    showAlert(`SELECTED: CIRCUIT ${p4.selectedCircuit}`, "match", 1.2);
+    updateHUD();
+  }
+
+  function attemptPhase4Action() {
+    if (state.mode !== "PLAYING" || state.circuitActivated) return;
+
+    const cfg = PHASE_REGISTRY["1-4"];
+    const p4 = state.phase4;
+    p4.attempts += 1;
+
+    if (p4.activatedA && p4.activatedB && !p4.relayOnline) {
+      p4.relayOnline = true;
+      p4.liveScore += 600;
+      state.circuitActivated = true;
+      state.mode = "ACTIVATING";
+      state.activationTimer = 0;
+      state.cameraShake = 9;
+      AudioEngine.circuitActivate();
+      showAlert("MAIN RELAY ONLINE", "match", 3.0);
+      spawnSparks(600, 200, 36, "#00ff88");
+      spawnSparks(415, 360, 18, "#00e5ff");
+      spawnSparks(785, 360, 18, "#ff7b00");
+      updateHUD();
+      phase4CompletionTimer = setTimeout(() => {
+        phase4CompletionTimer = null;
+        if (state.mode === "ACTIVATING" && state.activePhaseKey === "1-4") {
+          completePhase();
+        }
+      }, 1800);
+      return;
+    }
+
+    if (!p4.activatedA) {
+      if (p4.selectedCircuit !== "A") {
+        showAlert("SELECT CIRCUIT A FIRST", "error", 2.0);
+      } else if (isPhase4ReadyA()) {
+        p4.activatedA = true;
+        p4.liveScore += Math.round(500 - Math.abs(p4.tempA - cfg.circuitA.targetTemp) * 40);
+        state.cameraShake = 5;
+        AudioEngine.circuitActivate();
+        showAlert("CIRCUIT A ACTIVATED", "match", 2.6);
+        spawnSparks(415, 365, 28, "#00e5ff");
+        spawnSparks(250, 360, 16, "#00e5ff");
+      } else {
+        p4.flashA = 1.2;
+        state.cameraShake = 3;
+        AudioEngine.errorBuzz();
+        const message = p4.tempA < cfg.circuitA.matchMinTemp ? "TEMPERATURE TOO LOW" : "TEMPERATURE TOO HIGH";
+        showAlert(`${message} (CIRCUIT A)`, "error", 2.0);
+        spawnSparks(415, 365, 10, "#ff3b5c");
+      }
+      updateHUD();
+      return;
+    }
+
+    if (!p4.activatedB) {
+      if (p4.selectedCircuit !== "B") {
+        p4.flashB = 1.2;
+        AudioEngine.errorBuzz();
+        showAlert("PRESS TAB TO SELECT CIRCUIT B", "error", 2.0);
+      } else if (isPhase4ReadyB()) {
+        p4.activatedB = true;
+        p4.liveScore += Math.round(600 - Math.abs(p4.tempB - cfg.circuitB.targetTemp) * 40);
+        state.cameraShake = 5;
+        AudioEngine.circuitActivate();
+        showAlert("CIRCUIT B ACTIVATED — PRESS SPACE FOR MAIN RELAY", "match", 3.0);
+        spawnSparks(785, 365, 28, "#ff7b00");
+        spawnSparks(950, 360, 16, "#ffd500");
+      } else {
+        p4.flashB = 1.2;
+        state.cameraShake = 3;
+        AudioEngine.errorBuzz();
+        const message = p4.tempB < cfg.circuitB.matchMinTemp ? "TEMPERATURE TOO LOW" : "TEMPERATURE TOO HIGH";
+        showAlert(`${message} (CIRCUIT B)`, "error", 2.0);
+        spawnSparks(785, 365, 10, "#ff3b5c");
+      }
+      updateHUD();
+    }
+  }
+
+  function adjustPhase5Temperature(direction) {
+    const p5 = state.phase5;
+    const circuit = p5.circuits[p5.selectedCircuit];
+    if (!circuit || circuit.active || p5.finalRelayOnline) return;
+    circuit.temperature = Math.max(circuit.minTemp, Math.min(circuit.maxTemp, circuit.temperature + direction));
+    updateHUD();
+  }
+
+  function selectNextPhase5Circuit() {
+    const p5 = state.phase5;
+    if (p5.finalRelayOnline) return;
+    p5.selectedCircuit = (p5.selectedCircuit + 1) % p5.circuits.length;
+    AudioEngine.click();
+    updateHUD();
+  }
+
+  function updatePhase5Stage(dt) {
+    const cfg = PHASE_REGISTRY[state.activePhaseKey];
+    const p5 = state.phase5;
+    const circuit = p5.circuits[p5.selectedCircuit];
+    const windPhase = state.elapsedTime * 1.15;
+    p5.wind = Math.sin(windPhase) * cfg.windStrength;
+
+    let move = (keys.p5Right ? 1 : 0) - (keys.p5Left ? 1 : 0);
+    p5.playerX = Math.max(75, Math.min(GAME_META.canvasWidth - 75, p5.playerX + move * 310 * dt));
+
+    if (cfg.windStrength > 0) {
+      const direction = p5.tokenDirection;
+      p5.tokenX += (direction * (54 + p5.wind) + p5.wind * 0.25) * dt;
+      if (p5.tokenX < 110 || p5.tokenX > GAME_META.canvasWidth - 110) {
+        p5.tokenDirection *= -1;
+        p5.tokenX = Math.max(110, Math.min(GAME_META.canvasWidth - 110, p5.tokenX));
+      }
+    } else {
+      p5.tokenX += p5.tokenDirection * 62 * dt;
+      if (p5.tokenX < 110 || p5.tokenX > GAME_META.canvasWidth - 110) p5.tokenDirection *= -1;
+    }
+
+    if (p5.tokensCollected < cfg.requiredTokens && Math.abs(p5.playerX - p5.tokenX) < 42) {
+      p5.tokensCollected += 1;
+      p5.tokenX = 180 + ((p5.tokensCollected * 267) % 830);
+      p5.tokenDirection = p5.tokensCollected % 2 === 0 ? -1 : 1;
+      AudioEngine.matchLock();
+      showAlert(`ENERGY TOKEN ${p5.tokensCollected} / ${cfg.requiredTokens}`, "match", 1.4);
+      spawnSparks(p5.playerX, GAME_META.floorY - 70, 14, "#ffd500");
+    }
+
+    if (circuit && !circuit.active) {
+      const delta = (keys.p5Heat ? 1 : 0) - (keys.p5Cool ? 1 : 0);
+      if (delta !== 0) {
+        circuit.temperature = Math.max(circuit.minTemp, Math.min(circuit.maxTemp, circuit.temperature + delta * 22 * dt));
+        if (state.elapsedTime - state.lastThermalSoundTime >= 0.14) {
+          state.lastThermalSoundTime = state.elapsedTime;
+          if (delta > 0) AudioEngine.heatTick(circuit.temperature);
+          else AudioEngine.coolTick(circuit.temperature);
+        }
+      }
+      const targetAngle = (circuit.temperature - 25) * 0.42;
+      circuit.angle = (circuit.angle || 0) + (targetAngle - (circuit.angle || 0)) * Math.min(1, dt * 5);
+    }
+
+    p5.surgeTime += dt;
+    const surgeCycle = p5.surgeTime % 7;
+    p5.surgeActive = cfg.surgeWindow && surgeCycle >= 4.2 && surgeCycle < 5.7;
+  }
+
+  function attemptPhase5Action() {
+    if (state.mode !== "PLAYING") return;
+    const cfg = PHASE_REGISTRY[state.activePhaseKey];
+    const p5 = state.phase5;
+
+    if (p5.tokensCollected < cfg.requiredTokens) {
+      AudioEngine.errorBuzz();
+      showAlert(`COLLECT ENERGY TOKENS (${p5.tokensCollected}/${cfg.requiredTokens})`, "error", 1.8);
+      return;
+    }
+
+    if (state.activePhaseKey === "5-20" && p5.expectedCircuit >= p5.circuits.length) {
+      if (p5.surgeActive) {
+        AudioEngine.errorBuzz();
+        showAlert("SURGE ACTIVE — WAIT FOR SAFE WINDOW", "error", 1.8);
+        return;
+      }
+      p5.finalRelayOnline = true;
+      state.circuitActivated = true;
+      p5.liveScore = (p5.liveScore || 0) + 1500;
+      AudioEngine.circuitActivate();
+      showAlert("FINAL RELAY ONLINE — G1715 COMPLETE", "match", 3.0);
+      spawnSparks(600, 285, 60, "#00ff88");
+      beginPhase5Completion();
+      return;
+    }
+
+    if (p5.selectedCircuit !== p5.expectedCircuit) {
+      AudioEngine.errorBuzz();
+      showAlert(`SEQUENCE ERROR — ACTIVATE ${p5.circuits[p5.expectedCircuit].name} NEXT`, "error", 2.0);
+      return;
+    }
+
+    const circuit = p5.circuits[p5.expectedCircuit];
+    if (!circuit || circuit.active) return;
+    if (state.activePhaseKey === "5-19" || state.activePhaseKey === "5-20") {
+      if (p5.surgeActive) {
+        AudioEngine.errorBuzz();
+        showAlert("SURGE ACTIVE — WAIT FOR SAFE WINDOW", "error", 1.8);
+        return;
+      }
+    }
+    if (circuit.temperature < circuit.matchMinTemp || circuit.temperature > circuit.matchMaxTemp) {
+      AudioEngine.errorBuzz();
+      const warning = circuit.temperature < circuit.matchMinTemp ? "TEMPERATURE TOO LOW" : "TEMPERATURE TOO HIGH";
+      showAlert(`${warning} — ${circuit.matchMinTemp}°C–${circuit.matchMaxTemp}°C`, "error", 2.0);
+      return;
+    }
+
+    circuit.active = true;
+    p5.expectedCircuit += 1;
+    p5.liveScore = (p5.liveScore || 0) + Math.round(500 - Math.abs(circuit.temperature - circuit.targetTemp) * 35);
+    p5.selectedCircuit = Math.min(p5.expectedCircuit, p5.circuits.length - 1);
+    AudioEngine.circuitActivate();
+    showAlert(`${circuit.name} ACTIVATED`, "match", 1.8);
+    spawnSparks(240 + circuit.index * 360, 300, 24, circuit.index % 2 ? "#ff7b00" : "#00e5ff");
+    updateHUD();
+
+    if (p5.expectedCircuit === p5.circuits.length && state.activePhaseKey !== "5-20") {
+      beginPhase5Completion();
+    } else if (p5.expectedCircuit === p5.circuits.length) {
+      showAlert("ALL BUSES ONLINE — ENGAGE FINAL RELAY WITH SPACE", "match", 3.0);
+    }
+  }
+
+  function beginPhase5Completion() {
+    state.mode = "ACTIVATING";
+    state.activationTimer = 0;
+    state.cameraShake = 8;
+    if (phase4CompletionTimer) clearTimeout(phase4CompletionTimer);
+    phase4CompletionTimer = setTimeout(() => {
+      phase4CompletionTimer = null;
+      if (state.mode === "ACTIVATING" && state.activePhaseKey.startsWith("5-")) completePhase();
+    }, 1800);
   }
 
   // Phase 1 SPACE action: attempts to engage the circuit latch
@@ -857,6 +1616,389 @@
           : "OVERSHOT TARGET — DECREASE TEMP (↓)";
       showAlert(hint, "error", 2.2);
       spawnSparks(600, GAME_META.floorY - 130, 10, "#ff3b5c");
+    }
+    updateHUD();
+  }
+
+  // --------------------------------------------------------------------------
+  // PHASE 4: DUAL-CIRCUIT SUBSTATION SCENE
+  // --------------------------------------------------------------------------
+  function drawPhase4Scene(W, H) {
+    const p4 = state.phase4;
+    const cfg = PHASE_REGISTRY["1-4"];
+
+    drawSubstationBackground(W, H);
+    drawMetalWallsAndFloor(W, H);
+
+    const baseY = GAME_META.floorY - 66;
+    const stripLength = 150;
+
+    const readyA = isPhase4ReadyA();
+    const readyB = isPhase4ReadyB();
+
+    const activeA = p4.activatedA;
+    const activeB = p4.activatedB;
+    const relayActive = p4.relayOnline;
+
+    // Draw circuit panels
+    function drawCircuitPanel(x, title, color, temp, angle, active, ready) {
+      ctx.save();
+
+      ctx.fillStyle = "#0b1424";
+      ctx.fillRect(x - 125, 125, 250, 105);
+
+      ctx.strokeStyle = active ? "#00ff88" : color;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x - 125, 125, 250, 105);
+
+      ctx.fillStyle = color;
+      ctx.font = "bold 17px Consolas";
+      ctx.fillText(title, x - 105, 155);
+
+      ctx.fillStyle = "#e8f1ff";
+      ctx.font = "bold 25px Consolas";
+      ctx.fillText(`${temp.toFixed(1)}°C`, x - 105, 190);
+
+      ctx.fillStyle = "#8ea5c8";
+      ctx.font = "13px Consolas";
+      ctx.fillText(`ANGLE: ${angle.toFixed(1)}°`, x + 10, 190);
+
+      ctx.fillStyle = active ? "#00ff88" : ready ? "#ffd500" : "#ff7b00";
+      ctx.font = "bold 12px Consolas";
+      ctx.fillText(
+        active ? "ACTIVATED" : ready ? "READY" : "ADJUSTING",
+        x - 105,
+        213
+      );
+
+      ctx.restore();
+    }
+
+    drawCircuitPanel(
+      300, "CIRCUIT A / BLUE", "#00e5ff",
+      p4.tempA, p4.angleA, activeA, readyA
+    );
+
+    drawCircuitPanel(
+      900, "CIRCUIT B / ORANGE", "#ff7b00",
+      p4.tempB, p4.angleB, activeB, readyB
+    );
+
+    // Draw target and live bimetallic strips
+    function drawStrip(baseX, direction, angle, targetAngle, color, active) {
+      const rad = angle * Math.PI / 180;
+      const targetRad = targetAngle * Math.PI / 180;
+
+      const tipX = baseX + direction * Math.sin(rad) * stripLength;
+      const tipY = baseY - Math.cos(rad) * stripLength;
+
+      const targetX = baseX + direction * Math.sin(targetRad) * stripLength;
+      const targetY = baseY - Math.cos(targetRad) * stripLength;
+
+      // Target contact
+      ctx.strokeStyle = active ? "#00ff88" : "#ffd500";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(targetX, targetY, 13, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Copper layer
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.strokeStyle = active ? "#00ff88" : "#ff9a3c";
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.moveTo(baseX, baseY);
+      ctx.lineTo(tipX, tipY);
+      ctx.stroke();
+
+      // Steel layer
+      ctx.strokeStyle = active ? "#7fffc4" : color;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(baseX + 5, baseY);
+      ctx.lineTo(tipX + 5, tipY);
+      ctx.stroke();
+
+      // Strip sensor
+      ctx.fillStyle = active ? "#00ff88" : color;
+      ctx.beginPath();
+      ctx.arc(tipX, tipY, 8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+
+      // Base clamp
+      ctx.fillStyle = "#263c5b";
+      ctx.fillRect(baseX - 22, baseY - 12, 44, 25);
+
+      ctx.strokeStyle = "#6688b5";
+      ctx.strokeRect(baseX - 22, baseY - 12, 44, 25);
+
+      return { x: tipX, y: tipY };
+    }
+
+    const tipA = drawStrip(
+      300, 1, p4.angleA,
+      (cfg.circuitA.targetTemp - cfg.circuitA.neutralTemp) * cfg.circuitA.anglePerDegC,
+      "#00e5ff", activeA
+    );
+
+    const tipB = drawStrip(
+      900, -1, p4.angleB,
+      (cfg.circuitB.targetTemp - cfg.circuitB.neutralTemp) * cfg.circuitB.anglePerDegC,
+      "#ff7b00", activeB
+    );
+
+    // Main relay connection
+    const relayX = 600;
+    const relayY = 285;
+
+    ctx.save();
+    ctx.lineWidth = 12;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#263c5b";
+
+    ctx.beginPath();
+    ctx.moveTo(tipA.x, tipA.y);
+    ctx.lineTo(relayX - 55, relayY);
+    ctx.lineTo(relayX + 55, relayY);
+    ctx.lineTo(tipB.x, tipB.y);
+    ctx.stroke();
+
+    ctx.restore();
+
+    function drawElectricalFlow(points, color, phase) {
+      const start = points[0];
+      const end = points[1];
+      const length = Math.hypot(end.x - start.x, end.y - start.y);
+      const progress = ((state.elapsedTime * 0.9 + phase) % 1 + 1) % 1;
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 18;
+      ctx.beginPath();
+      ctx.moveTo(start.x, start.y);
+      ctx.lineTo(end.x, end.y);
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(start.x + (end.x - start.x) * progress, start.y + (end.y - start.y) * progress, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    if (activeA) drawElectricalFlow([tipA, { x: relayX - 55, y: relayY }], "#00e5ff", 0);
+    if (activeB) drawElectricalFlow([{ x: relayX + 55, y: relayY }, tipB], "#ff7b00", 0.5);
+    if (relayActive) drawElectricalFlow([{ x: relayX - 55, y: relayY }, { x: relayX + 55, y: relayY }], "#00ff88", 0.25);
+
+    // Main relay box
+    ctx.fillStyle = "#101d30";
+    ctx.fillRect(relayX - 75, relayY - 48, 150, 96);
+
+    ctx.strokeStyle = relayActive ? "#00ff88" : "#6688b5";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(relayX - 75, relayY - 48, 150, 96);
+
+    ctx.fillStyle = relayActive ? "#00ff88" : "#ffd500";
+    ctx.font = "bold 17px Consolas";
+    ctx.textAlign = "center";
+    ctx.fillText("MAIN RELAY", relayX, relayY - 12);
+
+    ctx.font = "bold 14px Consolas";
+    ctx.fillText(
+      relayActive ? "ONLINE" : "OFFLINE",
+      relayX,
+      relayY + 17
+    );
+
+    ctx.textAlign = "left";
+
+    // Instructions inside the game scene
+    ctx.fillStyle = "#8ea5c8";
+    ctx.font = "bold 15px Consolas";
+    ctx.fillText("DUAL CIRCUIT CONTROL SYSTEM", 410, 75);
+
+    ctx.font = "13px Consolas";
+    ctx.fillText(`A / D : CIRCUIT A ${p4.selectedCircuit === "A" ? "[SELECTED]" : ""}`, 95, 285);
+    ctx.fillText(`LEFT / RIGHT : CIRCUIT B ${!p4.activatedA ? "[LOCKED]" : p4.selectedCircuit === "B" ? "[SELECTED]" : ""}`, 930, 285);
+    ctx.fillText("A RANGE 73–77°C", 195, 260);
+    ctx.fillText("B RANGE 98–102°C", 805, 260);
+    ctx.fillText("TAB : SWITCH CIRCUIT", 475, 390);
+    ctx.fillText("SPACE : ACTIVATE", 490, 415);
+
+    // Floor sparks
+    drawSparks();
+  }
+
+  // Phase 3 SPACE action: activates the circuit only within the 98°C–102°C heat threshold
+  function drawPhase5Scene(W, H) {
+    const cfg = PHASE_REGISTRY[state.activePhaseKey];
+    const p5 = state.phase5;
+    drawSubstationBackground(W, H);
+    drawMetalWallsAndFloor(W, H);
+
+    const count = p5.circuits.length;
+    const positions = count === 1 ? [600] : count === 2 ? [350, 850] : [230, 600, 970];
+    const relay = { x: 600, y: 295 };
+
+    ctx.save();
+    ctx.fillStyle = "#8ea5c8";
+    ctx.font = "bold 18px Consolas";
+    ctx.textAlign = "center";
+    ctx.fillText(`STAGE ${cfg.phase} · ${cfg.name.toUpperCase()}`, 600, 68);
+    ctx.font = "13px Consolas";
+    ctx.fillText(`ENERGY TOKENS ${p5.tokensCollected}/${cfg.requiredTokens}`, 600, 91);
+    ctx.restore();
+
+    p5.circuits.forEach((circuit, index) => {
+      const x = positions[index];
+      const selected = index === p5.selectedCircuit;
+      const ready = circuit.temperature >= circuit.matchMinTemp && circuit.temperature <= circuit.matchMaxTemp;
+      const color = circuit.active ? "#00ff88" : index % 2 === 0 ? "#00e5ff" : "#ff7b00";
+
+      ctx.save();
+      ctx.fillStyle = "rgba(8, 16, 29, 0.94)";
+      ctx.fillRect(x - 118, 135, 236, 100);
+      ctx.strokeStyle = selected ? "#ffd500" : color;
+      ctx.lineWidth = selected ? 3 : 2;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = circuit.active ? 16 : selected ? 8 : 0;
+      ctx.strokeRect(x - 118, 135, 236, 100);
+      ctx.shadowBlur = 0;
+      ctx.textAlign = "left";
+      ctx.fillStyle = color;
+      ctx.font = "bold 15px Consolas";
+      ctx.fillText(`${index + 1}. ${circuit.name}`, x - 100, 163);
+      ctx.fillStyle = "#e8f1ff";
+      ctx.font = "bold 23px Consolas";
+      ctx.fillText(`${circuit.temperature.toFixed(1)}°C`, x - 100, 197);
+      ctx.fillStyle = "#8ea5c8";
+      ctx.font = "12px Consolas";
+      ctx.fillText(`${circuit.matchMinTemp}–${circuit.matchMaxTemp}°C`, x + 8, 197);
+      ctx.fillStyle = circuit.active ? "#00ff88" : ready ? "#ffd500" : "#8ea5c8";
+      ctx.font = "bold 12px Consolas";
+      ctx.fillText(circuit.active ? "ONLINE" : ready ? "READY · SPACE" : selected ? "SELECTED" : "STANDBY", x - 100, 220);
+      ctx.restore();
+
+      const baseX = x;
+      const baseY = GAME_META.floorY - 70;
+      const tipX = baseX + (circuit.angle || 0) * 1.8;
+      const tipY = baseY - 115;
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.strokeStyle = circuit.active ? color : "#ff9a3c";
+      ctx.lineWidth = 9;
+      ctx.beginPath();
+      ctx.moveTo(baseX, baseY);
+      ctx.lineTo(tipX, tipY);
+      ctx.stroke();
+      ctx.strokeStyle = circuit.active ? "#c6fff0" : color;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(baseX + 4, baseY);
+      ctx.lineTo(tipX + 4, tipY);
+      ctx.stroke();
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(tipX, tipY, 7, 0, Math.PI * 2);
+      ctx.fill();
+      if (circuit.active) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 4;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 14;
+        ctx.beginPath();
+        ctx.moveTo(tipX, tipY);
+        ctx.lineTo(relay.x + (index - (count - 1) / 2) * 26, relay.y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    });
+
+    ctx.fillStyle = p5.finalRelayOnline ? "#00ff88" : "#ffd500";
+    ctx.fillRect(relay.x - 70, relay.y - 36, 140, 72);
+    ctx.strokeStyle = p5.finalRelayOnline ? "#00ff88" : "#6688b5";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(relay.x - 70, relay.y - 36, 140, 72);
+    ctx.fillStyle = "#07101c";
+    ctx.font = "bold 14px Consolas";
+    ctx.textAlign = "center";
+    ctx.fillText("FINAL RELAY", relay.x, relay.y - 5);
+    ctx.fillText(p5.finalRelayOnline ? "ONLINE" : "STANDBY", relay.x, relay.y + 17);
+
+    const pulse = 14 + Math.sin(state.elapsedTime * 6) * 3;
+    ctx.save();
+    ctx.translate(p5.tokenX, GAME_META.floorY - 94);
+    ctx.rotate(state.elapsedTime * 1.8);
+    ctx.shadowColor = "#ffd500";
+    ctx.shadowBlur = 22;
+    ctx.fillStyle = "#ffd500";
+    ctx.beginPath();
+    ctx.moveTo(0, -pulse);
+    ctx.lineTo(pulse * 0.72, 0);
+    ctx.lineTo(0, pulse);
+    ctx.lineTo(-pulse * 0.72, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    const playerY = GAME_META.floorY - 58;
+    ctx.fillStyle = "#b6d5f5";
+    ctx.fillRect(p5.playerX - 10, playerY - 34, 20, 27);
+    ctx.fillStyle = "#ffd4a3";
+    ctx.beginPath();
+    ctx.arc(p5.playerX, playerY - 43, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#00e5ff";
+    ctx.fillRect(p5.playerX - 12, playerY - 5, 9, 5);
+    ctx.fillRect(p5.playerX + 3, playerY - 5, 9, 5);
+
+    ctx.fillStyle = p5.surgeActive ? "#ff3b5c" : "#00ff88";
+    ctx.font = "bold 16px Consolas";
+    ctx.textAlign = "right";
+    ctx.fillText(cfg.surgeWindow ? (p5.surgeActive ? "SURGE ACTIVE · WAIT" : "SURGE SAFE WINDOW") : "WIND CONTROL", W - 65, 72);
+    ctx.fillStyle = "#8ea5c8";
+    ctx.font = "13px Consolas";
+    ctx.fillText(`WIND ${p5.wind >= 0 ? "+" : ""}${Math.round(p5.wind)}`, W - 65, 94);
+    ctx.textAlign = "left";
+    ctx.fillText("A / D TEMPERATURE · TAB SELECT · SPACE ACTIVATE", 65, 425);
+    drawSparks();
+  }
+
+  // Phase 3 SPACE action: activates the circuit only within the 98°C–102°C heat threshold
+  function attemptPhase3CircuitActivation() {
+    if (state.circuitActivated || state.mode !== "PLAYING") return;
+
+    const cfg = PHASE_REGISTRY["1-3"];
+    state.phase3Attempts += 1;
+
+    if (isPhase3ThresholdMatched()) {
+      state.circuitActivated = true;
+      state.mode = "ACTIVATING";
+      state.activationTimer = 0;
+      state.cameraShake = 8;
+      AudioEngine.circuitActivate();
+      showAlert("SUCCESS — CIRCUIT ACTIVATED!", "match", 3.0);
+
+      const tip = getPhase2StripTip(600, GAME_META.floorY - 66, state.stripAngle);
+      spawnSparks(tip.x, tip.y, 34, "#00ff88");
+      spawnSparks(900, 260, 22, "#00e5ff");
+    } else {
+      state.incorrectFlashTimer = 1.3;
+      state.cameraShake = 3.5;
+      AudioEngine.errorBuzz();
+
+      const hint =
+        state.currentTemperature < cfg.matchMinTemp
+          ? "TOO LOW — HEAT TO 98°C–102°C (↑)"
+          : "TOO HIGH — COOL TO 98°C–102°C (↓)";
+      showAlert(hint, "error", 2.3);
+      spawnSparks(600, GAME_META.floorY - 120, 12, "#ff3b5c");
     }
     updateHUD();
   }
@@ -994,17 +2136,22 @@
 
   // Updates all DOM HUD readouts, meters, progress bar, and status indicator
   function updateHUD() {
-    const isPhase2 = state.activePhaseKey === "1-2";
     const cfg = PHASE_REGISTRY[state.activePhaseKey] || PHASE_REGISTRY["1-1"];
     const temp = state.currentTemperature;
 
     dom.hudGameTitle.textContent = GAME_META.title;
     dom.hudLevel.textContent = `LEVEL ${cfg.level}`;
-    dom.hudPhase.textContent = `PHASE ${cfg.phase}`;
+    dom.hudPhase.textContent = state.activePhaseKey.startsWith("5-") ? `STAGE ${cfg.phase}` : `PHASE ${cfg.phase}`;
     dom.hudCurrentTemp.textContent = `${temp.toFixed(1)}°C`;
     dom.hudStripAngle.textContent = `${state.stripAngle.toFixed(1)}°`;
 
-    if (isPhase2) {
+    if (state.activePhaseKey.startsWith("5-")) {
+      updatePhase5HUD(cfg);
+    } else if (state.activePhaseKey === "1-4") {
+      updatePhase4HUD(cfg);
+    } else if (state.activePhaseKey === "1-3") {
+      updatePhase3HUD(cfg, temp);
+    } else if (state.activePhaseKey === "1-2") {
       updatePhase2HUD(cfg, temp);
     } else {
       updatePhase1HUD(cfg, temp);
@@ -1015,7 +2162,10 @@
     const matched = isTemperatureMatched();
 
     dom.hudTempTargetZone.style.display = "block";
+    dom.hudTempTargetZone.style.left = "60.8%";
+    dom.hudTempTargetZone.style.width = "3.4%";
     dom.hudTempTargetPin.style.display = "block";
+    dom.hudTempTargetPin.style.left = "62.5%";
     dom.hudTargetLabel.textContent = "TARGET TEMP";
     dom.hudTargetTemp.textContent = `${cfg.targetTemp}°C`;
     dom.hudTargetSub.textContent = "Range 73–77°C";
@@ -1112,15 +2262,300 @@
     }
   }
 
+  function updatePhase3HUD(cfg, temp) {
+    const matched = isPhase3ThresholdMatched();
+    const overheated = temp > cfg.matchMaxTemp;
+    const progressPct = getPhase3ProgressPercent();
+
+    // Position the target zone dynamically on the 10°C–135°C Phase 3 scale
+    const span = cfg.maxTemp - cfg.minTemp;
+    const zoneLeft = ((cfg.matchMinTemp - cfg.minTemp) / span) * 100;
+    const zoneWidth = ((cfg.matchMaxTemp - cfg.matchMinTemp) / span) * 100;
+    const pinLeft = ((cfg.targetTemp - cfg.minTemp) / span) * 100;
+
+    dom.hudTempTargetZone.style.display = "block";
+    dom.hudTempTargetZone.style.left = `${zoneLeft.toFixed(1)}%`;
+    dom.hudTempTargetZone.style.width = `${zoneWidth.toFixed(1)}%`;
+    dom.hudTempTargetPin.style.display = "block";
+    dom.hudTempTargetPin.style.left = `${pinLeft.toFixed(1)}%`;
+
+    const tempPct = Math.max(0, Math.min(100, ((temp - cfg.minTemp) / span) * 100));
+    dom.hudTempFill.style.width = `${tempPct.toFixed(1)}%`;
+
+    dom.hudCurrentTemp.className = "telemetry-value";
+    if (matched) {
+      dom.hudCurrentTemp.classList.add("temp-match");
+    } else if (overheated) {
+      dom.hudCurrentTemp.classList.add("temp-over");
+    } else if (temp >= 55) {
+      dom.hudCurrentTemp.classList.add("temp-warm");
+    } else {
+      dom.hudCurrentTemp.classList.add("temp-cool");
+    }
+
+    dom.hudTargetLabel.textContent = "TARGET TEMP";
+    dom.hudTargetTemp.textContent = `${cfg.targetTemp}°C`;
+    dom.hudTargetSub.textContent = `Range ${cfg.matchMinTemp}–${cfg.matchMaxTemp}°C`;
+    dom.hudAngleLabel.textContent = "STRIP ANGLE";
+    dom.hudAngleSub.textContent = "Temp ↑ / ↓";
+    dom.hudStatusLabel.textContent = "CIRCUIT STATUS";
+
+    dom.hudProgressValue.textContent = `${progressPct}%`;
+    dom.hudProgressFill.style.width = `${progressPct}%`;
+
+    dom.hudCircuitDot.className = "status-dot";
+    dom.hudCircuitStatus.className = "telemetry-value";
+
+    if (state.circuitActivated) {
+      dom.hudCircuitDot.classList.add("status-matched");
+      dom.hudCircuitStatus.classList.add("status-text-matched");
+      dom.hudCircuitStatus.textContent = "ACTIVATED";
+    } else if (state.incorrectFlashTimer > 0) {
+      dom.hudCircuitDot.classList.add("status-error");
+      dom.hudCircuitStatus.classList.add("status-text-error");
+      dom.hudCircuitStatus.textContent = overheated ? "TOO HIGH" : "TOO LOW";
+    } else if (matched) {
+      dom.hudCircuitDot.classList.add("status-matched");
+      dom.hudCircuitStatus.classList.add("status-text-matched");
+      dom.hudCircuitStatus.textContent = "READY (SPACE)";
+    } else if (overheated) {
+      dom.hudCircuitDot.classList.add("status-error");
+      dom.hudCircuitStatus.classList.add("status-text-error");
+      dom.hudCircuitStatus.textContent = "OVERHEAT (>102°C)";
+    } else {
+      dom.hudCircuitDot.classList.add("status-locked");
+      dom.hudCircuitStatus.classList.add("status-text-locked");
+      dom.hudCircuitStatus.textContent = "INACTIVE";
+    }
+  }
+
+  function updatePhase4HUD(cfg) {
+    const p4 = state.phase4;
+    const readyA = isPhase4ReadyA();
+    const readyB = isPhase4ReadyB();
+
+    dom.p4CardA.classList.toggle("p4-selected", p4.selectedCircuit === "A");
+    dom.p4CardB.classList.toggle("p4-selected", p4.selectedCircuit === "B");
+    dom.p4CardA.classList.toggle("p4-active", p4.activatedA);
+    dom.p4CardB.classList.toggle("p4-active", p4.activatedB);
+
+    // Circuit A telemetry
+    dom.p4TempA.textContent = `${p4.tempA.toFixed(1)}°C`;
+    dom.p4AngleA.textContent = `Angle: ${p4.angleA.toFixed(1)}°`;
+    const pctA = Math.max(0, Math.min(100, ((p4.tempA - cfg.circuitA.minTemp) / (cfg.circuitA.maxTemp - cfg.circuitA.minTemp)) * 100));
+    const zoneLeftA = ((cfg.circuitA.matchMinTemp - cfg.circuitA.minTemp) / (cfg.circuitA.maxTemp - cfg.circuitA.minTemp)) * 100;
+    const zoneWidthA = ((cfg.circuitA.matchMaxTemp - cfg.circuitA.matchMinTemp) / (cfg.circuitA.maxTemp - cfg.circuitA.minTemp)) * 100;
+    dom.p4ZoneA.style.left = `${zoneLeftA.toFixed(1)}%`;
+    dom.p4ZoneA.style.width = `${zoneWidthA.toFixed(1)}%`;
+    dom.p4FillA.style.width = `${pctA.toFixed(1)}%`;
+
+    dom.p4TempA.className = "telemetry-value";
+    dom.p4TempA.classList.add(p4.activatedA || readyA ? "temp-match" : p4.tempA > cfg.circuitA.matchMaxTemp ? "temp-over" : "temp-cool");
+
+    dom.p4StatusA.className = "p4-status-tag";
+    if (p4.activatedA) {
+      dom.p4StatusA.classList.add("status-text-matched");
+      dom.p4StatusA.textContent = "CIRCUIT A ACTIVATED";
+    } else if (p4.flashA > 0) {
+      dom.p4StatusA.classList.add("status-text-error");
+      dom.p4StatusA.textContent = p4.tempA < cfg.circuitA.matchMinTemp ? "TOO LOW" : "TOO HIGH";
+    } else if (readyA) {
+      dom.p4StatusA.classList.add("status-text-matched");
+      dom.p4StatusA.textContent = "CIRCUIT A READY";
+    } else {
+      dom.p4StatusA.classList.add("status-text-locked");
+      dom.p4StatusA.textContent = "LOCKED";
+    }
+
+    // Circuit B telemetry
+    dom.p4TempB.textContent = `${p4.tempB.toFixed(1)}°C`;
+    dom.p4AngleB.textContent = `Angle: ${p4.angleB.toFixed(1)}°`;
+    const pctB = Math.max(0, Math.min(100, ((p4.tempB - cfg.circuitB.minTemp) / (cfg.circuitB.maxTemp - cfg.circuitB.minTemp)) * 100));
+    const zoneLeftB = ((cfg.circuitB.matchMinTemp - cfg.circuitB.minTemp) / (cfg.circuitB.maxTemp - cfg.circuitB.minTemp)) * 100;
+    const zoneWidthB = ((cfg.circuitB.matchMaxTemp - cfg.circuitB.matchMinTemp) / (cfg.circuitB.maxTemp - cfg.circuitB.minTemp)) * 100;
+    dom.p4ZoneB.style.left = `${zoneLeftB.toFixed(1)}%`;
+    dom.p4ZoneB.style.width = `${zoneWidthB.toFixed(1)}%`;
+    dom.p4FillB.style.width = `${pctB.toFixed(1)}%`;
+
+    dom.p4TempB.className = "telemetry-value";
+    dom.p4TempB.classList.add(p4.activatedB || readyB ? "temp-match" : p4.tempB > cfg.circuitB.matchMaxTemp ? "temp-over" : "temp-warm");
+
+    dom.p4StatusB.className = "p4-status-tag";
+    if (p4.activatedB) {
+      dom.p4StatusB.classList.add("status-text-matched");
+      dom.p4StatusB.textContent = "CIRCUIT B ACTIVATED";
+    } else if (!p4.activatedA) {
+      dom.p4StatusB.classList.add("status-text-locked");
+      dom.p4StatusB.textContent = "LOCKED (NEED A)";
+    } else if (p4.flashB > 0) {
+      dom.p4StatusB.classList.add("status-text-error");
+      dom.p4StatusB.textContent = p4.tempB < cfg.circuitB.matchMinTemp ? "TOO LOW" : "TOO HIGH";
+    } else if (readyB) {
+      dom.p4StatusB.classList.add("status-text-matched");
+      dom.p4StatusB.textContent = "CIRCUIT B READY";
+    } else {
+      dom.p4StatusB.classList.add("status-text-locked");
+      dom.p4StatusB.textContent = "UNLOCKED";
+    }
+
+    // Main relay & live score
+    dom.p4Score.textContent = `SCORE: ${state.cumulativeScore + p4.liveScore}`;
+    dom.p4RelayDot.className = "status-dot";
+    dom.p4RelayStatus.className = "telemetry-value";
+    if (p4.relayOnline) {
+      dom.p4RelayDot.classList.add("status-matched");
+      dom.p4RelayStatus.classList.add("status-text-matched");
+      dom.p4RelayStatus.textContent = "MAIN RELAY ONLINE";
+    } else if (p4.activatedA && p4.activatedB) {
+      dom.p4RelayDot.classList.add("status-matched");
+      dom.p4RelayStatus.classList.add("status-text-matched");
+      dom.p4RelayStatus.textContent = "READY (SPACE)";
+    } else {
+      dom.p4RelayDot.classList.add("status-locked");
+      dom.p4RelayStatus.classList.add("status-text-locked");
+      dom.p4RelayStatus.textContent = "OFFLINE";
+    }
+  }
+
+  function updatePhase5HUD(cfg) {
+    const p5 = state.phase5;
+    const circuit = p5.circuits[p5.selectedCircuit] || p5.circuits[0];
+    if (!circuit) return;
+
+    const span = circuit.maxTemp - circuit.minTemp;
+    const fill = Math.max(0, Math.min(100, ((circuit.temperature - circuit.minTemp) / span) * 100));
+    const zoneLeft = ((circuit.matchMinTemp - circuit.minTemp) / span) * 100;
+    const zoneWidth = ((circuit.matchMaxTemp - circuit.matchMinTemp) / span) * 100;
+    dom.p5CircuitName.textContent = `${circuit.name} · ${p5.selectedCircuit + 1}/${p5.circuits.length}`;
+    dom.p5Temperature.textContent = `${circuit.temperature.toFixed(1)}°C`;
+    dom.p5Temperature.className = "telemetry-value";
+    dom.p5Temperature.classList.add(circuit.active ? "temp-match" : circuit.temperature > circuit.matchMaxTemp ? "temp-over" : "temp-cool");
+    dom.p5TemperatureFill.style.width = `${fill.toFixed(1)}%`;
+    dom.p5TargetZone.style.left = `${zoneLeft.toFixed(1)}%`;
+    dom.p5TargetZone.style.width = `${zoneWidth.toFixed(1)}%`;
+    dom.p5TargetRange.textContent = `TARGET ${circuit.targetTemp}°C · RANGE ${circuit.matchMinTemp}–${circuit.matchMaxTemp}°C`;
+    dom.p5CircuitStatus.className = "p4-status-tag";
+    if (circuit.active) {
+      dom.p5CircuitStatus.classList.add("status-text-matched");
+      dom.p5CircuitStatus.textContent = "ACTIVATED";
+    } else if (p5.selectedCircuit !== p5.expectedCircuit) {
+      dom.p5CircuitStatus.classList.add("status-text-locked");
+      dom.p5CircuitStatus.textContent = "OUT OF ORDER";
+    } else if (circuit.temperature >= circuit.matchMinTemp && circuit.temperature <= circuit.matchMaxTemp) {
+      dom.p5CircuitStatus.classList.add("status-text-matched");
+      dom.p5CircuitStatus.textContent = "READY";
+    } else {
+      dom.p5CircuitStatus.classList.add("status-text-locked");
+      dom.p5CircuitStatus.textContent = "ADJUSTING";
+    }
+
+    dom.p5CircuitList.replaceChildren();
+    p5.circuits.forEach((item, index) => {
+      const row = document.createElement("span");
+      row.className = `p5-circuit-chip${index === p5.selectedCircuit ? " selected" : ""}${item.active ? " active" : ""}`;
+      row.textContent = `${index + 1}. ${item.name}: ${item.active ? "ONLINE" : `${item.temperature.toFixed(0)}°C`}`;
+      dom.p5CircuitList.appendChild(row);
+    });
+
+    dom.p5Score.textContent = `SCORE: ${state.cumulativeScore + (p5.liveScore || 0)}`;
+    dom.p5RunStatus.textContent = `TOKENS ${p5.tokensCollected} / ${cfg.requiredTokens} · ${p5.expectedCircuit}/${p5.circuits.length} ONLINE`;
+    dom.p5RunStatus.className = `telemetry-value ${p5.finalRelayOnline ? "status-text-matched" : "status-text-locked"}`;
+    if (cfg.surgeWindow) {
+      dom.p5WindStatus.textContent = `${p5.surgeActive ? "SURGE" : "SAFE WINDOW"} · WIND ${p5.wind >= 0 ? "+" : ""}${Math.round(p5.wind)}`;
+      dom.p5WindStatus.className = `telemetry-sub ${p5.surgeActive ? "status-text-error" : "status-text-matched"}`;
+    } else {
+      dom.p5WindStatus.textContent = `WIND ${Math.round(p5.wind)} · ${p5.wind === 0 ? "CALM" : "ACTIVE"}`;
+      dom.p5WindStatus.className = "telemetry-sub";
+    }
+  }
+
   // --------------------------------------------------------------------------
-  // 9. Phase Completion & Next-Phase Transitions (Phase 1 -> 2 -> 3)
+  // 9. Phase Completion & Next-Phase Transitions (Phase 1 -> 2 -> 3 -> 4 -> 5)
   // --------------------------------------------------------------------------
   function completePhase() {
-    const isPhase2 = state.activePhaseKey === "1-2";
-    const cfg = PHASE_REGISTRY[state.activePhaseKey];
-    state.completedPhaseKey = state.activePhaseKey;
+    const phaseKey = state.activePhaseKey;
+    const cfg = PHASE_REGISTRY[phaseKey];
+    state.completedPhaseKey = phaseKey;
 
-    if (isPhase2) {
+    if (phaseKey.startsWith("5-")) {
+      const p5 = state.phase5;
+      const stageNumber = cfg.phase;
+      const stageBonus = Math.max(250, Math.round(700 - state.phaseTime * 8));
+      const stageScore = (p5.liveScore || 0) + stageBonus;
+      state.scoreBreakdown = { precision: p5.liveScore || 0, inspection: 100 * cfg.requiredTokens, time: stageBonus, total: stageScore };
+      state.cumulativeScore += stageScore;
+      if (!p5.completedStages.includes(stageNumber)) p5.completedStages.push(stageNumber);
+
+      if (phaseKey === "5-20") {
+        PHASE_REGISTRY["1-5"].unlocked = true;
+        dom.phase5CarryScore.textContent = `${state.cumulativeScore}`;
+        dom.phase5CompletedStages.textContent = p5.completedStages.join(" · ");
+        state.mode = "PHASE5";
+        dom.overlayPhase5.classList.add("active");
+        return;
+      }
+
+      dom.completeEyebrow.textContent = `STAGE ${stageNumber} CLEAR · ${cfg.name.toUpperCase()}`;
+      dom.completeTitle.textContent = `STAGE ${stageNumber} COMPLETED`;
+      dom.completeSubtitle.textContent = `${p5.circuits.length} circuit${p5.circuits.length === 1 ? "" : "s"} latched, ${p5.tokensCollected} energy token${p5.tokensCollected === 1 ? "" : "s"} secured.`;
+      dom.scorePrecisionLabel.textContent = "Circuit Precision Bonus";
+      dom.scoreInspectLabel.textContent = "Energy Token Bonus";
+      dom.scoreTimeLabel.textContent = "Stage Efficiency Bonus";
+      dom.scorePrecision.textContent = `+${state.scoreBreakdown.precision}`;
+      dom.scoreInspect.textContent = `+${state.scoreBreakdown.inspection}`;
+      dom.scoreTime.textContent = `+${state.scoreBreakdown.time}`;
+      dom.scoreTotal.textContent = `${stageScore}`;
+      dom.btnContinuePhase2.textContent = `CONTINUE TO STAGE ${stageNumber + 1}`;
+      setOverlayState("COMPLETED");
+      return;
+    } else if (phaseKey === "1-4") {
+      const p4 = state.phase4;
+      const devTotal =
+        Math.abs(p4.tempA - cfg.circuitA.targetTemp) +
+        Math.abs(p4.tempB - cfg.circuitB.targetTemp);
+      const precisionBonus = Math.round(Math.max(500, 1200 - devTotal * 90));
+      const sequenceBonus = p4.attempts <= 3 ? 400 : Math.max(150, 400 - (p4.attempts - 3) * 60);
+      const timeBonus = Math.round(Math.max(150, 700 - state.phaseTime * 6));
+      const totalScore = precisionBonus + sequenceBonus + timeBonus;
+
+      state.scoreBreakdown = {
+        precision: precisionBonus,
+        inspection: sequenceBonus,
+        time: timeBonus,
+        total: totalScore
+      };
+      state.cumulativeScore += totalScore;
+
+      dom.completeEyebrow.textContent = "DUAL CONDUIT SYNCHRONIZED · MAIN RELAY ONLINE";
+      dom.completeTitle.textContent = "PHASE 4 COMPLETED";
+      dom.completeSubtitle.textContent = "Circuits A & B stabilized in sequence and substation Main Relay energized!";
+      dom.scorePrecisionLabel.textContent = "Dual-Circuit Precision Bonus";
+      dom.scoreInspectLabel.textContent = "Sequential Activation Bonus";
+      dom.scoreTimeLabel.textContent = "Time Efficiency Bonus";
+      dom.btnContinuePhase2.textContent = "CONTINUE TO PHASE 5";
+    } else if (phaseKey === "1-3") {
+      const tempDeviation = Math.abs(state.currentTemperature - cfg.targetTemp);
+      const precisionBonus = Math.round(Math.max(500, 1000 - tempDeviation * 150));
+      const attemptBonus = state.phase3Attempts <= 1 ? 350 : Math.max(100, 350 - (state.phase3Attempts - 1) * 75);
+      const timeBonus = Math.round(Math.max(150, 650 - state.phaseTime * 7));
+      const totalScore = precisionBonus + attemptBonus + timeBonus;
+
+      state.scoreBreakdown = {
+        precision: precisionBonus,
+        inspection: attemptBonus,
+        time: timeBonus,
+        total: totalScore
+      };
+      state.cumulativeScore += totalScore;
+
+      dom.completeEyebrow.textContent = "HEAT THRESHOLD LOCKED · CIRCUIT ENERGIZED";
+      dom.completeTitle.textContent = "PHASE 3 COMPLETED";
+      dom.completeSubtitle.textContent = "100°C thermal threshold reached and laboratory circuit activated!";
+      dom.scorePrecisionLabel.textContent = "Threshold Precision Bonus";
+      dom.scoreInspectLabel.textContent = "Clean Activation Bonus";
+      dom.scoreTimeLabel.textContent = "Time Efficiency Bonus";
+      dom.btnContinuePhase2.textContent = "CONTINUE TO PHASE 4";
+    } else if (phaseKey === "1-2") {
       const angleDeviation = Math.abs(state.stripAngle - cfg.targetAngle);
       const precisionBonus = Math.round(Math.max(500, 1000 - angleDeviation * 140));
       const calibrationBonus = state.phase2Checks <= 1 ? 300 : Math.max(100, 300 - (state.phase2Checks - 1) * 60);
@@ -1174,19 +2609,37 @@
     setOverlayState("COMPLETED");
   }
 
-  // Advances cleanly: Phase 1 -> launches Phase 2; Phase 2 -> unlocks Phase 3 placeholder
+  // Advances cleanly: Phase 1 -> 2 -> 3 -> 4 -> unlocks Phase 5 placeholder
   function proceedToNextPhase() {
     if (state.completedPhaseKey === "1-1") {
       startPhase("1-2");
-    } else {
+    } else if (state.completedPhaseKey === "1-2") {
       PHASE_REGISTRY["1-3"].unlocked = true;
-      state.activePhaseKey = "1-3";
-      dom.hudLevel.textContent = "LEVEL 1";
-      dom.hudPhase.textContent = "PHASE 3";
-      dom.hudPhaseSubtitle.textContent = "Phase 3: Unlocked";
+      startPhase("1-3");
+    } else if (state.completedPhaseKey === "1-3") {
+      PHASE_REGISTRY["1-4"].unlocked = true;
+      startPhase("1-4");
+    } else if (state.completedPhaseKey === "1-4") {
+      PHASE_REGISTRY["5-17"].unlocked = true;
+      startPhase("5-17");
+    } else if (state.completedPhaseKey === "5-17") {
+      PHASE_REGISTRY["5-18"].unlocked = true;
+      startPhase("5-18");
+    } else if (state.completedPhaseKey === "5-18") {
+      PHASE_REGISTRY["5-19"].unlocked = true;
+      startPhase("5-19");
+    } else if (state.completedPhaseKey === "5-19") {
+      PHASE_REGISTRY["5-20"].unlocked = true;
+      startPhase("5-20");
+    } else {
+      PHASE_REGISTRY["1-5"].unlocked = true;
+      state.activePhaseKey = "1-5";
+      dom.hudLevel.textContent = "LEVEL 2";
+      dom.hudPhase.textContent = "PHASE 5";
+      dom.hudPhaseSubtitle.textContent = "Phase 5: Unlocked";
       dom.hudPhaseSubtitle.classList.remove("hidden");
-      dom.phase3CarryScore.textContent = `${state.cumulativeScore}`;
-      setOverlayState("PHASE3");
+      dom.phase5CarryScore.textContent = `${state.cumulativeScore}`;
+      setOverlayState("PHASE5");
     }
   }
 
@@ -1271,7 +2724,13 @@
 
     if (state.mode === "PLAYING") {
       state.phaseTime += dt;
-      if (state.activePhaseKey === "1-2") {
+      if (state.activePhaseKey.startsWith("5-")) {
+        updatePhase5Stage(dt);
+      } else if (state.activePhaseKey === "1-4") {
+        updatePhase4Circuits(dt);
+      } else if (state.activePhaseKey === "1-3") {
+        updatePhase3HeatThreshold(dt);
+      } else if (state.activePhaseKey === "1-2") {
         updatePhase2ThermalBending(dt);
       } else {
         updatePlayerMovement(dt);
@@ -1287,11 +2746,11 @@
       updateParticles(dt);
       updateTimers(dt);
       if (Math.random() < dt * 20) {
-        const sparkX = state.activePhaseKey === "1-2" ? 660 : 950;
-        const sparkY = state.activePhaseKey === "1-2" ? 310 : GAME_META.floorY - 125;
+        const sparkX = state.activePhaseKey === "1-4" ? 600 : state.activePhaseKey === "1-3" ? 730 : state.activePhaseKey === "1-2" ? 660 : 950;
+        const sparkY = state.activePhaseKey === "1-4" ? 200 : state.activePhaseKey === "1-3" ? 280 : state.activePhaseKey === "1-2" ? 310 : GAME_META.floorY - 125;
         spawnSparks(sparkX + (Math.random() - 0.5) * 40, sparkY, 2, "#00ff88");
       }
-      if (state.activationTimer >= 1.65) {
+      if (state.activationTimer >= 1.7) {
         completePhase();
       }
       updateHUD();
@@ -1304,7 +2763,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 11. 2D Industrial Canvas Renderer (Phase 1 & Phase 2 Environments)
+  // 11. 2D Industrial Canvas Renderer (Phases 1, 2, 3 & 4 Environments)
   // --------------------------------------------------------------------------
   function renderScene() {
     const W = GAME_META.canvasWidth;
@@ -1317,7 +2776,13 @@
       ctx.translate(dx, dy);
     }
 
-    if (state.activePhaseKey === "1-2") {
+    if (state.activePhaseKey.startsWith("5-")) {
+      drawPhase5Scene(W, H);
+    } else if (state.activePhaseKey === "1-4") {
+      drawPhase4Scene(W, H);
+    } else if (state.activePhaseKey === "1-3") {
+      drawPhase3Scene(W, H);
+    } else if (state.activePhaseKey === "1-2") {
       drawPhase2Scene(W, H);
     } else {
       drawSubstationBackground(W, H);
@@ -1335,7 +2800,7 @@
     ctx.restore();
   }
 
-  // Computes curved bimetallic tip coordinates for Phase 2 central calibration rig
+  // Computes curved bimetallic tip coordinates for central laboratory rigs (Phases 2 & 3)
   function getPhase2StripTip(baseX, baseY, angleDeg) {
     const length = 188;
     const rad = (angleDeg * Math.PI) / 180;
@@ -1343,6 +2808,329 @@
       x: baseX + Math.sin(rad) * length,
       y: baseY - Math.cos(rad) * length
     };
+  }
+
+  // Renders Phase 3's Heat Threshold Laboratory (Thermal Lab 03)
+  function drawPhase3Scene(W, H) {
+    drawSubstationBackground(W, H);
+    drawMetalWallsAndFloor(W, H);
+
+    const cfg = PHASE_REGISTRY["1-3"];
+    const centerX = 600;
+    const baseY = GAME_META.floorY - 66;
+    const matched = isPhase3ThresholdMatched();
+    const overheated = state.currentTemperature > cfg.matchMaxTemp;
+    const active = state.circuitActivated;
+
+    // Target bend angle corresponding to 100°C threshold (42.0°)
+    const targetAngle = (cfg.targetTemp - cfg.neutralTemp) * cfg.anglePerDegC;
+    const minTargetAngle = (cfg.matchMinTemp - cfg.neutralTemp) * cfg.anglePerDegC;
+    const maxTargetAngle = (cfg.matchMaxTemp - cfg.neutralTemp) * cfg.anglePerDegC;
+    const contactTip = getPhase2StripTip(centerX, baseY, targetAngle);
+
+    // 1. Heating System Pedestal & Induction Burner
+    drawPhase3HeatingSystem(centerX, matched, overheated, active);
+
+    // 2. Protractor Scale & Green Heat Threshold Zone (98°C–102°C)
+    const dialRadius = 212;
+    ctx.save();
+    ctx.strokeStyle = "rgba(0, 229, 255, 0.2)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(centerX, baseY, dialRadius, -Math.PI * 0.65, -Math.PI * 0.1);
+    ctx.stroke();
+
+    const startRad = -Math.PI / 2 + (minTargetAngle * Math.PI) / 180;
+    const endRad = -Math.PI / 2 + (maxTargetAngle * Math.PI) / 180;
+    ctx.fillStyle = active || matched ? "rgba(0, 255, 136, 0.28)" : "rgba(0, 255, 136, 0.12)";
+    ctx.beginPath();
+    ctx.moveTo(centerX, baseY);
+    ctx.arc(centerX, baseY, dialRadius, startRad, endRad);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = "#00ff88";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(centerX, baseY, dialRadius, startRad, endRad);
+    ctx.stroke();
+    ctx.restore();
+
+    // 3. Circuit Connection & Target Contact Terminal at 100°C Position
+    drawPhase3CircuitConnection(contactTip, matched, overheated, active);
+
+    // 4. Central Temperature-Reactive Bimetallic Strip
+    const tip = getPhase2StripTip(centerX, baseY, state.stripAngle);
+    const mid = getPhase2StripTip(centerX, baseY, state.stripAngle * 0.42);
+    const ctrlX = centerX + (mid.x - centerX) * 0.55;
+    const ctrlY = baseY - (baseY - mid.y) * 0.55;
+
+    // Subtle thermal shimmer vibration when overheating above 102°C
+    const jitterX = overheated && !active ? (Math.random() - 0.5) * 2.5 : 0;
+
+    ctx.save();
+    ctx.lineCap = "round";
+
+    // High-expansion copper layer shifts warmer as temperature climbs
+    ctx.strokeStyle = overheated ? "#ff4d6d" : "#ff9a3c";
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(centerX - 4, baseY);
+    ctx.quadraticCurveTo(ctrlX - 4 + jitterX, ctrlY, tip.x - 4 + jitterX, tip.y);
+    ctx.stroke();
+
+    // Low-expansion invar/steel layer
+    ctx.strokeStyle = matched || active ? "#7fffc4" : "#8ec5ff";
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.moveTo(centerX + 4, baseY);
+    ctx.quadraticCurveTo(ctrlX + 4 + jitterX, ctrlY, tip.x + 4 + jitterX, tip.y);
+    ctx.stroke();
+
+    // Live strip tip sensor head colored by thermal state
+    const tipColor = active || matched
+      ? "#00ff88"
+      : overheated
+        ? "#ff3b5c"
+        : state.currentTemperature < 45
+          ? "#00e5ff"
+          : "#ffd500";
+    ctx.shadowColor = tipColor;
+    ctx.shadowBlur = 18;
+    ctx.fillStyle = tipColor;
+    ctx.beginPath();
+    ctx.arc(tip.x + jitterX, tip.y, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Electrical arc bridges strip tip to contact terminal when matched or activated
+    if (matched || active) {
+      drawLightningArc(tip.x, tip.y, contactTip.x, contactTip.y, "#00ff88");
+    }
+
+    // Strip clamp collar
+    ctx.fillStyle = "#2b4266";
+    ctx.fillRect(centerX - 24, baseY - 14, 48, 24);
+    ctx.strokeStyle = "#5b80b8";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(centerX - 24, baseY - 14, 48, 24);
+
+    // 5. Left Temperature Meter & Right Lab Telemetry Panel
+    drawPhase3TemperatureMeter(cfg, matched, overheated);
+    drawPhase3CircuitStatusPanel(cfg, matched, overheated, active);
+
+    drawSparks();
+  }
+
+  function drawPhase3HeatingSystem(centerX, matched, overheated, active) {
+    const fy = GAME_META.floorY;
+    const heatNorm = Math.max(0, Math.min(1, (state.currentTemperature - 20) / 110));
+
+    // Heavy induction furnace housing
+    ctx.fillStyle = "#16243b";
+    ctx.fillRect(centerX - 124, fy - 66, 248, 66);
+    ctx.strokeStyle = overheated ? "#ff3b5c" : matched || active ? "#00ff88" : "#35517a";
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(centerX - 124, fy - 66, 248, 66);
+
+    // Radiant heat aura rising from burner coils
+    const auraColor = active || matched
+      ? "rgba(0, 255, 136, 0.28)"
+      : overheated
+        ? "rgba(255, 59, 92, 0.36)"
+        : `rgba(255, 123, 0, ${0.08 + heatNorm * 0.32})`;
+    const rad = ctx.createRadialGradient(centerX, fy - 66, 10, centerX, fy - 110, 145);
+    rad.addColorStop(0, auraColor);
+    rad.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = rad;
+    ctx.fillRect(centerX - 150, fy - 240, 300, 180);
+
+    // Animated heating coil bars inside furnace grille
+    for (let i = 0; i < 6; i++) {
+      const cx = centerX - 88 + i * 32;
+      const flicker = 0.75 + Math.sin(state.elapsedTime * 8 + i) * 0.25;
+      ctx.fillStyle = overheated
+        ? `rgba(255, 59, 92, ${0.4 + heatNorm * 0.6 * flicker})`
+        : `rgba(255, 135, 30, ${0.22 + heatNorm * 0.75 * flicker})`;
+      ctx.fillRect(cx, fy - 52, 20, 14);
+    }
+
+    ctx.fillStyle = "#8ea5c8";
+    ctx.font = "bold 11px Consolas, monospace";
+    ctx.fillText("THERMAL LAB 03 · INDUCTION HEATER", centerX - 112, fy - 16);
+  }
+
+  function drawPhase3CircuitConnection(contactTip, matched, overheated, active) {
+    const relayX = 910;
+    const relayY = 235;
+    const busColor = active
+      ? "#00ff88"
+      : matched
+        ? "#00ffaa"
+        : overheated
+          ? "#ff3b5c"
+          : "#ff7b00";
+
+    // Circuit busbar conduit connecting target contact terminal to lab power node
+    ctx.save();
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "#1b2b44";
+    ctx.lineWidth = 18;
+    ctx.beginPath();
+    ctx.moveTo(contactTip.x, contactTip.y);
+    ctx.lineTo(820, contactTip.y);
+    ctx.lineTo(820, relayY + 40);
+    ctx.lineTo(relayX, relayY + 40);
+    ctx.stroke();
+
+    ctx.strokeStyle = active || matched ? busColor : "#122238";
+    ctx.shadowColor = busColor;
+    ctx.shadowBlur = active ? 22 : matched ? 12 : 0;
+    ctx.lineWidth = active ? 6 : 4;
+    ctx.stroke();
+    ctx.restore();
+
+    // Target contact terminal ring at 100°C bend position
+    const pulse = 13 + Math.sin(state.elapsedTime * 5) * 2.5;
+    ctx.save();
+    ctx.strokeStyle = active || matched ? "#00ff88" : overheated ? "#ff3b5c" : "#ffd500";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(contactTip.x, contactTip.y, pulse, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = active || matched ? "#00ff88" : "#16243b";
+    ctx.beginPath();
+    ctx.arc(contactTip.x, contactTip.y, 7, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = active || matched ? "#00ff88" : "#ffd500";
+    ctx.font = "bold 12px Consolas, monospace";
+    ctx.fillText("100°C CONTACT", contactTip.x - 42, contactTip.y - 22);
+    ctx.restore();
+
+    // High-voltage relay box & glowing target indicator dome
+    ctx.fillStyle = "#142136";
+    ctx.fillRect(relayX, relayY, 130, 88);
+    ctx.strokeStyle = busColor;
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(relayX, relayY, 130, 88);
+
+    ctx.save();
+    ctx.shadowColor = busColor;
+    ctx.shadowBlur = active || matched ? 24 : 10;
+    ctx.fillStyle = busColor;
+    ctx.beginPath();
+    ctx.arc(relayX + 65, relayY - 14, 14, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.fillStyle = "#8ea5c8";
+    ctx.font = "bold 11px Consolas, monospace";
+    ctx.fillText("CIRCUIT RELAY", relayX + 20, relayY + 28);
+    ctx.fillStyle = busColor;
+    ctx.fillText(
+      active ? "ENERGIZED!" : matched ? "READY (SPACE)" : overheated ? "OVERHEATED" : "INACTIVE",
+      relayX + 18,
+      relayY + 56
+    );
+
+    if (active) {
+      drawLightningArc(contactTip.x, contactTip.y, 820, contactTip.y, "#00ff88");
+      drawLightningArc(820, relayY + 40, relayX + 10, relayY + 40, "#00e5ff");
+    }
+  }
+
+  function drawPhase3TemperatureMeter(cfg, matched, overheated) {
+    const x = 110;
+    const y = 175;
+    const w = 195;
+    const h = 275;
+
+    ctx.fillStyle = "#0b1322";
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = matched ? "#00ff88" : overheated ? "#ff3b5c" : "#2b4469";
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(x, y, w, h);
+
+    ctx.fillStyle = "#8ea5c8";
+    ctx.font = "bold 11px Consolas, monospace";
+    ctx.fillText("HEAT THRESHOLD METER", x + 14, y + 24);
+
+    const tempColor = matched ? "#00ff88" : overheated ? "#ff3b5c" : state.currentTemperature >= 55 ? "#ff9a3c" : "#00e5ff";
+    ctx.fillStyle = tempColor;
+    ctx.font = "bold 28px Consolas, monospace";
+    ctx.fillText(`${state.currentTemperature.toFixed(1)}°C`, x + 14, y + 60);
+
+    const gx = x + 26;
+    const gy = y + 84;
+    const gh = 165;
+    ctx.fillStyle = "#121f36";
+    ctx.fillRect(gx, gy, 24, gh);
+    ctx.strokeStyle = "#334f7a";
+    ctx.strokeRect(gx, gy, 24, gh);
+
+    const span = cfg.maxTemp - cfg.minTemp;
+    const ratio = Math.max(0, Math.min(1, (state.currentTemperature - cfg.minTemp) / span));
+    const fillH = gh * ratio;
+    const grad = ctx.createLinearGradient(0, gy + gh, 0, gy);
+    grad.addColorStop(0, "#00e5ff");
+    grad.addColorStop(0.6, "#ff7b00");
+    grad.addColorStop(0.75, "#00ff88");
+    grad.addColorStop(1, "#ff3b5c");
+    ctx.fillStyle = grad;
+    ctx.fillRect(gx + 3, gy + gh - fillH, 18, fillH);
+
+    // Highlighted 98°C–102°C green zone on vertical lab thermometer
+    const minY = gy + gh * (1 - (cfg.matchMinTemp - cfg.minTemp) / span);
+    const maxY = gy + gh * (1 - (cfg.matchMaxTemp - cfg.minTemp) / span);
+    const pinY = gy + gh * (1 - (cfg.targetTemp - cfg.minTemp) / span);
+
+    ctx.fillStyle = "rgba(0, 255, 136, 0.3)";
+    ctx.fillRect(gx - 3, maxY, 30, Math.max(4, minY - maxY));
+    ctx.strokeStyle = "#00ff88";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(gx - 6, pinY);
+    ctx.lineTo(gx + 30, pinY);
+    ctx.stroke();
+
+    ctx.fillStyle = "#ff4d6d";
+    ctx.font = "bold 11px Consolas, monospace";
+    ctx.fillText("135°C MAX", gx + 38, gy + 12);
+    ctx.fillStyle = "#00ff88";
+    ctx.fillText("100°C (98–102)", gx + 38, pinY + 4);
+    ctx.fillStyle = "#00e5ff";
+    ctx.fillText("25°C START", gx + 38, gy + gh - 16);
+  }
+
+  function drawPhase3CircuitStatusPanel(cfg, matched, overheated, active) {
+    const x = 910;
+    const y = 342;
+    const w = 185;
+    const h = 112;
+
+    ctx.fillStyle = "#0b1322";
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = active || matched ? "#00ff88" : overheated ? "#ff3b5c" : "#2b4469";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x, y, w, h);
+
+    ctx.fillStyle = "#8ea5c8";
+    ctx.font = "bold 11px Consolas, monospace";
+    ctx.fillText("STRIP & PROGRESS", x + 14, y + 22);
+
+    ctx.fillStyle = "#00e5ff";
+    ctx.font = "bold 16px Consolas, monospace";
+    ctx.fillText(`ANGLE: ${state.stripAngle.toFixed(1)}°`, x + 14, y + 48);
+
+    ctx.fillStyle = "#ffd500";
+    ctx.font = "bold 12px Consolas, monospace";
+    ctx.fillText(`TARGET: ${cfg.targetTemp}°C`, x + 14, y + 72);
+
+    ctx.fillStyle = "#e8f1ff";
+    ctx.fillText(`PROGRESS: ${getPhase3ProgressPercent()}%`, x + 14, y + 94);
   }
 
   // Renders Phase 2's dedicated Calibration Bay 02 industrial puzzle room

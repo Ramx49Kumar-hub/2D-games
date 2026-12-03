@@ -97,6 +97,7 @@ body {
 
 .badge-subtitle.hidden,
 .telemetry-card.hidden,
+.hud-telemetry.hidden,
 .controls-group.hidden {
   display: none;
 }
@@ -154,6 +155,118 @@ body {
   flex-direction: column;
   justify-content: center;
   gap: 3px;
+}
+
+/* Phase 4 Dual-Circuit Telemetry Cards */
+.p4-card {
+  min-width: 230px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.p4-card-blue.p4-selected {
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.3);
+}
+
+.p4-card-blue.p4-active {
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.48), inset 0 0 12px rgba(0, 229, 255, 0.1);
+}
+
+.p4-card-orange.p4-selected {
+  border-color: var(--neon-orange);
+  box-shadow: 0 0 14px rgba(255, 123, 0, 0.32);
+}
+
+.p4-card-orange.p4-active {
+  border-color: var(--neon-orange);
+  box-shadow: 0 0 18px rgba(255, 123, 0, 0.5), inset 0 0 12px rgba(255, 123, 0, 0.1);
+}
+
+.p4-label-blue {
+  color: var(--neon-blue);
+}
+
+.p4-label-orange {
+  color: #ffa54f;
+}
+
+.p4-fill-blue {
+  background: linear-gradient(90deg, #0077b6, var(--neon-blue), #80ffea);
+}
+
+.p4-fill-orange {
+  background: linear-gradient(90deg, #a84300, var(--neon-orange), var(--neon-yellow));
+}
+
+.p4-subrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.p4-status-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.p4-relay-card {
+  min-width: 185px;
+}
+
+.p5-stage-card {
+  min-width: 265px;
+}
+
+.p5-circuit-card {
+  min-width: 235px;
+}
+
+.p5-relay-card {
+  min-width: 205px;
+}
+
+.p5-label {
+  color: var(--neon-yellow);
+}
+
+.p5-fill {
+  background: linear-gradient(90deg, #006b9f, var(--neon-blue), var(--neon-green));
+}
+
+.p5-circuit-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-width: 290px;
+}
+
+.p5-circuit-chip {
+  padding: 2px 5px;
+  border: 1px solid #30445f;
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  white-space: nowrap;
+}
+
+.p5-circuit-chip.selected {
+  border-color: var(--neon-yellow);
+  color: var(--neon-yellow);
+}
+
+.p5-circuit-chip.active {
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+}
+
+.final-score-panel {
+  margin: 0 auto;
+  max-width: 430px;
 }
 
 .meter-card {
@@ -402,6 +515,11 @@ body {
   width: 100%;
   height: 100%;
   display: block;
+}
+
+#gameCanvas:focus-visible {
+  outline: 2px solid var(--neon-blue);
+  outline-offset: -3px;
 }
 
 /* --------------------------------------------------------------------------
@@ -689,6 +807,26 @@ body {
   box-shadow: 0 0 14px rgba(255, 123, 0, 0.35);
 }
 
+.btn-phase3-entry {
+  border-color: rgba(255, 213, 0, 0.52);
+  color: #ffe77a;
+}
+
+.btn-phase3-entry:hover {
+  border-color: var(--neon-yellow);
+  box-shadow: 0 0 14px rgba(255, 213, 0, 0.35);
+}
+
+.btn-phase4-entry {
+  border-color: rgba(0, 255, 136, 0.52);
+  color: #9cffcf;
+}
+
+.btn-phase4-entry:hover {
+  border-color: var(--neon-green);
+  box-shadow: 0 0 14px rgba(0, 255, 136, 0.35);
+}
+
 /* How to Play Grid */
 .howto-grid {
   display: grid;
@@ -792,6 +930,10 @@ body {
   gap: 10px;
 }
 
+.controls-group.hidden {
+  display: none;
+}
+
 .control-chip {
   display: inline-flex;
   align-items: center;
@@ -836,6 +978,63 @@ kbd {
 }
 
 @media (max-width: 680px) {
+  .app-shell {
+    padding: 8px;
+  }
+
+  .hud-header,
+  .hud-brand {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .brand-titles {
+    min-width: 0;
+    width: auto;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .game-title {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .badge-subtitle {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border-radius: 7px;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+  }
+
+  .hud-telemetry {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .p5-stage-card,
+  .p5-circuit-card,
+  .p5-relay-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .p5-stage-card .telemetry-label-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .p5-circuit-list {
+    max-width: 100%;
+  }
+
+  .p5-circuit-chip {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
   .howto-grid {
     grid-template-columns: 1fr;
   }
@@ -846,5 +1045,22 @@ kbd {
 
   .modal-card {
     padding: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .game-title {
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+  }
+
+  .badge {
+    padding: 2px 6px;
+    font-size: 0.62rem;
+  }
+
+  .brand-badge {
+    padding: 5px 6px;
+    font-size: 0.68rem;
   }
 }

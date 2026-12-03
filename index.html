@@ -22,8 +22,8 @@
         </div>
       </div>
 
-      <!-- Core Telemetry Readouts -->
-      <div class="hud-telemetry">
+      <!-- Core Telemetry Readouts (Phases 1–3) -->
+      <div id="hudSingleTelemetry" class="hud-telemetry">
         <div class="telemetry-card meter-card">
           <div class="telemetry-label-row">
             <span class="telemetry-label">TEMPERATURE METER</span>
@@ -67,6 +67,79 @@
         </div>
       </div>
 
+      <!-- Phase 4 Dual-Circuit Telemetry Readouts -->
+      <div id="hudPhase4Telemetry" class="hud-telemetry hidden">
+        <div id="p4CardA" class="telemetry-card p4-card p4-card-blue p4-selected">
+          <div class="telemetry-label-row">
+            <span class="telemetry-label p4-label-blue">CIRCUIT A (BLUE) · TARGET 75°C</span>
+            <span id="p4TempA" class="telemetry-value temp-cool">25.0°C</span>
+          </div>
+          <div class="temp-meter-track">
+            <div id="p4ZoneA" class="temp-target-zone" aria-label="Circuit A valid range: 73°C to 77°C" title="Valid range: 73°C–77°C" style="left: 60%; width: 3.8%;"></div>
+            <div id="p4FillA" class="temp-meter-fill p4-fill-blue" style="width: 14.3%;"></div>
+          </div>
+          <div class="p4-subrow">
+            <span id="p4AngleA" class="telemetry-sub">Angle: 0.0°</span>
+            <span id="p4StatusA" class="p4-status-tag status-text-locked">LOCKED</span>
+          </div>
+        </div>
+
+        <div id="p4CardB" class="telemetry-card p4-card p4-card-orange">
+          <div class="telemetry-label-row">
+            <span class="telemetry-label p4-label-orange">CIRCUIT B (ORANGE) · TARGET 100°C</span>
+            <span id="p4TempB" class="telemetry-value temp-cool">25.0°C</span>
+          </div>
+          <div class="temp-meter-track">
+            <div id="p4ZoneB" class="temp-target-zone" aria-label="Circuit B valid range: 98°C to 102°C" title="Valid range: 98°C–102°C" style="left: 70.4%; width: 3.2%;"></div>
+            <div id="p4FillB" class="temp-meter-fill p4-fill-orange" style="width: 12%;"></div>
+          </div>
+          <div class="p4-subrow">
+            <span id="p4AngleB" class="telemetry-sub">Angle: 0.0°</span>
+            <span id="p4StatusB" class="p4-status-tag status-text-locked">NEED CIRCUIT A</span>
+          </div>
+        </div>
+
+        <div class="telemetry-card p4-relay-card">
+          <div class="telemetry-label-row">
+            <span class="telemetry-label">MAIN RELAY</span>
+            <span id="p4Score" class="telemetry-value target-accent">SCORE: 0</span>
+          </div>
+          <div class="status-pill-wrap">
+            <span id="p4RelayDot" class="status-dot status-locked"></span>
+            <span id="p4RelayStatus" class="telemetry-value status-text-locked">OFFLINE</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="hudPhase5Telemetry" class="hud-telemetry hidden">
+        <div class="telemetry-card p5-stage-card">
+          <div class="telemetry-label-row">
+            <span id="p5CircuitName" class="telemetry-label p5-label">FINAL CIRCUIT</span>
+            <span id="p5Temperature" class="telemetry-value temp-cool">25.0°C</span>
+          </div>
+          <div class="temp-meter-track">
+            <div id="p5TargetZone" class="temp-target-zone"></div>
+            <div id="p5TemperatureFill" class="temp-meter-fill p5-fill"></div>
+          </div>
+          <div class="p4-subrow">
+            <span id="p5TargetRange" class="telemetry-sub">TARGET 65°C · RANGE 63–67°C</span>
+            <span id="p5CircuitStatus" class="p4-status-tag status-text-locked">LOCKED</span>
+          </div>
+        </div>
+        <div class="telemetry-card p5-circuit-card">
+          <span class="telemetry-label">CIRCUIT SEQUENCE</span>
+          <div id="p5CircuitList" class="p5-circuit-list"></div>
+        </div>
+        <div class="telemetry-card p5-relay-card">
+          <div class="telemetry-label-row">
+            <span class="telemetry-label">FINAL RELAY</span>
+            <span id="p5Score" class="telemetry-value target-accent">SCORE: 0</span>
+          </div>
+          <span id="p5RunStatus" class="telemetry-value status-text-locked">TOKENS 0 / 1</span>
+          <span id="p5WindStatus" class="telemetry-sub">WIND 0</span>
+        </div>
+      </div>
+
       <!-- Top Menu Action Buttons -->
       <nav class="hud-actions" aria-label="Game Menu Controls">
         <button id="btnSoundHud" class="btn btn-hud" type="button" title="Toggle Sound">Sound: ON</button>
@@ -80,7 +153,7 @@
     <!-- Main Game Stage -->
     <main class="stage-container">
       <div class="canvas-wrapper">
-        <canvas id="gameCanvas" width="1200" height="600" aria-label="Conduit Bimetallic Substation Canvas"></canvas>
+        <canvas id="gameCanvas" width="1200" height="600" tabindex="0" aria-label="Conduit Bimetallic Substation Canvas"></canvas>
 
         <!-- Tutorial Instruction Panel -->
         <aside id="tutorialPanel" class="tutorial-panel" aria-live="polite">
@@ -117,6 +190,8 @@
             <div class="modal-actions-stack">
               <button id="btnStartGame" class="btn btn-cta" type="button">Start Phase 1</button>
               <button id="btnStartPhase2" class="btn btn-secondary btn-phase2-entry" type="button">Play Phase 2: Basic Bimetallic Bending</button>
+              <button id="btnStartPhase3" class="btn btn-secondary btn-phase3-entry" type="button">Play Phase 3: Heat Threshold Challenge</button>
+              <button id="btnStartPhase4" class="btn btn-secondary btn-phase4-entry" type="button">Play Phase 4: First Circuit Challenge</button>
               <button id="btnHowToStart" class="btn btn-secondary" type="button">How to Play</button>
               <button id="btnSoundStart" class="btn btn-secondary" type="button">Sound: ON</button>
             </div>
@@ -154,16 +229,16 @@
                 <p>Heating (<kbd>↑</kbd>) bends the copper/invar strip right; cooling (<kbd>↓</kbd>) bends it left. Smoothly align the strip with the <strong>30.0°</strong> target marker and press <kbd>SPACE</kbd> to verify.</p>
               </div>
               <div class="howto-block">
-                <h3>Controls Overview</h3>
-                <ul class="howto-list">
-                  <li><strong>Phase 1:</strong> <kbd>←</kbd>/<kbd>→</kbd> Move · <kbd>A</kbd>/<kbd>D</kbd> Bend · <kbd>E</kbd> Inspect · <kbd>SPACE</kbd> Latch</li>
-                  <li><strong>Phase 2:</strong> <kbd>↑</kbd>/<kbd>↓</kbd> Adjust Temp · <kbd>SPACE</kbd> Check Position</li>
-                  <li><strong>Global:</strong> <kbd>ESC</kbd> Pause / Resume</li>
-                </ul>
+                <h3>Phase 3: Heat Threshold</h3>
+                <p>Use <kbd>↑</kbd>/<kbd>↓</kbd> to heat the strip to <strong>98°C–102°C</strong> (target <strong>100°C</strong>) and press <kbd>SPACE</kbd> to activate.</p>
               </div>
               <div class="howto-block">
-                <h3>Completion &amp; Unlock</h3>
-                <p>When the indicator turns <span class="text-green">GREEN</span> (<strong>TEMPERATURE MATCHED</strong> in Phase 1 or <strong>SUCCESS</strong> in Phase 2), advance via <strong>CONTINUE</strong>.</p>
+                <h3>Phase 4: First Circuit Challenge</h3>
+                <p>Keep Circuit A selected and adjust it with <kbd>A</kbd>/<kbd>D</kbd> to <strong>75°C</strong>, then activate it first. Switch with <kbd>TAB</kbd>, adjust Circuit B (<kbd>←</kbd>/<kbd>→</kbd>) to <strong>100°C</strong>, activate it, then press <kbd>SPACE</kbd> again for the <strong>Main Relay</strong>.</p>
+              </div>
+              <div class="howto-block">
+                <h3>Phase 5: Final Circuit</h3>
+                <p>Move with <kbd>←</kbd>/<kbd>→</kbd> to collect energy tokens. Use <kbd>TAB</kbd> to select a bus, <kbd>A</kbd>/<kbd>D</kbd> to tune it, and <kbd>SPACE</kbd> to activate in order. Stages 19–20 add a cycling surge window; activate during SAFE.</p>
               </div>
             </div>
             <div class="modal-actions-row">
@@ -205,18 +280,19 @@
           </div>
         </section>
 
-        <!-- Phase 3 Unlock Placeholder Overlay -->
-        <section id="overlayPhase3" class="game-overlay" aria-label="Phase 3 Placeholder">
+        <!-- Phase 5 Unlock Placeholder Overlay -->
+        <section id="overlayPhase5" class="game-overlay" aria-label="Phase 5 Placeholder">
           <div class="modal-card phase2-card">
-            <div class="modal-eyebrow text-green">PHASE 3 UNLOCKED · LEVEL 1</div>
-            <h2 class="modal-title neon-title">Phase 3 Coming Next</h2>
-            <p class="modal-subtitle">
-              Phase 3 has been unlocked in the substation progression registry.
-              Your cumulative score (<strong id="phase3CarryScore">0</strong>) is saved and ready for future thermal circuit challenges.
-            </p>
+            <div class="modal-eyebrow text-green">FINAL RELAY ONLINE · ALL STAGES COMPLETE</div>
+            <h2 class="modal-title neon-title">G1715 COMPLETED</h2>
+            <p class="modal-subtitle">Congratulations. Every final circuit is synchronized and the main relay is stable.</p>
+            <div class="score-panel final-score-panel">
+              <div class="score-row"><span>FINAL SCORE</span><strong id="phase5CarryScore" class="score-total-value">0</strong></div>
+              <div class="score-row"><span>COMPLETED STAGES</span><strong id="phase5CompletedStages">17 · 18 · 19 · 20</strong></div>
+            </div>
             <div class="modal-actions-row">
-              <button id="btnReplayFromPhase3" class="btn btn-secondary" type="button">Replay Phase 2</button>
-              <button id="btnMenuFromPhase3" class="btn btn-cta" type="button">Main Menu</button>
+              <button id="btnReplayFromPhase5" class="btn btn-secondary" type="button">Play Again</button>
+              <button id="btnMenuFromPhase5" class="btn btn-cta" type="button">Main Menu</button>
             </div>
           </div>
         </section>
@@ -235,6 +311,26 @@
           <div class="control-chip"><kbd>↑</kbd><span>Increase Temperature</span></div>
           <div class="control-chip"><kbd>↓</kbd><span>Decrease Temperature</span></div>
           <div class="control-chip"><kbd>SPACE</kbd><span>Check Strip Position</span></div>
+          <div class="control-chip"><kbd>ESC</kbd><span>Pause</span></div>
+        </div>
+        <div id="controlsPhase3" class="controls-group hidden">
+          <div class="control-chip"><kbd>↑</kbd><span>Increase Temperature</span></div>
+          <div class="control-chip"><kbd>↓</kbd><span>Decrease Temperature</span></div>
+          <div class="control-chip"><kbd>SPACE</kbd><span>Activate Circuit</span></div>
+          <div class="control-chip"><kbd>ESC</kbd><span>Pause</span></div>
+        </div>
+        <div id="controlsPhase4" class="controls-group hidden">
+          <div class="control-chip"><kbd>A</kbd><kbd>D</kbd><span>Circuit A Temp</span></div>
+          <div class="control-chip"><kbd>←</kbd><kbd>→</kbd><span>Circuit B Temp</span></div>
+          <div class="control-chip"><kbd>TAB</kbd><span>Switch Circuit</span></div>
+          <div class="control-chip"><kbd>SPACE</kbd><span>Activate Selected / Relay</span></div>
+          <div class="control-chip"><kbd>ESC</kbd><span>Pause</span></div>
+        </div>
+        <div id="controlsPhase5" class="controls-group hidden">
+          <div class="control-chip"><kbd>←</kbd><kbd>→</kbd><span>Move / Collect Tokens</span></div>
+          <div class="control-chip"><kbd>A</kbd><kbd>D</kbd><span>Cool / Heat Selected Circuit</span></div>
+          <div class="control-chip"><kbd>TAB</kbd><span>Select Next Circuit</span></div>
+          <div class="control-chip"><kbd>SPACE</kbd><span>Activate / Final Relay</span></div>
           <div class="control-chip"><kbd>ESC</kbd><span>Pause</span></div>
         </div>
       </footer>

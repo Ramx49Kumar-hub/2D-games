@@ -1,4 +1,4 @@
-# G1715: Conduit Bimetallic — Phases 1 & 2
+# G1715: Conduit Bimetallic — Phases 1–5
 
 **Conduit Bimetallic** is a 2D Action-Puzzle game built with pure **HTML5 Canvas**, **CSS3**, and **Vanilla JavaScript** (zero external libraries), architected around `PHASE_REGISTRY` to support 5 levels and 20 phases.
 
@@ -6,8 +6,8 @@
 
 - `index.html` — Responsive industrial HUD, Canvas viewport, phase-aware tutorial panel, dynamic controls bar, and menu overlays.
 - `style.css` — Industrial neon dark theme (neon blue, orange, yellow, green, and red accents) and responsive breakpoints.
-- `game.js` — Shared Canvas 2D engine, Web Audio API synthesizer (`AudioEngine`), Phase 1 substation room, Phase 2 bimetallic bending calibration bay, and Phase 3 unlock progression.
-- `README.md` — Documentation for Phase 1 and Phase 2.
+- `game.js` — Shared Canvas 2D engine, procedural Web Audio API synthesizer (`AudioEngine`), Phases 1–4, and Phase 5 final-stage challenges.
+- `README.md` — Controls and gameplay instructions for Phases 1–5.
 
 ## How to Run
 
@@ -35,9 +35,6 @@ Open `index.html` directly in any modern web browser (Chrome, Edge, Firefox) or 
 
 ## Phase 2: Basic Bimetallic Bending
 
-### Objective
-Learn how temperature controls the bending direction and curvature of a dual-metal bimetallic strip inside **Calibration Bay 02**.
-
 ### Controls (Phase 2)
 | Key | Action |
 | --- | --- |
@@ -47,7 +44,69 @@ Learn how temperature controls the bending direction and curvature of a dual-met
 | `ESC` | Pause / resume game |
 
 ### Mechanics (Phase 2)
-1. **Thermal Expansion Physics**: Heating above `25°C` expands the copper layer faster than invar/steel, smoothly bending the central strip to the right (`+°`). Cooling below `25°C` bends the strip in the opposite direction (`-°`).
-2. **Smooth Calibration**: Both temperature and strip curvature update gradually without sudden jumps.
-3. **Target Alignment**: Align the central bimetallic strip with the `30.0°` visual target marker (`27.5°–32.5°` safe zone) while tracking the HUD progress indicator.
-4. **Verification & Phase 3 Unlock**: Press `SPACE` when aligned to trigger **`SUCCESS`**, view the **PHASE 2 COMPLETED** screen, and click **CONTINUE TO PHASE 3** to unlock the Phase 3 placeholder (`Phase 3 Coming Next`).
+1. Heating above `25°C` expands the copper layer faster than invar/steel, smoothly bending the central strip right (`+°`). Cooling below `25°C` bends it left (`-°`).
+2. Align the central strip with the `30.0°` visual target marker (`27.5°–32.5°` safe zone) and press `SPACE` to trigger **`SUCCESS`**.
+3. Click **CONTINUE TO PHASE 3** to unlock and enter Phase 3.
+
+---
+
+## Phase 3: Heat Threshold Challenge
+
+### Objective
+Heat the central bimetallic strip inside **Thermal Lab 03** from `25°C` to the **`100°C` circuit threshold** (`98°C–102°C` success range) and activate the high-voltage laboratory circuit.
+
+### Controls (Phase 3)
+| Key | Action |
+| --- | --- |
+| `UP` Arrow | Increase temperature smoothly |
+| `DOWN` Arrow | Decrease temperature smoothly |
+| `SPACE` | Activate the laboratory circuit |
+| `ESC` | Pause / resume game |
+
+### Mechanics (Phase 3)
+1. **Temperature-Reactive Strip**: As temperature rises from `25°C` toward `100°C`, the central bimetallic strip bends smoothly toward the `100°C` contact terminal (`42.0°`).
+2. **Threshold Lock (`98°C–102°C`)**: Outside the target window, the circuit remains `INACTIVE` (or warns `TOO LOW` / `TOO HIGH` / `OVERHEAT`). Entering `98°C–102°C` turns the target indicator and relay **GREEN** (`READY (SPACE)`).
+3. **Circuit Activation & Phase 4 Unlock**: Pressing `SPACE` in range triggers the electrical surge animation, displays **PHASE 3 COMPLETED** with your score breakdown, and unlocks the **Phase 4 Coming Next** placeholder via **CONTINUE TO PHASE 4**.
+
+---
+
+## Phase 4: First Circuit Challenge
+
+### Objective
+Energize Circuit A, then Circuit B, and bring the Main Relay online. Phase 5 is unlocked after the Phase 4 victory screen.
+
+### Controls (Phase 4)
+| Key | Action |
+| --- | --- |
+| `A` / `D` | Cool / heat the selected Circuit A (Blue) by 1°C per tap; hold for smooth adjustment |
+| `LEFT` / `RIGHT` Arrow | Cool / heat the selected Circuit B (Orange) by 1°C per tap; hold for smooth adjustment |
+| `TAB` | Switch selected circuit after Circuit A has been activated |
+| `SPACE` | Activate the selected circuit when it is in range; press again after both circuits are active to engage the Main Relay |
+| `ESC` | Pause / resume game |
+
+### Mechanics (Phase 4)
+1. Both circuits start at `25°C`. Circuit A must stay selected and reach `73°C–77°C` (target `75°C`); press `SPACE` to latch it. Its blue electrical path remains energized.
+2. Circuit B stays locked until Circuit A is latched. Press `TAB` to select Circuit B, tune it to `98°C–102°C` (target `100°C`), and press `SPACE` to latch its orange path.
+3. With both circuits activated, press `SPACE` again to energize the Main Relay. The relay-online sequence leads to the **PHASE 4 COMPLETED** screen. Continue to unlock the Phase 5 placeholder; Phase 5 gameplay is not implemented.
+4. **Restart** resets Phase 4 temperatures, circuit locks, relay, and phase score. **Main Menu** returns to the phase selection menu. Use **NEXT** on the tutorial panel to review all six Phase 4 steps; after the last step, **RESTART TIPS** loops back to the beginning.
+
+---
+
+## Phase 5: Final Circuit (Stages 17–20)
+
+### Controls
+| Key | Action |
+| --- | --- |
+| `LEFT` / `RIGHT` Arrow | Move the technician and collect moving energy tokens |
+| `A` / `D` | Cool / heat the selected circuit; each tap changes 1°C, holding adjusts smoothly |
+| `TAB` | Select the next circuit |
+| `SPACE` | Activate a circuit in sequence, or engage the final relay after all buses are online |
+| `ESC` | Pause / resume |
+
+### Stage Progression
+1. **Stage 17 — Final Training:** Collect one token and tune the training bus to `63°C–67°C` (target `65°C`).
+2. **Stage 18 — Master Thermal Control:** Collect two tokens, manage crosswind, and activate two buses in order at `73°C–77°C` and `93°C–97°C`.
+3. **Stage 19 — Ultimate Challenge:** Collect three wind-blown tokens, activate three buses in order at their displayed ranges, and avoid activating during the electrical SURGE window. Wait for SAFE.
+4. **Stage 20 — Final Circuit:** Collect three tokens, tune and activate all three phase buses in order during SAFE windows, then press `SPACE` again to engage the final relay.
+
+Each completed stage adds to the carried score and completed-stage record. Stage 20 displays the final score and all completed stages. **Play Again** starts a fresh Stage 17 run; **Main Menu** returns to the main menu. Restarting a stage resets its circuits, tokens, wind, and stage score without erasing score already earned in earlier stages.

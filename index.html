@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="appShell" class="app-shell">
+  <div id="appShell" class="app-shell menu-active">
     <!-- Top Industrial HUD Bar -->
     <header class="hud-header" aria-label="Game Heads-Up Display">
       <div class="hud-brand">
@@ -135,8 +135,12 @@
             <span class="telemetry-label">FINAL RELAY</span>
             <span id="p5Score" class="telemetry-value target-accent">SCORE: 0</span>
           </div>
+          <span id="p5TimerStatus" class="telemetry-value status-text-matched hidden">TIME 75s</span>
           <span id="p5RunStatus" class="telemetry-value status-text-locked">TOKENS 0 / 1</span>
           <span id="p5WindStatus" class="telemetry-sub">WIND 0</span>
+          <div id="p5SurgeTrack" class="surge-track hidden" role="progressbar" aria-label="Current electrical window time remaining" aria-valuemin="0" aria-valuemax="100">
+            <div id="p5SurgeFill" class="surge-fill"></div>
+          </div>
         </div>
       </div>
 
@@ -180,20 +184,83 @@
         </div>
 
         <!-- Start Menu Overlay -->
-        <section id="overlayStart" class="game-overlay active" aria-label="Start Menu">
-          <div class="modal-card start-card">
-            <div class="modal-eyebrow">SUBSTATION SECTOR 01 · LEVEL 1 · PHASE 1</div>
-            <h2 class="modal-title neon-title">CONDUIT BIMETALLIC</h2>
-            <p class="modal-subtitle">
-              Calibrate the bimetallic thermal strip inside the high-voltage substation, match the plasma conduit to <strong>75°C</strong>, and engage the circuit latch.
-            </p>
-            <div class="modal-actions-stack">
-              <button id="btnStartGame" class="btn btn-cta" type="button">Start Phase 1</button>
-              <button id="btnStartPhase2" class="btn btn-secondary btn-phase2-entry" type="button">Play Phase 2: Basic Bimetallic Bending</button>
-              <button id="btnStartPhase3" class="btn btn-secondary btn-phase3-entry" type="button">Play Phase 3: Heat Threshold Challenge</button>
-              <button id="btnStartPhase4" class="btn btn-secondary btn-phase4-entry" type="button">Play Phase 4: First Circuit Challenge</button>
-              <button id="btnHowToStart" class="btn btn-secondary" type="button">How to Play</button>
-              <button id="btnSoundStart" class="btn btn-secondary" type="button">Sound: ON</button>
+        <section id="overlayStart" class="game-overlay active start-menu-overlay" aria-label="Start Menu">
+          <div class="title-menu-shell">
+            <section id="menuViewHome" class="menu-view" aria-label="Main Menu">
+              <div class="title-menu-copy">
+                <div class="modal-eyebrow">SUBSTATION SECTOR 01 · FINAL CONTROL NETWORK</div>
+                <h2 class="title-menu-title">G1715:<br /><span>CONDUIT BIMETALLIC</span></h2>
+                <p class="title-menu-subtitle">Restore the thermal grid. Synchronize every circuit. Bring the final relay online.</p>
+                <div class="title-menu-readout">
+                  <span class="readout-dot"></span>
+                  <span>GRID STANDBY</span>
+                  <span class="readout-divider"></span>
+                  <span id="menuScoreReadout">SCORE 0</span>
+                </div>
+              </div>
+              <nav class="title-menu-actions" aria-label="Main Menu Options">
+                <button id="btnStartGame" class="btn title-menu-button title-menu-play" type="button"><span>01</span> PLAY GAME <b aria-hidden="true">↗</b></button>
+                <button id="btnOpenLevelSelect" class="btn title-menu-button" type="button"><span>02</span> LEVEL SELECT <b aria-hidden="true">›</b></button>
+                <button id="btnHowToStart" class="btn title-menu-button" type="button"><span>03</span> HOW TO PLAY <b aria-hidden="true">›</b></button>
+                <button id="btnOpenCredits" class="btn title-menu-button" type="button"><span>04</span> CREDITS <b aria-hidden="true">›</b></button>
+                <button id="btnSoundStart" class="btn btn-hud title-sound-button" type="button">SOUND: ON</button>
+              </nav>
+              <div class="title-menu-footer"><span>G1715 SYSTEMS</span><span>THERMAL CIRCUIT OPERATIONS</span></div>
+            </section>
+
+            <section id="menuViewLevelSelect" class="menu-view hidden" aria-label="Level Select">
+              <div class="menu-view-heading">
+                <div>
+                  <div class="modal-eyebrow">PROGRESSION REGISTRY</div>
+                  <h2 class="menu-view-title">LEVEL SELECT</h2>
+                </div>
+                <span id="menuProgressReadout" class="menu-progress-readout">1 / 20 AVAILABLE</span>
+              </div>
+              <div id="levelSelectGrid" class="level-select-grid" aria-label="Available stages"></div>
+              <div class="menu-view-footer">
+                <span class="menu-legend"><i class="legend-open"></i> AVAILABLE <i class="legend-locked"></i> LOCKED</span>
+                <button id="btnLevelSelectBack" class="btn menu-back-button" type="button">← BACK</button>
+              </div>
+            </section>
+
+            <section id="menuViewCredits" class="menu-view hidden" aria-label="Credits">
+              <div class="modal-eyebrow">SYSTEM ARCHIVE · CREDITS</div>
+              <h2 class="menu-view-title">G1715:<br />CONDUIT BIMETALLIC</h2>
+              <div class="credits-rule"></div>
+              <p class="credits-role">DEVELOPED BY</p>
+              <p class="credits-name">G1715 Project Team</p>
+              <p class="credits-note">Built with HTML5 Canvas, CSS, and JavaScript.</p>
+              <button id="btnCreditsBack" class="btn menu-back-button" type="button">← BACK TO MENU</button>
+            </section>
+          </div>
+        </section>
+
+        <section id="overlayStageBriefing" class="game-overlay stage-briefing-overlay" aria-label="Stage Briefing">
+          <div class="modal-card stage-briefing-card">
+            <div id="stageBriefingEyebrow" class="modal-eyebrow">LEVEL 2 · STAGE 5</div>
+            <h2 id="stageBriefingTitle" class="modal-title neon-title">MULTIPLE STRIPS</h2>
+            <p id="stageBriefingObjective" class="modal-subtitle">Tune and latch both independent strips.</p>
+            <div class="stage-briefing-controls">
+              <span><kbd>A</kbd>/<kbd>D</kbd> Tune selected strip</span>
+              <span><kbd>TAB</kbd> Select next strip</span>
+              <span><kbd>SPACE</kbd> Activate in range</span>
+              <span><kbd>←</kbd>/<kbd>→</kbd> Move and collect tokens</span>
+            </div>
+            <div class="modal-actions-row">
+              <button id="btnBriefingBack" class="btn btn-secondary" type="button">Back to Level Select</button>
+              <button id="btnBriefingStart" class="btn btn-cta btn-success" type="button">Start Stage</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="overlayStageFailure" class="game-overlay" aria-label="Stage Failed">
+          <div class="modal-card">
+            <div class="modal-eyebrow text-green">THERMAL GRID SAFE · ATTEMPT ENDED</div>
+            <h2 id="stageFailureTitle" class="modal-title">TIME EXPIRED</h2>
+            <p id="stageFailureMessage" class="modal-subtitle">The stage timer reached zero. Restart to try the circuit again.</p>
+            <div class="modal-actions-row">
+              <button id="btnFailureRestart" class="btn btn-cta" type="button">Restart Stage</button>
+              <button id="btnFailureMenu" class="btn btn-secondary" type="button">Main Menu</button>
             </div>
           </div>
         </section>

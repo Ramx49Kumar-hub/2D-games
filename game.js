@@ -117,9 +117,268 @@
       implemented: false,
       unlocked: false
     },
+    "5-5": {
+      level: 2,
+      name: "Multiple Strips",
+      subtitle: "Level 2 · Stage 5: Multiple Strips",
+      objective: "Tune and latch both independent strips in sequence: North 66–70°C, then South 92–96°C.",
+      implemented: true,
+      unlocked: false,
+      circuits: [
+        { name: "NORTH STRIP", targetTemp: 68, minTemp: 10, maxTemp: 115, matchMinTemp: 66, matchMaxTemp: 70 },
+        { name: "SOUTH STRIP", targetTemp: 94, minTemp: 10, maxTemp: 125, matchMinTemp: 92, matchMaxTemp: 96 }
+      ],
+      requiredTokens: 0,
+      tokenScore: 0,
+      windStrength: 0,
+      surgeWindow: false,
+      activationOrder: [0, 1]
+    },
+    "5-6": {
+      level: 2,
+      phase: 6,
+      stageNumber: 6,
+      name: "Temperature Balance",
+      subtitle: "Level 2 · Stage 6: Temperature Balance",
+      objective: "Balance three buses at 56–60°C, 80–84°C, and 104–108°C, then latch them in order.",
+      implemented: true,
+      unlocked: false,
+      circuits: [
+        { name: "COOL BUS", targetTemp: 58, minTemp: 10, maxTemp: 110, matchMinTemp: 56, matchMaxTemp: 60 },
+        { name: "MID BUS", targetTemp: 82, minTemp: 10, maxTemp: 120, matchMinTemp: 80, matchMaxTemp: 84 },
+        { name: "HOT BUS", targetTemp: 106, minTemp: 10, maxTemp: 130, matchMinTemp: 104, matchMaxTemp: 108 }
+      ],
+      requiredTokens: 0,
+      tokenScore: 0,
+      windStrength: 0,
+      surgeWindow: false,
+      activationOrder: [0, 1, 2]
+    },
+    "5-7": {
+      level: 2,
+      phase: 7,
+      stageNumber: 7,
+      name: "Energy Tokens",
+      subtitle: "Level 2 · Stage 7: Energy Tokens",
+      objective: "Collect three moving energy tokens, then tune the Token Gate to 76–80°C and activate it.",
+      implemented: true,
+      unlocked: false,
+      circuits: [
+        { name: "TOKEN GATE", targetTemp: 78, minTemp: 10, maxTemp: 120, matchMinTemp: 76, matchMaxTemp: 80 }
+      ],
+      requiredTokens: 3,
+      tokenScore: 125,
+      windStrength: 18,
+      surgeWindow: false,
+      activationOrder: [0]
+    },
+    "5-8": {
+      level: 2,
+      phase: 8,
+      stageNumber: 8,
+      name: "Wind Challenge",
+      subtitle: "Level 2 · Stage 8: Wind Challenge",
+      objective: "Collect three tokens through crosswind, shelter in green safe bays, and latch both buses during SAFE windows.",
+      implemented: true,
+      unlocked: false,
+      circuits: [
+        { name: "LEEWARD BUS", targetTemp: 72, minTemp: 10, maxTemp: 120, matchMinTemp: 70, matchMaxTemp: 74 },
+        { name: "CROSSWIND BUS", targetTemp: 98, minTemp: 10, maxTemp: 130, matchMinTemp: 96, matchMaxTemp: 100 }
+      ],
+      requiredTokens: 3,
+      tokenScore: 110,
+      windStrength: 44,
+      safeZones: [{ min: 135, max: 285 }, { min: 520, max: 680 }, { min: 920, max: 1070 }],
+      surgeWindow: true,
+      surgeCycleSeconds: 8,
+      surgeWarningSeconds: 1.5,
+      surgeStartSeconds: 4.5,
+      surgeDurationSeconds: 1.5,
+      activationOrder: [0, 1]
+    },
+    "5-9": {
+      level: 3,
+      phase: 9,
+      stageNumber: 9,
+      name: "First Electrical Surge",
+      subtitle: "Level 3 · Stage 9: First Electrical Surge",
+      objective: "Tune the Surge Bus to 84°C in range, watch the warning pulse, and activate only during SAFE windows.",
+      implemented: true,
+      unlocked: false,
+      circuits: [
+        { name: "SURGE BUS", targetTemp: 84, minTemp: 10, maxTemp: 120, matchMinTemp: 82, matchMaxTemp: 86 }
+      ],
+      requiredTokens: 0,
+      tokenScore: 0,
+      windStrength: 0,
+      surgeWindow: true,
+      surgeCycleSeconds: 9,
+      surgeStartSeconds: 5.5,
+      surgeWarningSeconds: 2,
+      surgeDurationSeconds: 1.5,
+      activationOrder: [0]
+    },
+    "5-10": {
+      level: 3,
+      phase: 10,
+      stageNumber: 10,
+      name: "Safe Timing",
+      subtitle: "Level 3 · Stage 10: Safe Timing",
+      objective: "Collect one timing token, then latch both buses in order during the displayed SAFE window.",
+      implemented: true,
+      unlocked: false,
+      circuits: [
+        { name: "ENTRY BUS", targetTemp: 74, minTemp: 10, maxTemp: 120, matchMinTemp: 72, matchMaxTemp: 76 },
+        { name: "TIMING BUS", targetTemp: 102, minTemp: 10, maxTemp: 130, matchMinTemp: 100, matchMaxTemp: 104 }
+      ],
+      requiredTokens: 1,
+      tokenScore: 140,
+      windStrength: 10,
+      surgeWindow: true,
+      surgeCycleSeconds: 8,
+      surgeStartSeconds: 4.8,
+      surgeWarningSeconds: 1.8,
+      surgeDurationSeconds: 1.2,
+      activationOrder: [0, 1]
+    },
+    "5-11": {
+      level: 3,
+      phase: 11,
+      stageNumber: 11,
+      name: "Combined Challenges",
+      subtitle: "Level 3 · Stage 11: Combined Challenges",
+      objective: "Collect two wind-shifted tokens, then tune and activate both buses in order.",
+      implemented: true,
+      unlocked: false,
+      circuits: [
+        { name: "WEST BUS", targetTemp: 66, minTemp: 10, maxTemp: 115, matchMinTemp: 64, matchMaxTemp: 68 },
+        { name: "EAST BUS", targetTemp: 96, minTemp: 10, maxTemp: 125, matchMinTemp: 94, matchMaxTemp: 98 }
+      ],
+      requiredTokens: 2,
+      tokenScore: 160,
+      windStrength: 28,
+      surgeWindow: false,
+      activationOrder: [0, 1]
+    },
+    "5-12": {
+      level: 3,
+      phase: 12,
+      stageNumber: 12,
+      name: "Advanced Circuit",
+      subtitle: "Level 3 · Stage 12: Advanced Circuit",
+      objective: "Collect one token, then follow the illuminated order: Center, North, South. Each bus has a different range.",
+      implemented: true,
+      unlocked: false,
+      circuits: [
+        { name: "NORTH BUS", targetTemp: 64, minTemp: 10, maxTemp: 115, matchMinTemp: 62, matchMaxTemp: 66 },
+        { name: "CENTER BUS", targetTemp: 88, minTemp: 10, maxTemp: 125, matchMinTemp: 86, matchMaxTemp: 90 },
+        { name: "SOUTH BUS", targetTemp: 112, minTemp: 10, maxTemp: 135, matchMinTemp: 110, matchMaxTemp: 114 }
+      ],
+      requiredTokens: 1,
+      tokenScore: 175,
+      windStrength: 20,
+      surgeWindow: false,
+      activationOrder: [1, 0, 2]
+    },
+    "5-13": {
+      level: 4,
+      phase: 13,
+      stageNumber: 13,
+      name: "Strong Wind",
+      subtitle: "Level 4 · Stage 13: Strong Wind",
+      objective: "Use the marked shelters to cross strong crosswind and collect four tokens before latching the buses.",
+      implemented: true,
+      unlocked: false,
+      circuits: [
+        { name: "RIDGE BUS", targetTemp: 70, minTemp: 10, maxTemp: 120, matchMinTemp: 68, matchMaxTemp: 72 },
+        { name: "VALLEY BUS", targetTemp: 100, minTemp: 10, maxTemp: 130, matchMinTemp: 98, matchMaxTemp: 102 }
+      ],
+      requiredTokens: 4,
+      tokenScore: 180,
+      windStrength: 58,
+      safeZones: [{ min: 130, max: 270 }, { min: 505, max: 655 }, { min: 925, max: 1070 }],
+      surgeWindow: false,
+      activationOrder: [0, 1]
+    },
+    "5-14": {
+      level: 4,
+      phase: 14,
+      stageNumber: 14,
+      name: "Multiple Electrical Hazards",
+      subtitle: "Level 4 · Stage 14: Multiple Electrical Hazards",
+      objective: "Collect two tokens and latch three buses in order. Each SAFE window is followed by two warning surges.",
+      implemented: true,
+      unlocked: false,
+      circuits: [
+        { name: "GUARD BUS A", targetTemp: 68, minTemp: 10, maxTemp: 120, matchMinTemp: 66, matchMaxTemp: 70 },
+        { name: "GUARD BUS B", targetTemp: 90, minTemp: 10, maxTemp: 125, matchMinTemp: 88, matchMaxTemp: 92 },
+        { name: "GUARD BUS C", targetTemp: 108, minTemp: 10, maxTemp: 135, matchMinTemp: 106, matchMaxTemp: 110 }
+      ],
+      requiredTokens: 2,
+      tokenScore: 190,
+      windStrength: 18,
+      surgeWindow: true,
+      surgeCycleSeconds: 10,
+      surgeStartSeconds: 4.5,
+      surgeWarningSeconds: 2,
+      surgeDurationSeconds: 1.2,
+      surgeWindows: [
+        { startSeconds: 3.2, warningSeconds: 1.5, durationSeconds: 1.0 },
+        { startSeconds: 7.2, warningSeconds: 1.5, durationSeconds: 1.0 }
+      ],
+      secondSurgeStartSeconds: 7.5,
+      activationOrder: [0, 1, 2]
+    },
+    "5-15": {
+      level: 4,
+      phase: 15,
+      stageNumber: 15,
+      name: "Time Challenge",
+      subtitle: "Level 4 · Stage 15: Time Challenge",
+      objective: "Collect two tokens and activate both timed buses before the 75-second countdown expires.",
+      implemented: true,
+      unlocked: false,
+      circuits: [
+        { name: "TIMER BUS A", targetTemp: 76, minTemp: 10, maxTemp: 120, matchMinTemp: 74, matchMaxTemp: 78 },
+        { name: "TIMER BUS B", targetTemp: 104, minTemp: 10, maxTemp: 130, matchMinTemp: 102, matchMaxTemp: 106 }
+      ],
+      requiredTokens: 2,
+      tokenScore: 200,
+      windStrength: 24,
+      surgeWindow: false,
+      timeLimit: 75,
+      activationOrder: [0, 1]
+    },
+    "5-16": {
+      level: 4,
+      phase: 16,
+      stageNumber: 16,
+      name: "Complex Bimetallic Puzzle",
+      subtitle: "Level 4 · Stage 16: Complex Bimetallic Puzzle",
+      objective: "Collect three tokens, use safe bays, and latch three thermal buses in order during safe surge windows.",
+      implemented: true,
+      unlocked: false,
+      circuits: [
+        { name: "ENTRY STRIP", targetTemp: 64, minTemp: 10, maxTemp: 115, matchMinTemp: 62, matchMaxTemp: 66 },
+        { name: "BRIDGE STRIP", targetTemp: 88, minTemp: 10, maxTemp: 125, matchMinTemp: 86, matchMaxTemp: 90 },
+        { name: "FINAL STRIP", targetTemp: 110, minTemp: 10, maxTemp: 135, matchMinTemp: 108, matchMaxTemp: 112 }
+      ],
+      requiredTokens: 3,
+      tokenScore: 220,
+      windStrength: 50,
+      safeZones: [{ min: 130, max: 280 }, { min: 515, max: 665 }, { min: 920, max: 1070 }],
+      surgeWindow: true,
+      surgeCycleSeconds: 9,
+      surgeStartSeconds: 5,
+      surgeWarningSeconds: 1.8,
+      surgeDurationSeconds: 1.3,
+      activationOrder: [0, 1, 2],
+      requiresFinalRelay: true
+    },
     "5-17": {
       level: 5,
       phase: 17,
+      stageNumber: 17,
       name: "Final Training",
       subtitle: "Phase 5 · Stage 17: Final Training",
       implemented: true,
@@ -127,11 +386,13 @@
       circuits: [{ name: "TRAINING BUS", targetTemp: 65, minTemp: 10, maxTemp: 120, matchMinTemp: 63, matchMaxTemp: 67 }],
       requiredTokens: 1,
       windStrength: 0,
-      surgeWindow: false
+      surgeWindow: false,
+      activationOrder: [0]
     },
     "5-18": {
       level: 5,
       phase: 18,
+      stageNumber: 18,
       name: "Master Thermal Control",
       subtitle: "Phase 5 · Stage 18: Master Thermal Control",
       implemented: true,
@@ -142,11 +403,13 @@
       ],
       requiredTokens: 2,
       windStrength: 38,
-      surgeWindow: false
+      surgeWindow: false,
+      activationOrder: [0, 1]
     },
     "5-19": {
       level: 5,
       phase: 19,
+      stageNumber: 19,
       name: "Ultimate Challenge",
       subtitle: "Phase 5 · Stage 19: Ultimate Challenge",
       implemented: true,
@@ -158,11 +421,17 @@
       ],
       requiredTokens: 3,
       windStrength: 52,
-      surgeWindow: true
+      surgeWindow: true,
+      surgeCycleSeconds: 7,
+      surgeWarningSeconds: 0,
+      surgeStartSeconds: 4.2,
+      surgeDurationSeconds: 1.5,
+      activationOrder: [0, 1, 2]
     },
     "5-20": {
       level: 5,
       phase: 20,
+      stageNumber: 20,
       name: "Final Circuit",
       subtitle: "Phase 5 · Stage 20: Final Circuit",
       implemented: true,
@@ -174,9 +443,22 @@
       ],
       requiredTokens: 3,
       windStrength: 62,
-      surgeWindow: true
+      surgeWindow: true,
+      surgeCycleSeconds: 7,
+      surgeWarningSeconds: 0,
+      surgeStartSeconds: 4.2,
+      surgeDurationSeconds: 1.5,
+      activationOrder: [0, 1, 2],
+      requiresFinalRelay: true
     }
   };
+
+  const STAGE_SELECT_KEYS = [
+    "1-1", "1-2", "1-3", "1-4",
+    "5-5", "5-6", "5-7", "5-8", "5-9", "5-10", "5-11", "5-12",
+    "5-13", "5-14", "5-15", "5-16",
+    "5-17", "5-18", "5-19", "5-20"
+  ];
 
   // Tutorial messages keyed by phase so each phase delivers tailored onboarding
   const TUTORIAL_BY_PHASE = {
@@ -211,6 +493,102 @@
       "Press TAB to switch circuits, then use LEFT / RIGHT to tune Circuit B (Orange) to 100°C.",
       "Activate Circuit B (98–102°C) with SPACE to bridge both plasma conduits.",
       "Once both circuits are active, press SPACE to bring the MAIN RELAY ONLINE!"
+    ],
+    "5-5": [
+      "Stage 5: Two thermal strips share the same control bay.",
+      "Use TAB to select North or South; A / D tunes only the selected strip.",
+      "North targets 68°C (66–70°C); South targets 94°C (92–96°C).",
+      "Press SPACE to latch the selected strip inside its green range.",
+      "Latch North first, then South. Activated strips hold their temperature.",
+      "Bring both strips online to complete Multiple Strips."
+    ],
+    "5-6": [
+      "Stage 6: Balance three strips at three different temperatures.",
+      "TAB selects Cool, Mid, and Hot buses in order.",
+      "Tune them to 58°C, 82°C, and 106°C inside their displayed ranges.",
+      "The circuit list shows each bus temperature and online status.",
+      "SPACE only latches the next bus in the sequence.",
+      "Bring all three buses online to finish Temperature Balance."
+    ],
+    "5-7": [
+      "Stage 7: Collect three moving energy tokens before touching the gate.",
+      "Use LEFT / RIGHT to move along the conduit floor.",
+      "The token total is shown in the HUD; each pickup adds score.",
+      "Tune the Token Gate to 78°C (76–80°C) with A / D.",
+      "SPACE is rejected until all three tokens are collected.",
+      "Collect three tokens, then activate the gate to finish."
+    ],
+    "5-8": [
+      "Stage 8: Crosswind pushes tokens across the floor.",
+      "Use LEFT / RIGHT to steer; the green floor bays are wind shelters.",
+      "Outside shelters, gusts can nudge your movement and move tokens faster.",
+      "Collect three tokens, then tune both buses to their displayed ranges.",
+      "Watch the SAFE / WARNING / SURGE indicator before each activation.",
+      "Latch Leeward first and Crosswind second during a safe window."
+    ],
+    "5-9": [
+      "Stage 9: A warning pulse always precedes the electrical surge.",
+      "Tune the Surge Bus to 84°C (82–86°C) while watching the timing bar.",
+      "The HUD names the WARNING, SURGE, and SAFE phases with time remaining.",
+      "SPACE is rejected during both WARNING and SURGE.",
+      "Wait for SAFE, then activate the bus before the next warning.",
+      "A safe activation completes First Electrical Surge."
+    ],
+    "5-10": [
+      "Stage 10: Two buses must be latched inside successive safe windows.",
+      "Collect the timing token; one pickup is required before either bus can latch.",
+      "Tune Entry Bus to 74°C and Timing Bus to 102°C in their displayed ranges.",
+      "Watch the HUD countdown: SAFE, WARNING, then SURGE.",
+      "Latching during WARNING or SURGE fails safely; wait for the next SAFE window.",
+      "Complete the sequence before the next window closes."
+    ],
+    "5-11": [
+      "Stage 11 combines wind-shifted tokens with two different thermal targets.",
+      "Collect two tokens while crosswind moves the pickup across the floor.",
+      "Tune West Bus to 66°C and East Bus to 96°C inside their ranges.",
+      "TAB selects the next bus; A / D affects only the selected bus.",
+      "SPACE latches the buses in order after the token gate is satisfied.",
+      "Bring both buses online to clear Combined Challenges."
+    ],
+    "5-12": [
+      "Stage 12 is an ordered circuit puzzle: Center, then North, then South.",
+      "Collect one energy token before attempting the activation sequence.",
+      "TAB cycles the buses; the sequence indicator shows the required next bus.",
+      "Tune Center to 88°C, North to 64°C, and South to 112°C.",
+      "SPACE rejects a correctly tuned bus if it is out of order.",
+      "Follow the illuminated sequence to complete Advanced Circuit."
+    ],
+    "5-13": [
+      "Stage 13: Strong gusts slow movement outside the green shelter bays.",
+      "Move between marked shelters and collect four tokens along the floor.",
+      "Wind pushes tokens; wait for a favorable drift before crossing exposed gaps.",
+      "Tune Ridge Bus to 70°C and Valley Bus to 100°C inside their ranges.",
+      "TAB selects the next bus; SPACE latches in order after all tokens are secured.",
+      "Use shelters to cross the wind field and activate both buses."
+    ],
+    "5-14": [
+      "Stage 14: Three electrical guards cycle through readable warning windows.",
+      "Collect two tokens, then tune the selected Guard Bus to its shown range.",
+      "The HUD countdown bar fills during SAFE, WARNING, and SURGE phases.",
+      "Each cycle has two surges; SPACE works only during SAFE windows.",
+      "TAB selects Guard A, B, then C; order errors do not consume progress.",
+      "Latch all three guards in safe windows to clear the hazard array."
+    ],
+    "5-15": [
+      "Stage 15: Complete the circuit before the 75-second countdown expires.",
+      "Collect two tokens while the timer keeps counting down.",
+      "Tune Timer Bus A to 76°C and Timer Bus B to 104°C in their ranges.",
+      "TAB selects the next bus; SPACE activates it in order.",
+      "The timer is always visible in the HUD; timeout ends the attempt.",
+      "Use Restart Stage to retry after time expires."
+    ],
+    "5-16": [
+      "Stage 16 combines tokens, three thermal strips, strong wind, and surges.",
+      "Collect three tokens and use green shelters to cross exposed floor.",
+      "Tune Entry, Bridge, and Final strips to their displayed temperature ranges.",
+      "Follow the circuit order; only activate during SAFE windows.",
+      "The final relay stays locked until all three strips are online.",
+      "Engage the relay during SAFE to unlock Stage 17."
     ],
     "5-17": [
       "Final level training: learn the controls before the four-stage circuit run.",
@@ -362,7 +740,7 @@
 
   // Core simulation state isolated in one object for deterministic restarts
   const state = {
-    mode: "START", // START | PLAYING | PAUSED | ACTIVATING | COMPLETED | PHASE5
+    mode: "START", // START | BRIEFING | PLAYING | PAUSED | ACTIVATING | COMPLETED | PHASE5
     previousModeBeforeHowTo: "START",
     activePhaseKey: "1-1",
     completedPhaseKey: "1-1",
@@ -424,6 +802,13 @@
       wind: 0,
       surgeTime: 0,
       surgeActive: false,
+      surgeWarning: false,
+      surgeRemaining: 0,
+      surgeProgress: 0,
+      surgeWindowIndex: 0,
+      surgeWindowCount: 0,
+      playerInSafeZone: false,
+      timeRemaining: 0,
       finalRelayOnline: false,
       completedStages: []
     },
@@ -494,6 +879,7 @@
   // 4. Game Initialization & Event Binding
   // --------------------------------------------------------------------------
   function cacheDomElements() {
+    dom.appShell = document.getElementById("appShell");
     dom.hudGameTitle = document.getElementById("hudGameTitle");
     dom.hudLevel = document.getElementById("hudLevel");
     dom.hudPhase = document.getElementById("hudPhase");
@@ -543,8 +929,11 @@
     dom.p5CircuitStatus = document.getElementById("p5CircuitStatus");
     dom.p5CircuitList = document.getElementById("p5CircuitList");
     dom.p5Score = document.getElementById("p5Score");
+    dom.p5TimerStatus = document.getElementById("p5TimerStatus");
     dom.p5RunStatus = document.getElementById("p5RunStatus");
     dom.p5WindStatus = document.getElementById("p5WindStatus");
+    dom.p5SurgeTrack = document.getElementById("p5SurgeTrack");
+    dom.p5SurgeFill = document.getElementById("p5SurgeFill");
 
     dom.tutorialPanel = document.getElementById("tutorialPanel");
     dom.tutorialStepCounter = document.getElementById("tutorialStepCounter");
@@ -559,10 +948,27 @@
     dom.interactToastBody = document.getElementById("interactToastBody");
 
     dom.overlayStart = document.getElementById("overlayStart");
+    dom.overlayStageBriefing = document.getElementById("overlayStageBriefing");
+    dom.overlayStageFailure = document.getElementById("overlayStageFailure");
+    dom.stageBriefingEyebrow = document.getElementById("stageBriefingEyebrow");
+    dom.stageBriefingTitle = document.getElementById("stageBriefingTitle");
+    dom.stageBriefingObjective = document.getElementById("stageBriefingObjective");
+    dom.stageFailureTitle = document.getElementById("stageFailureTitle");
+    dom.stageFailureMessage = document.getElementById("stageFailureMessage");
+    dom.btnBriefingStart = document.getElementById("btnBriefingStart");
+    dom.btnBriefingBack = document.getElementById("btnBriefingBack");
+    dom.btnFailureRestart = document.getElementById("btnFailureRestart");
+    dom.btnFailureMenu = document.getElementById("btnFailureMenu");
     dom.overlayPause = document.getElementById("overlayPause");
     dom.overlayHowTo = document.getElementById("overlayHowTo");
     dom.overlayComplete = document.getElementById("overlayComplete");
     dom.overlayPhase5 = document.getElementById("overlayPhase5");
+    dom.menuViewHome = document.getElementById("menuViewHome");
+    dom.menuViewLevelSelect = document.getElementById("menuViewLevelSelect");
+    dom.menuViewCredits = document.getElementById("menuViewCredits");
+    dom.levelSelectGrid = document.getElementById("levelSelectGrid");
+    dom.menuProgressReadout = document.getElementById("menuProgressReadout");
+    dom.menuScoreReadout = document.getElementById("menuScoreReadout");
 
     dom.btnSoundHud = document.getElementById("btnSoundHud");
     dom.btnHowToHud = document.getElementById("btnHowToHud");
@@ -571,9 +977,10 @@
     dom.btnPauseHud = document.getElementById("btnPauseHud");
 
     dom.btnStartGame = document.getElementById("btnStartGame");
-    dom.btnStartPhase2 = document.getElementById("btnStartPhase2");
-    dom.btnStartPhase3 = document.getElementById("btnStartPhase3");
-    dom.btnStartPhase4 = document.getElementById("btnStartPhase4");
+    dom.btnOpenLevelSelect = document.getElementById("btnOpenLevelSelect");
+    dom.btnOpenCredits = document.getElementById("btnOpenCredits");
+    dom.btnLevelSelectBack = document.getElementById("btnLevelSelectBack");
+    dom.btnCreditsBack = document.getElementById("btnCreditsBack");
     dom.btnHowToStart = document.getElementById("btnHowToStart");
     dom.btnSoundStart = document.getElementById("btnSoundStart");
 
@@ -619,6 +1026,8 @@
     initPlasmaParticles();
     bindUIEvents();
     bindKeyboardEvents();
+    showStartMenuView("HOME");
+    refreshLevelSelect();
     resetPhaseState("1-1");
     setOverlayState("START");
     updateHUD();
@@ -693,7 +1102,7 @@
         active: false,
         index
       }));
-      state.phase5.selectedCircuit = 0;
+      state.phase5.selectedCircuit = stageCfg.activationOrder?.[0] ?? 0;
       state.phase5.expectedCircuit = 0;
       state.phase5.playerX = 150;
       state.phase5.tokenX = 480;
@@ -702,6 +1111,19 @@
       state.phase5.wind = 0;
       state.phase5.surgeTime = 0;
       state.phase5.surgeActive = false;
+      state.phase5.surgeWarning = false;
+      const initialSurgeWindows = stageCfg.surgeWindows || (stageCfg.surgeWindow ? [{
+        startSeconds: stageCfg.surgeStartSeconds ?? 4.2,
+        warningSeconds: stageCfg.surgeWarningSeconds || 0
+      }] : []);
+      state.phase5.surgeRemaining = initialSurgeWindows.length
+        ? Math.max(0, initialSurgeWindows[0].startSeconds - (initialSurgeWindows[0].warningSeconds || 0))
+        : 0;
+      state.phase5.surgeProgress = 0;
+      state.phase5.surgeWindowIndex = initialSurgeWindows.length ? 1 : 0;
+      state.phase5.surgeWindowCount = initialSurgeWindows.length;
+      state.phase5.playerInSafeZone = false;
+      state.phase5.timeRemaining = stageCfg.timeLimit || 0;
       state.phase5.finalRelayOnline = false;
       state.phase5.liveScore = 0;
       if (phaseKey === "5-17") state.phase5.completedStages = [];
@@ -776,21 +1198,59 @@
       startPhase("1-1");
     });
 
-    dom.btnStartPhase2.addEventListener("click", () => {
+    dom.btnOpenLevelSelect.addEventListener("click", () => {
       AudioEngine.click();
-      startPhase("1-2");
+      refreshLevelSelect();
+      showStartMenuView("LEVELS");
     });
 
-    dom.btnStartPhase3.addEventListener("click", () => {
+    dom.btnOpenCredits.addEventListener("click", () => {
       AudioEngine.click();
-      PHASE_REGISTRY["1-3"].unlocked = true;
-      startPhase("1-3");
+      showStartMenuView("CREDITS");
     });
 
-    dom.btnStartPhase4.addEventListener("click", () => {
+    dom.btnLevelSelectBack.addEventListener("click", () => {
       AudioEngine.click();
-      PHASE_REGISTRY["1-4"].unlocked = true;
-      startPhase("1-4");
+      showStartMenuView("HOME");
+    });
+
+    dom.btnCreditsBack.addEventListener("click", () => {
+      AudioEngine.click();
+      showStartMenuView("HOME");
+    });
+
+    dom.btnBriefingStart.addEventListener("click", () => {
+      AudioEngine.click();
+      setOverlayState("PLAYING");
+      canvas.focus({ preventScroll: true });
+      lastTimestamp = performance.now();
+      updateHUD();
+    });
+
+    dom.btnBriefingBack.addEventListener("click", () => {
+      AudioEngine.click();
+      returnToMainMenu();
+      refreshLevelSelect();
+      showStartMenuView("LEVELS");
+    });
+
+    dom.btnFailureRestart.addEventListener("click", () => {
+      AudioEngine.click();
+      restartGame();
+    });
+
+    dom.btnFailureMenu.addEventListener("click", () => {
+      AudioEngine.click();
+      returnToMainMenu();
+    });
+
+    dom.levelSelectGrid.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-stage-key]");
+      if (!button || button.disabled) return;
+      const cfg = PHASE_REGISTRY[button.dataset.stageKey];
+      if (!cfg || !cfg.implemented || !cfg.unlocked) return;
+      AudioEngine.click();
+      startPhase(button.dataset.stageKey);
     });
 
     dom.btnTutorialNext.addEventListener("click", () => {
@@ -989,11 +1449,59 @@
   // --------------------------------------------------------------------------
   function setOverlayState(newMode) {
     state.mode = newMode;
+    dom.appShell.classList.toggle("menu-active", newMode === "START");
     dom.overlayStart.classList.toggle("active", newMode === "START");
+    dom.overlayStageBriefing.classList.toggle("active", newMode === "BRIEFING");
+    dom.overlayStageFailure.classList.toggle("active", newMode === "FAILED");
     dom.overlayPause.classList.toggle("active", newMode === "PAUSED");
     dom.overlayComplete.classList.toggle("active", newMode === "COMPLETED");
     dom.overlayPhase5.classList.toggle("active", newMode === "PHASE5");
     dom.overlayHowTo.classList.remove("active");
+  }
+
+  function showStartMenuView(view) {
+    dom.menuViewHome.classList.toggle("hidden", view !== "HOME");
+    dom.menuViewLevelSelect.classList.toggle("hidden", view !== "LEVELS");
+    dom.menuViewCredits.classList.toggle("hidden", view !== "CREDITS");
+    if (view === "HOME") {
+      dom.menuScoreReadout.textContent = `SCORE ${state.cumulativeScore}`;
+    }
+  }
+
+  function refreshLevelSelect() {
+    const fragment = document.createDocumentFragment();
+    let availableCount = 0;
+
+    STAGE_SELECT_KEYS.forEach((phaseKey, index) => {
+      const stageNumber = index + 1;
+      const cfg = phaseKey ? PHASE_REGISTRY[phaseKey] : null;
+      const implemented = Boolean(cfg?.implemented);
+      const unlocked = implemented && cfg.unlocked;
+      if (unlocked) availableCount += 1;
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `stage-select-entry${unlocked ? " stage-available" : " stage-locked"}`;
+      button.disabled = !unlocked;
+      if (phaseKey) button.dataset.stageKey = phaseKey;
+      button.setAttribute("aria-label", `Stage ${stageNumber}: ${cfg?.name || "Not implemented"}, ${unlocked ? "available" : "locked"}`);
+
+      const number = document.createElement("span");
+      number.className = "stage-entry-number";
+      number.textContent = String(stageNumber).padStart(2, "0");
+      const name = document.createElement("span");
+      name.className = "stage-entry-name";
+      name.textContent = cfg?.name || "Not implemented";
+      const status = document.createElement("span");
+      status.className = "stage-entry-status";
+      status.textContent = unlocked ? "AVAILABLE" : implemented ? "LOCKED" : "UNAVAILABLE";
+
+      button.append(number, name, status);
+      fragment.appendChild(button);
+    });
+
+    dom.levelSelectGrid.replaceChildren(fragment);
+    dom.menuProgressReadout.textContent = `${availableCount} / 20 AVAILABLE`;
   }
 
   // Starts the requested phase ("1-1", "1-2", "1-3", or "1-4") cleanly
@@ -1001,7 +1509,14 @@
     clearTimeout(phase4CompletionTimer);
     phase4CompletionTimer = null;
     resetPhaseState(phaseKey);
-    setOverlayState("PLAYING");
+    const cfg = PHASE_REGISTRY[phaseKey];
+    const needsBriefing = cfg.stageNumber >= 5 && cfg.stageNumber <= 16;
+    if (needsBriefing) {
+      dom.stageBriefingEyebrow.textContent = `LEVEL ${cfg.level} · STAGE ${cfg.stageNumber}`;
+      dom.stageBriefingTitle.textContent = cfg.name.toUpperCase();
+      dom.stageBriefingObjective.textContent = cfg.objective;
+    }
+    setOverlayState(needsBriefing ? "BRIEFING" : "PLAYING");
     canvas.focus({ preventScroll: true });
     updateHUD();
     updateTutorialDisplay();
@@ -1017,6 +1532,8 @@
     const fallbackKey = state.activePhaseKey === "1-5" ? "1-1" : state.activePhaseKey;
     resetPhaseState(fallbackKey);
     setOverlayState("START");
+    showStartMenuView("HOME");
+    refreshLevelSelect();
     updateHUD();
     updateTutorialDisplay();
   }
@@ -1437,30 +1954,53 @@
     updateHUD();
   }
 
+  function getPhase5ActivationOrder(cfg) {
+    return cfg.activationOrder || cfg.circuits.map((_, index) => index);
+  }
+
+  function getPhase5ExpectedCircuitIndex(cfg, p5 = state.phase5) {
+    return getPhase5ActivationOrder(cfg)[p5.expectedCircuit];
+  }
+
   function updatePhase5Stage(dt) {
     const cfg = PHASE_REGISTRY[state.activePhaseKey];
     const p5 = state.phase5;
+    if (cfg.timeLimit) {
+      p5.timeRemaining = Math.max(0, cfg.timeLimit - state.phaseTime);
+      if (p5.timeRemaining <= 0) {
+        clearHeldKeys();
+        dom.stageFailureTitle.textContent = "TIME EXPIRED";
+        dom.stageFailureMessage.textContent = `Stage ${cfg.stageNumber} ran out of time. Restart the stage to try again.`;
+        setOverlayState("FAILED");
+        return;
+      }
+    }
     const circuit = p5.circuits[p5.selectedCircuit];
     const windPhase = state.elapsedTime * 1.15;
     p5.wind = Math.sin(windPhase) * cfg.windStrength;
 
     let move = (keys.p5Right ? 1 : 0) - (keys.p5Left ? 1 : 0);
-    p5.playerX = Math.max(75, Math.min(GAME_META.canvasWidth - 75, p5.playerX + move * 310 * dt));
+    const safeZones = cfg.safeZones || [];
+    p5.playerInSafeZone = safeZones.some((zone) => p5.playerX >= zone.min && p5.playerX <= zone.max);
+    const moveSpeed = p5.playerInSafeZone ? 330 : Math.max(220, 330 - Math.abs(p5.wind) * 1.1);
+    p5.playerX = Math.max(75, Math.min(GAME_META.canvasWidth - 75, p5.playerX + move * moveSpeed * dt));
+    p5.playerInSafeZone = safeZones.some((zone) => p5.playerX >= zone.min && p5.playerX <= zone.max);
 
-    if (cfg.windStrength > 0) {
+    if (cfg.windStrength > 0 && cfg.requiredTokens > 0) {
       const direction = p5.tokenDirection;
       p5.tokenX += (direction * (54 + p5.wind) + p5.wind * 0.25) * dt;
       if (p5.tokenX < 110 || p5.tokenX > GAME_META.canvasWidth - 110) {
         p5.tokenDirection *= -1;
         p5.tokenX = Math.max(110, Math.min(GAME_META.canvasWidth - 110, p5.tokenX));
       }
-    } else {
+    } else if (cfg.requiredTokens > 0) {
       p5.tokenX += p5.tokenDirection * 62 * dt;
       if (p5.tokenX < 110 || p5.tokenX > GAME_META.canvasWidth - 110) p5.tokenDirection *= -1;
     }
 
     if (p5.tokensCollected < cfg.requiredTokens && Math.abs(p5.playerX - p5.tokenX) < 42) {
       p5.tokensCollected += 1;
+      p5.liveScore += cfg.tokenScore || 0;
       p5.tokenX = 180 + ((p5.tokensCollected * 267) % 830);
       p5.tokenDirection = p5.tokensCollected % 2 === 0 ? -1 : 1;
       AudioEngine.matchLock();
@@ -1483,8 +2023,58 @@
     }
 
     p5.surgeTime += dt;
-    const surgeCycle = p5.surgeTime % 7;
-    p5.surgeActive = cfg.surgeWindow && surgeCycle >= 4.2 && surgeCycle < 5.7;
+    const previousSurgeActive = p5.surgeActive;
+    const previousSurgeWarning = p5.surgeWarning;
+    const surgeCycleSeconds = cfg.surgeCycleSeconds || 7;
+    const surgeCycle = p5.surgeTime % surgeCycleSeconds;
+    const surgeWindows = cfg.surgeWindows || (cfg.surgeWindow ? [{
+      startSeconds: cfg.surgeStartSeconds ?? 4.2,
+      warningSeconds: cfg.surgeWarningSeconds || 0,
+      durationSeconds: cfg.surgeDurationSeconds || 1.5
+    }] : []);
+    const windowRanges = surgeWindows.map((window, index) => ({
+      index: index + 1,
+      warningStart: Math.max(0, window.startSeconds - window.warningSeconds),
+      start: window.startSeconds,
+      end: Math.min(surgeCycleSeconds, window.startSeconds + window.durationSeconds),
+      warningSeconds: window.warningSeconds,
+      durationSeconds: window.durationSeconds
+    }));
+    const warningWindow = windowRanges.find((window) => surgeCycle >= window.warningStart && surgeCycle < window.start);
+    const activeWindow = windowRanges.find((window) => surgeCycle >= window.start && surgeCycle < window.end);
+    p5.surgeWarning = Boolean(cfg.surgeWindow && warningWindow);
+    p5.surgeActive = Boolean(cfg.surgeWindow && activeWindow);
+    p5.surgeWindowIndex = (activeWindow || warningWindow)?.index || 0;
+    p5.surgeWindowCount = windowRanges.length;
+
+    if (!cfg.surgeWindow || windowRanges.length === 0) {
+      p5.surgeRemaining = 0;
+      p5.surgeProgress = 0;
+    } else if (warningWindow) {
+      p5.surgeRemaining = warningWindow.start - surgeCycle;
+      p5.surgeProgress = 1 - p5.surgeRemaining / Math.max(0.1, warningWindow.warningSeconds);
+    } else if (activeWindow) {
+      p5.surgeRemaining = activeWindow.end - surgeCycle;
+      p5.surgeProgress = 1 - p5.surgeRemaining / Math.max(0.1, activeWindow.durationSeconds);
+    } else {
+      const nextWarningStarts = windowRanges.map((window) => window.warningStart);
+      const nextWarningIndex = nextWarningStarts.findIndex((start) => start > surgeCycle);
+      const nextWarning = nextWarningIndex < 0 ? nextWarningStarts[0] + surgeCycleSeconds : nextWarningStarts[nextWarningIndex];
+      const previousWindow = [...windowRanges].reverse().find((window) => window.end <= surgeCycle);
+      const previousEnd = previousWindow ? previousWindow.end : windowRanges[windowRanges.length - 1].end - surgeCycleSeconds;
+      const safeDuration = nextWarning - previousEnd;
+      p5.surgeWindowIndex = nextWarningIndex < 0 ? windowRanges[0].index : windowRanges[nextWarningIndex].index;
+      p5.surgeRemaining = nextWarning - surgeCycle;
+      p5.surgeProgress = 1 - p5.surgeRemaining / Math.max(0.1, safeDuration);
+    }
+
+    if (p5.surgeWarning && !previousSurgeWarning) {
+      showAlert(`ELECTRICAL SURGE ${p5.surgeWindowIndex} WARNING — WAIT FOR SAFE WINDOW`, "error", 1.8);
+    } else if (p5.surgeActive && !previousSurgeActive) {
+      showAlert(`SURGE ${p5.surgeWindowIndex} ACTIVE — CIRCUITS LOCKED`, "error", 1.4);
+    } else if (!p5.surgeActive && previousSurgeActive) {
+      showAlert("SAFE WINDOW — CIRCUITS AVAILABLE", "match", 1.2);
+    }
   }
 
   function attemptPhase5Action() {
@@ -1498,10 +2088,10 @@
       return;
     }
 
-    if (state.activePhaseKey === "5-20" && p5.expectedCircuit >= p5.circuits.length) {
-      if (p5.surgeActive) {
+    if (cfg.requiresFinalRelay && p5.expectedCircuit >= p5.circuits.length) {
+      if (p5.surgeWarning || p5.surgeActive) {
         AudioEngine.errorBuzz();
-        showAlert("SURGE ACTIVE — WAIT FOR SAFE WINDOW", "error", 1.8);
+        showAlert(p5.surgeActive ? "SURGE ACTIVE — WAIT FOR SAFE WINDOW" : "SURGE WARNING — WAIT FOR SAFE WINDOW", "error", 1.8);
         return;
       }
       p5.finalRelayOnline = true;
@@ -1514,20 +2104,19 @@
       return;
     }
 
-    if (p5.selectedCircuit !== p5.expectedCircuit) {
+    const expectedCircuitIndex = getPhase5ExpectedCircuitIndex(cfg, p5);
+    if (p5.selectedCircuit !== expectedCircuitIndex) {
       AudioEngine.errorBuzz();
-      showAlert(`SEQUENCE ERROR — ACTIVATE ${p5.circuits[p5.expectedCircuit].name} NEXT`, "error", 2.0);
+      showAlert(`SEQUENCE ERROR — ACTIVATE ${p5.circuits[expectedCircuitIndex].name} NEXT`, "error", 2.0);
       return;
     }
 
-    const circuit = p5.circuits[p5.expectedCircuit];
+    const circuit = p5.circuits[expectedCircuitIndex];
     if (!circuit || circuit.active) return;
-    if (state.activePhaseKey === "5-19" || state.activePhaseKey === "5-20") {
-      if (p5.surgeActive) {
-        AudioEngine.errorBuzz();
-        showAlert("SURGE ACTIVE — WAIT FOR SAFE WINDOW", "error", 1.8);
-        return;
-      }
+    if (cfg.surgeWindow && (p5.surgeWarning || p5.surgeActive)) {
+      AudioEngine.errorBuzz();
+      showAlert(p5.surgeActive ? "SURGE ACTIVE — WAIT FOR SAFE WINDOW" : "SURGE WARNING — WAIT FOR SAFE WINDOW", "error", 1.8);
+      return;
     }
     if (circuit.temperature < circuit.matchMinTemp || circuit.temperature > circuit.matchMaxTemp) {
       AudioEngine.errorBuzz();
@@ -1539,13 +2128,14 @@
     circuit.active = true;
     p5.expectedCircuit += 1;
     p5.liveScore = (p5.liveScore || 0) + Math.round(500 - Math.abs(circuit.temperature - circuit.targetTemp) * 35);
-    p5.selectedCircuit = Math.min(p5.expectedCircuit, p5.circuits.length - 1);
+    const nextCircuitIndex = getPhase5ExpectedCircuitIndex(cfg, p5);
+    p5.selectedCircuit = nextCircuitIndex === undefined ? p5.circuits.length - 1 : nextCircuitIndex;
     AudioEngine.circuitActivate();
     showAlert(`${circuit.name} ACTIVATED`, "match", 1.8);
     spawnSparks(240 + circuit.index * 360, 300, 24, circuit.index % 2 ? "#ff7b00" : "#00e5ff");
     updateHUD();
 
-    if (p5.expectedCircuit === p5.circuits.length && state.activePhaseKey !== "5-20") {
+    if (p5.expectedCircuit === p5.circuits.length && !cfg.requiresFinalRelay) {
       beginPhase5Completion();
     } else if (p5.expectedCircuit === p5.circuits.length) {
       showAlert("ALL BUSES ONLINE — ENGAGE FINAL RELAY WITH SPACE", "match", 3.0);
@@ -1845,6 +2435,19 @@
     const count = p5.circuits.length;
     const positions = count === 1 ? [600] : count === 2 ? [350, 850] : [230, 600, 970];
     const relay = { x: 600, y: 295 };
+    const expectedCircuitIndex = getPhase5ExpectedCircuitIndex(cfg, p5);
+
+    (cfg.safeZones || []).forEach((zone) => {
+      ctx.fillStyle = "rgba(0, 255, 136, 0.1)";
+      ctx.fillRect(zone.min, GAME_META.floorY - 43, zone.max - zone.min, 43);
+      ctx.strokeStyle = "rgba(0, 255, 136, 0.65)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(zone.min, GAME_META.floorY - 43, zone.max - zone.min, 43);
+      ctx.fillStyle = "#78ffba";
+      ctx.font = "bold 11px Consolas";
+      ctx.textAlign = "center";
+      ctx.fillText("WIND SHELTER", (zone.min + zone.max) / 2, GAME_META.floorY - 48);
+    });
 
     ctx.save();
     ctx.fillStyle = "#8ea5c8";
@@ -1858,7 +2461,8 @@
     p5.circuits.forEach((circuit, index) => {
       const x = positions[index];
       const selected = index === p5.selectedCircuit;
-      const ready = circuit.temperature >= circuit.matchMinTemp && circuit.temperature <= circuit.matchMaxTemp;
+      const inRange = circuit.temperature >= circuit.matchMinTemp && circuit.temperature <= circuit.matchMaxTemp;
+      const ready = index === expectedCircuitIndex && inRange && p5.tokensCollected >= cfg.requiredTokens && !p5.surgeWarning && !p5.surgeActive;
       const color = circuit.active ? "#00ff88" : index % 2 === 0 ? "#00e5ff" : "#ff7b00";
 
       ctx.save();
@@ -1873,7 +2477,8 @@
       ctx.textAlign = "left";
       ctx.fillStyle = color;
       ctx.font = "bold 15px Consolas";
-      ctx.fillText(`${index + 1}. ${circuit.name}`, x - 100, 163);
+      const sequenceNumber = getPhase5ActivationOrder(cfg).indexOf(index) + 1;
+      ctx.fillText(`${sequenceNumber}. ${circuit.name}`, x - 100, 163);
       ctx.fillStyle = "#e8f1ff";
       ctx.font = "bold 23px Consolas";
       ctx.fillText(`${circuit.temperature.toFixed(1)}°C`, x - 100, 197);
@@ -1931,21 +2536,23 @@
     ctx.fillText("FINAL RELAY", relay.x, relay.y - 5);
     ctx.fillText(p5.finalRelayOnline ? "ONLINE" : "STANDBY", relay.x, relay.y + 17);
 
-    const pulse = 14 + Math.sin(state.elapsedTime * 6) * 3;
-    ctx.save();
-    ctx.translate(p5.tokenX, GAME_META.floorY - 94);
-    ctx.rotate(state.elapsedTime * 1.8);
-    ctx.shadowColor = "#ffd500";
-    ctx.shadowBlur = 22;
-    ctx.fillStyle = "#ffd500";
-    ctx.beginPath();
-    ctx.moveTo(0, -pulse);
-    ctx.lineTo(pulse * 0.72, 0);
-    ctx.lineTo(0, pulse);
-    ctx.lineTo(-pulse * 0.72, 0);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
+    if (p5.tokensCollected < cfg.requiredTokens) {
+      const pulse = 14 + Math.sin(state.elapsedTime * 6) * 3;
+      ctx.save();
+      ctx.translate(p5.tokenX, GAME_META.floorY - 94);
+      ctx.rotate(state.elapsedTime * 1.8);
+      ctx.shadowColor = "#ffd500";
+      ctx.shadowBlur = 22;
+      ctx.fillStyle = "#ffd500";
+      ctx.beginPath();
+      ctx.moveTo(0, -pulse);
+      ctx.lineTo(pulse * 0.72, 0);
+      ctx.lineTo(0, pulse);
+      ctx.lineTo(-pulse * 0.72, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
 
     const playerY = GAME_META.floorY - 58;
     ctx.fillStyle = "#b6d5f5";
@@ -1958,15 +2565,21 @@
     ctx.fillRect(p5.playerX - 12, playerY - 5, 9, 5);
     ctx.fillRect(p5.playerX + 3, playerY - 5, 9, 5);
 
-    ctx.fillStyle = p5.surgeActive ? "#ff3b5c" : "#00ff88";
+    ctx.fillStyle = p5.surgeActive || p5.surgeWarning ? "#ff3b5c" : "#00ff88";
     ctx.font = "bold 16px Consolas";
     ctx.textAlign = "right";
-    ctx.fillText(cfg.surgeWindow ? (p5.surgeActive ? "SURGE ACTIVE · WAIT" : "SURGE SAFE WINDOW") : "WIND CONTROL", W - 65, 72);
+    const circuitPowerState = p5.surgeActive
+      ? `SURGE ACTIVE · ${p5.surgeRemaining.toFixed(1)}s`
+      : p5.surgeWarning
+        ? `WARNING · ${p5.surgeRemaining.toFixed(1)}s`
+        : `SAFE · ${p5.surgeRemaining.toFixed(1)}s`;
+    ctx.fillText(cfg.surgeWindow ? circuitPowerState : cfg.safeZones ? "WIND · SHELTERS" : "WIND CONTROL", W - 65, 72);
     ctx.fillStyle = "#8ea5c8";
     ctx.font = "13px Consolas";
     ctx.fillText(`WIND ${p5.wind >= 0 ? "+" : ""}${Math.round(p5.wind)}`, W - 65, 94);
     ctx.textAlign = "left";
-    ctx.fillText("A / D TEMPERATURE · TAB SELECT · SPACE ACTIVATE", 65, 425);
+    const shelterLabel = cfg.safeZones ? (p5.playerInSafeZone ? "SHELTERED" : "EXPOSED") : "WIND CONTROL";
+    ctx.fillText(`${shelterLabel} · A / D TEMPERATURE · TAB SELECT · SPACE ACTIVATE`, 65, 425);
     drawSparks();
   }
 
@@ -2141,7 +2754,7 @@
 
     dom.hudGameTitle.textContent = GAME_META.title;
     dom.hudLevel.textContent = `LEVEL ${cfg.level}`;
-    dom.hudPhase.textContent = state.activePhaseKey.startsWith("5-") ? `STAGE ${cfg.phase}` : `PHASE ${cfg.phase}`;
+    dom.hudPhase.textContent = state.activePhaseKey.startsWith("5-") ? `STAGE ${cfg.stageNumber || cfg.phase}` : `PHASE ${cfg.phase}`;
     dom.hudCurrentTemp.textContent = `${temp.toFixed(1)}°C`;
     dom.hudStripAngle.textContent = `${state.stripAngle.toFixed(1)}°`;
 
@@ -2421,6 +3034,8 @@
     const p5 = state.phase5;
     const circuit = p5.circuits[p5.selectedCircuit] || p5.circuits[0];
     if (!circuit) return;
+    const expectedCircuitIndex = getPhase5ExpectedCircuitIndex(cfg, p5);
+    const inTemperatureRange = circuit.temperature >= circuit.matchMinTemp && circuit.temperature <= circuit.matchMaxTemp;
 
     const span = circuit.maxTemp - circuit.minTemp;
     const fill = Math.max(0, Math.min(100, ((circuit.temperature - circuit.minTemp) / span) * 100));
@@ -2438,10 +3053,19 @@
     if (circuit.active) {
       dom.p5CircuitStatus.classList.add("status-text-matched");
       dom.p5CircuitStatus.textContent = "ACTIVATED";
-    } else if (p5.selectedCircuit !== p5.expectedCircuit) {
+    } else if (p5.selectedCircuit !== expectedCircuitIndex) {
       dom.p5CircuitStatus.classList.add("status-text-locked");
       dom.p5CircuitStatus.textContent = "OUT OF ORDER";
-    } else if (circuit.temperature >= circuit.matchMinTemp && circuit.temperature <= circuit.matchMaxTemp) {
+    } else if (p5.tokensCollected < cfg.requiredTokens) {
+      dom.p5CircuitStatus.classList.add("status-text-locked");
+      dom.p5CircuitStatus.textContent = "NEED TOKENS";
+    } else if (p5.surgeWarning) {
+      dom.p5CircuitStatus.classList.add("status-text-error");
+      dom.p5CircuitStatus.textContent = "SURGE WARNING";
+    } else if (p5.surgeActive) {
+      dom.p5CircuitStatus.classList.add("status-text-error");
+      dom.p5CircuitStatus.textContent = "SURGE ACTIVE";
+    } else if (inTemperatureRange) {
       dom.p5CircuitStatus.classList.add("status-text-matched");
       dom.p5CircuitStatus.textContent = "READY";
     } else {
@@ -2453,18 +3077,30 @@
     p5.circuits.forEach((item, index) => {
       const row = document.createElement("span");
       row.className = `p5-circuit-chip${index === p5.selectedCircuit ? " selected" : ""}${item.active ? " active" : ""}`;
-      row.textContent = `${index + 1}. ${item.name}: ${item.active ? "ONLINE" : `${item.temperature.toFixed(0)}°C`}`;
+      const step = getPhase5ActivationOrder(cfg).indexOf(index) + 1;
+      row.textContent = `${step}. ${item.name}: ${item.active ? "ONLINE" : `${item.temperature.toFixed(0)}°C`}`;
       dom.p5CircuitList.appendChild(row);
     });
 
     dom.p5Score.textContent = `SCORE: ${state.cumulativeScore + (p5.liveScore || 0)}`;
+    dom.p5TimerStatus.classList.toggle("hidden", !cfg.timeLimit);
+    if (cfg.timeLimit) {
+      dom.p5TimerStatus.textContent = `TIME ${Math.ceil(p5.timeRemaining)}s`;
+      dom.p5TimerStatus.className = `telemetry-value ${p5.timeRemaining <= 15 ? "status-text-error" : "status-text-matched"}`;
+    }
     dom.p5RunStatus.textContent = `TOKENS ${p5.tokensCollected} / ${cfg.requiredTokens} · ${p5.expectedCircuit}/${p5.circuits.length} ONLINE`;
     dom.p5RunStatus.className = `telemetry-value ${p5.finalRelayOnline ? "status-text-matched" : "status-text-locked"}`;
+    dom.p5SurgeTrack.classList.toggle("hidden", !cfg.surgeWindow);
+    dom.p5SurgeFill.style.width = `${Math.max(0, Math.min(100, p5.surgeProgress * 100)).toFixed(1)}%`;
+    dom.p5SurgeTrack.setAttribute("aria-valuenow", `${Math.round(p5.surgeProgress * 100)}`);
     if (cfg.surgeWindow) {
-      dom.p5WindStatus.textContent = `${p5.surgeActive ? "SURGE" : "SAFE WINDOW"} · WIND ${p5.wind >= 0 ? "+" : ""}${Math.round(p5.wind)}`;
-      dom.p5WindStatus.className = `telemetry-sub ${p5.surgeActive ? "status-text-error" : "status-text-matched"}`;
+      const surgeLabel = p5.surgeActive ? "SURGE" : p5.surgeWarning ? "WARNING" : "SAFE WINDOW";
+      const hazardNumber = p5.surgeWindowCount > 1 ? ` ${p5.surgeWindowIndex || p5.surgeWindowCount}/${p5.surgeWindowCount}` : "";
+      dom.p5WindStatus.textContent = `${surgeLabel}${hazardNumber} ${p5.surgeRemaining.toFixed(1)}s · WIND ${p5.wind >= 0 ? "+" : ""}${Math.round(p5.wind)}${p5.playerInSafeZone ? " · SHELTER" : ""}`;
+      dom.p5WindStatus.className = `telemetry-sub ${p5.surgeActive || p5.surgeWarning ? "status-text-error" : "status-text-matched"}`;
     } else {
-      dom.p5WindStatus.textContent = `WIND ${Math.round(p5.wind)} · ${p5.wind === 0 ? "CALM" : "ACTIVE"}`;
+      const windLabel = p5.playerInSafeZone ? "SAFE ZONE" : p5.wind === 0 ? "CALM" : "EXPOSED";
+      dom.p5WindStatus.textContent = `WIND ${Math.round(p5.wind)} · ${windLabel}`;
       dom.p5WindStatus.className = "telemetry-sub";
     }
   }
@@ -2620,17 +3256,15 @@
       PHASE_REGISTRY["1-4"].unlocked = true;
       startPhase("1-4");
     } else if (state.completedPhaseKey === "1-4") {
-      PHASE_REGISTRY["5-17"].unlocked = true;
-      startPhase("5-17");
-    } else if (state.completedPhaseKey === "5-17") {
-      PHASE_REGISTRY["5-18"].unlocked = true;
-      startPhase("5-18");
-    } else if (state.completedPhaseKey === "5-18") {
-      PHASE_REGISTRY["5-19"].unlocked = true;
-      startPhase("5-19");
-    } else if (state.completedPhaseKey === "5-19") {
-      PHASE_REGISTRY["5-20"].unlocked = true;
-      startPhase("5-20");
+      PHASE_REGISTRY["5-5"].unlocked = true;
+      startPhase("5-5");
+    } else if (state.completedPhaseKey.startsWith("5-")) {
+      const completedCfg = PHASE_REGISTRY[state.completedPhaseKey];
+      const nextKey = `5-${completedCfg.stageNumber + 1}`;
+      if (PHASE_REGISTRY[nextKey]) {
+        PHASE_REGISTRY[nextKey].unlocked = true;
+        startPhase(nextKey);
+      }
     } else {
       PHASE_REGISTRY["1-5"].unlocked = true;
       state.activePhaseKey = "1-5";
@@ -2765,6 +3399,127 @@
   // --------------------------------------------------------------------------
   // 11. 2D Industrial Canvas Renderer (Phases 1, 2, 3 & 4 Environments)
   // --------------------------------------------------------------------------
+  function drawTitleBackground(W, H) {
+    const background = ctx.createLinearGradient(0, 0, W, H);
+    background.addColorStop(0, "#040811");
+    background.addColorStop(0.52, "#071629");
+    background.addColorStop(1, "#090c18");
+    ctx.fillStyle = background;
+    ctx.fillRect(0, 0, W, H);
+
+    const glow = ctx.createRadialGradient(790, 290, 12, 790, 290, 420);
+    glow.addColorStop(0, "rgba(0, 229, 255, 0.16)");
+    glow.addColorStop(0.48, "rgba(0, 102, 153, 0.07)");
+    glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(300, 0, W - 300, H);
+
+    ctx.save();
+    ctx.strokeStyle = "rgba(94, 143, 183, 0.08)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= W; x += 48) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, H);
+      ctx.stroke();
+    }
+    for (let y = 0; y <= H; y += 48) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    drawTitleCircuitPath(
+      [{ x: -30, y: 440 }, { x: 310, y: 440 }, { x: 470, y: 330 }, { x: 720, y: 330 }, { x: 875, y: 190 }, { x: 1230, y: 190 }],
+      "#00dfff",
+      0
+    );
+    drawTitleCircuitPath(
+      [{ x: -30, y: 510 }, { x: 220, y: 510 }, { x: 395, y: 395 }, { x: 625, y: 395 }, { x: 805, y: 495 }, { x: 1230, y: 495 }],
+      "#ff7b32",
+      0.48
+    );
+
+    const coreX = 790;
+    const coreY = 292;
+    const pulse = 1 + Math.sin(state.elapsedTime * 2.4) * 0.07;
+    ctx.save();
+    ctx.translate(coreX, coreY);
+    ctx.scale(pulse, pulse);
+    ctx.strokeStyle = "rgba(0, 229, 255, 0.28)";
+    ctx.lineWidth = 2;
+    for (let ring = 0; ring < 4; ring++) {
+      ctx.beginPath();
+      ctx.arc(0, 0, 58 + ring * 22, -0.75, Math.PI * 1.58);
+      ctx.stroke();
+    }
+    ctx.fillStyle = "rgba(0, 229, 255, 0.12)";
+    ctx.beginPath();
+    ctx.arc(0, 0, 35, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#7cefff";
+    ctx.shadowColor = "#00dfff";
+    ctx.shadowBlur = 24;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(0, 0, 24, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = "#e9ffff";
+    ctx.beginPath();
+    ctx.arc(0, 0, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    for (let i = 0; i < 26; i++) {
+      const x = (i * 193 + state.elapsedTime * (18 + i % 4 * 5)) % W;
+      const y = 70 + ((i * 89) % 450) + Math.sin(state.elapsedTime * 1.5 + i) * 8;
+      const alpha = 0.18 + (Math.sin(state.elapsedTime * 2 + i * 0.8) + 1) * 0.17;
+      ctx.fillStyle = `rgba(128, 222, 255, ${alpha})`;
+      ctx.fillRect(x, y, i % 5 === 0 ? 3 : 2, i % 5 === 0 ? 3 : 2);
+    }
+  }
+
+  function drawTitleCircuitPath(points, color, phase) {
+    ctx.save();
+    ctx.strokeStyle = `${color}55`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, points[0].y);
+    points.slice(1).forEach((point) => ctx.lineTo(point.x, point.y));
+    ctx.stroke();
+
+    let totalLength = 0;
+    const segments = [];
+    for (let i = 1; i < points.length; i++) {
+      const start = points[i - 1];
+      const end = points[i];
+      const length = Math.hypot(end.x - start.x, end.y - start.y);
+      segments.push({ start, end, length });
+      totalLength += length;
+    }
+
+    const distance = ((state.elapsedTime * 190 + phase * totalLength) % totalLength + totalLength) % totalLength;
+    let remaining = distance;
+    for (const segment of segments) {
+      if (remaining <= segment.length) {
+        const ratio = remaining / segment.length;
+        const x = segment.start.x + (segment.end.x - segment.start.x) * ratio;
+        const y = segment.start.y + (segment.end.y - segment.start.y) * ratio;
+        ctx.fillStyle = "#f4ffff";
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 20;
+        ctx.beginPath();
+        ctx.arc(x, y, 5, 0, Math.PI * 2);
+        ctx.fill();
+        break;
+      }
+      remaining -= segment.length;
+    }
+    ctx.restore();
+  }
+
   function renderScene() {
     const W = GAME_META.canvasWidth;
     const H = GAME_META.canvasHeight;
@@ -2776,7 +3531,9 @@
       ctx.translate(dx, dy);
     }
 
-    if (state.activePhaseKey.startsWith("5-")) {
+    if (state.mode === "START") {
+      drawTitleBackground(W, H);
+    } else if (state.activePhaseKey.startsWith("5-")) {
       drawPhase5Scene(W, H);
     } else if (state.activePhaseKey === "1-4") {
       drawPhase4Scene(W, H);

@@ -2,6 +2,10 @@
 
 **Conduit Bimetallic** is a 2D Action-Puzzle game built with pure **HTML5 Canvas**, **CSS3**, and **Vanilla JavaScript** (zero external libraries), architected around `PHASE_REGISTRY` to support 5 levels and 20 phases.
 
+## Main Menu
+
+The animated title screen offers **Play Game** (starts Stage 1), **Level Select** (only implemented and unlocked stages can be entered), **How to Play**, and **Credits**. Returning to the menu preserves the current cumulative score and progression unlocks for the current browser session. Stages without a registry implementation appear as unavailable in Level Select.
+
 ## Project Structure
 
 - `index.html` — Responsive industrial HUD, Canvas viewport, phase-aware tutorial panel, dynamic controls bar, and menu overlays.

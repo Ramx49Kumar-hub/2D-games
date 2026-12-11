@@ -96,6 +96,46 @@ Energize Circuit A, then Circuit B, and bring the Main Relay online. Phase 5 is 
 
 ---
 
+## Level 2: Stages 5–8
+
+### Controls (Stages 5–8)
+| Key | Action |
+| --- | --- |
+| `LEFT` / `RIGHT` Arrow | Move technician and collect moving energy tokens (Stages 7–8) |
+| `A` / `D` | Cool / heat the selected strip (`1°C` per tap; hold for smooth tuning) |
+| `TAB` | Select the next circuit strip |
+| `SPACE` | Latch the selected strip in its green target range |
+| `ESC` | Pause / resume |
+
+### Stage Descriptions
+1. **Stage 5 — Multiple Strips (Beginner Thermal Puzzle):** Tune and latch two independent strips in sequence: **North Strip** (`66°C–70°C`, target `68°C`) and **South Strip** (`92°C–96°C`, target `94°C`).
+2. **Stage 6 — Temperature Balance (Multi-Zone Thermal Challenge):** Balance three buses across distinct thermal ranges in order: **Cool Bus** (`56°C–60°C`), **Mid Bus** (`80°C–84°C`), and **Hot Bus** (`104°C–108°C`).
+3. **Stage 7 — Energy Tokens (Two-Step Circuit Puzzle):** Step 1: Move with `LEFT` / `RIGHT` to collect `3` moving energy tokens (`SPACE` stays locked until all tokens are collected). Step 2: Tune the **Token Gate** to `76°C–80°C` (target `78°C`) and press `SPACE` to complete.
+4. **Stage 8 — Wind Challenge (Combined Mechanics):** Navigate crosswind using the green **Wind Shelter** bays to collect `3` moving tokens, tune **Leeward Bus** (`70°C–74°C`) and **Crosswind Bus** (`96°C–100°C`) in order, and activate only during **SAFE** timing windows (avoiding `WARNING` and `SURGE`).
+
+Completing each stage updates **Level Select** (`COMPLETED` / `AVAILABLE` / `LOCKED`), adds to the cumulative score, and unlocks the next stage in sequence (`Stage 5 -> 6 -> 7 -> 8 -> 9`).
+
+---
+
+## Level 3: Stages 9–12
+
+### Controls (Stages 9–12)
+| Key | Action |
+| --- | --- |
+| `LEFT` / `RIGHT` Arrow | Move technician and collect wind-shifted energy tokens (Stages 10–12) |
+| `A` / `D` | Cool / heat the selected bus (`1°C` per tap; hold for smooth tuning) |
+| `TAB` | Select the next bus |
+| `SPACE` | Activate the selected bus in range (only during `SAFE` windows on surge stages) |
+| `ESC` | Pause / resume |
+
+### Stage Descriptions
+1. **Stage 9 — First Electrical Surge:** Tune **Surge Bus** to `82°C–86°C` (target `84°C`), watch the `SAFE` / `WARNING` / `SURGE` countdown bar, and activate only during `SAFE` windows.
+2. **Stage 10 — Safe Timing:** Collect `1` moving timing token in light crosswind (`10`), then tune and activate **Entry Bus** (`72°C–76°C`) and **Timing Bus** (`100°C–104°C`) in order during `SAFE` windows.
+3. **Stage 11 — Combined Challenges:** Collect `2` wind-shifted tokens (`windStrength: 28`), then tune and latch **West Bus** (`64°C–68°C`) and **East Bus** (`94°C–98°C`) in sequence.
+4. **Stage 12 — Advanced Circuit:** Combines crosswind (`34`), `2` moving tokens, `SAFE` / `WARNING` / `SURGE` timing, three thermal ranges (`North 62–66°C`, `Center 86–90°C`, `South 110–114°C`), and a non-linear activation sequence (**Center → North → South**). Completing Stage 12 unlocks Stage 13 (Level 4).
+
+---
+
 ## Phase 5: Final Circuit (Stages 17–20)
 
 ### Controls

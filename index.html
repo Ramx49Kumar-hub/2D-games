@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Conduit Bimetallic — Level 1 · Phase 1</title>
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
   <div id="appShell" class="app-shell menu-active">
     <!-- Top Industrial HUD Bar -->
@@ -29,7 +31,8 @@
             <span class="telemetry-label">TEMPERATURE METER</span>
             <span id="hudCurrentTemp" class="telemetry-value temp-cool">24.0°C</span>
           </div>
-          <div id="hudTempTrack" class="temp-meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="120" aria-valuenow="24">
+          <div id="hudTempTrack" class="temp-meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="120"
+            aria-valuenow="24">
             <div id="hudTempTargetZone" class="temp-target-zone" title="Target Zone: 73°C - 77°C"></div>
             <div id="hudTempFill" class="temp-meter-fill" style="width: 20%;"></div>
             <div id="hudTempTargetPin" class="temp-target-pin" title="Required: 75°C"></div>
@@ -75,7 +78,8 @@
             <span id="p4TempA" class="telemetry-value temp-cool">25.0°C</span>
           </div>
           <div class="temp-meter-track">
-            <div id="p4ZoneA" class="temp-target-zone" aria-label="Circuit A valid range: 73°C to 77°C" title="Valid range: 73°C–77°C" style="left: 60%; width: 3.8%;"></div>
+            <div id="p4ZoneA" class="temp-target-zone" aria-label="Circuit A valid range: 73°C to 77°C"
+              title="Valid range: 73°C–77°C" style="left: 60%; width: 3.8%;"></div>
             <div id="p4FillA" class="temp-meter-fill p4-fill-blue" style="width: 14.3%;"></div>
           </div>
           <div class="p4-subrow">
@@ -90,7 +94,8 @@
             <span id="p4TempB" class="telemetry-value temp-cool">25.0°C</span>
           </div>
           <div class="temp-meter-track">
-            <div id="p4ZoneB" class="temp-target-zone" aria-label="Circuit B valid range: 98°C to 102°C" title="Valid range: 98°C–102°C" style="left: 70.4%; width: 3.2%;"></div>
+            <div id="p4ZoneB" class="temp-target-zone" aria-label="Circuit B valid range: 98°C to 102°C"
+              title="Valid range: 98°C–102°C" style="left: 70.4%; width: 3.2%;"></div>
             <div id="p4FillB" class="temp-meter-fill p4-fill-orange" style="width: 12%;"></div>
           </div>
           <div class="p4-subrow">
@@ -138,7 +143,8 @@
           <span id="p5TimerStatus" class="telemetry-value status-text-matched hidden">TIME 75s</span>
           <span id="p5RunStatus" class="telemetry-value status-text-locked">TOKENS 0 / 1</span>
           <span id="p5WindStatus" class="telemetry-sub">WIND 0</span>
-          <div id="p5SurgeTrack" class="surge-track hidden" role="progressbar" aria-label="Current electrical window time remaining" aria-valuemin="0" aria-valuemax="100">
+          <div id="p5SurgeTrack" class="surge-track hidden" role="progressbar"
+            aria-label="Current electrical window time remaining" aria-valuemin="0" aria-valuemax="100">
             <div id="p5SurgeFill" class="surge-fill"></div>
           </div>
         </div>
@@ -157,7 +163,8 @@
     <!-- Main Game Stage -->
     <main class="stage-container">
       <div class="canvas-wrapper">
-        <canvas id="gameCanvas" width="1200" height="600" tabindex="0" aria-label="Conduit Bimetallic Substation Canvas"></canvas>
+        <canvas id="gameCanvas" width="1200" height="600" tabindex="0"
+          aria-label="Conduit Bimetallic Substation Canvas"></canvas>
 
         <!-- Tutorial Instruction Panel -->
         <aside id="tutorialPanel" class="tutorial-panel" aria-live="polite">
@@ -190,7 +197,8 @@
               <div class="title-menu-copy">
                 <div class="modal-eyebrow">SUBSTATION SECTOR 01 · FINAL CONTROL NETWORK</div>
                 <h2 class="title-menu-title">G1715:<br /><span>CONDUIT BIMETALLIC</span></h2>
-                <p class="title-menu-subtitle">Restore the thermal grid. Synchronize every circuit. Bring the final relay online.</p>
+                <p class="title-menu-subtitle">Restore the thermal grid. Synchronize every circuit. Bring the final
+                  relay online.</p>
                 <div class="title-menu-readout">
                   <span class="readout-dot"></span>
                   <span>GRID STANDBY</span>
@@ -199,10 +207,14 @@
                 </div>
               </div>
               <nav class="title-menu-actions" aria-label="Main Menu Options">
-                <button id="btnStartGame" class="btn title-menu-button title-menu-play" type="button"><span>01</span> PLAY GAME <b aria-hidden="true">↗</b></button>
-                <button id="btnOpenLevelSelect" class="btn title-menu-button" type="button"><span>02</span> LEVEL SELECT <b aria-hidden="true">›</b></button>
-                <button id="btnHowToStart" class="btn title-menu-button" type="button"><span>03</span> HOW TO PLAY <b aria-hidden="true">›</b></button>
-                <button id="btnOpenCredits" class="btn title-menu-button" type="button"><span>04</span> CREDITS <b aria-hidden="true">›</b></button>
+                <button id="btnStartGame" class="btn title-menu-button title-menu-play" type="button"><span>01</span>
+                  PLAY GAME <b aria-hidden="true">↗</b></button>
+                <button id="btnOpenLevelSelect" class="btn title-menu-button" type="button"><span>02</span> LEVEL SELECT
+                  <b aria-hidden="true">›</b></button>
+                <button id="btnHowToStart" class="btn title-menu-button" type="button"><span>03</span> HOW TO PLAY <b
+                    aria-hidden="true">›</b></button>
+                <button id="btnOpenCredits" class="btn title-menu-button" type="button"><span>04</span> CREDITS <b
+                    aria-hidden="true">›</b></button>
                 <button id="btnSoundStart" class="btn btn-hud title-sound-button" type="button">SOUND: ON</button>
               </nav>
               <div class="title-menu-footer"><span>G1715 SYSTEMS</span><span>THERMAL CIRCUIT OPERATIONS</span></div>
@@ -218,7 +230,8 @@
               </div>
               <div id="levelSelectGrid" class="level-select-grid" aria-label="Available stages"></div>
               <div class="menu-view-footer">
-                <span class="menu-legend"><i class="legend-open"></i> AVAILABLE <i class="legend-locked"></i> LOCKED</span>
+                <span class="menu-legend"><i class="legend-open"></i> AVAILABLE <i class="legend-locked"></i>
+                  LOCKED</span>
                 <button id="btnLevelSelectBack" class="btn menu-back-button" type="button">← BACK</button>
               </div>
             </section>
@@ -240,7 +253,7 @@
             <div id="stageBriefingEyebrow" class="modal-eyebrow">LEVEL 2 · STAGE 5</div>
             <h2 id="stageBriefingTitle" class="modal-title neon-title">MULTIPLE STRIPS</h2>
             <p id="stageBriefingObjective" class="modal-subtitle">Tune and latch both independent strips.</p>
-            <div class="stage-briefing-controls">
+            <div id="stageBriefingControls" class="stage-briefing-controls">
               <span><kbd>A</kbd>/<kbd>D</kbd> Tune selected strip</span>
               <span><kbd>TAB</kbd> Select next strip</span>
               <span><kbd>SPACE</kbd> Activate in range</span>
@@ -257,7 +270,8 @@
           <div class="modal-card">
             <div class="modal-eyebrow text-green">THERMAL GRID SAFE · ATTEMPT ENDED</div>
             <h2 id="stageFailureTitle" class="modal-title">TIME EXPIRED</h2>
-            <p id="stageFailureMessage" class="modal-subtitle">The stage timer reached zero. Restart to try the circuit again.</p>
+            <p id="stageFailureMessage" class="modal-subtitle">The stage timer reached zero. Restart to try the circuit
+              again.</p>
             <div class="modal-actions-row">
               <button id="btnFailureRestart" class="btn btn-cta" type="button">Restart Stage</button>
               <button id="btnFailureMenu" class="btn btn-secondary" type="button">Main Menu</button>
@@ -284,32 +298,64 @@
         <!-- How to Play Overlay -->
         <section id="overlayHowTo" class="game-overlay" aria-label="How to Play">
           <div class="modal-card howto-card">
-            <div id="howToEyebrow" class="modal-eyebrow">OPERATING MANUAL · LEVEL 1</div>
+            <div class="howto-header-row">
+              <div id="howToEyebrow" class="modal-eyebrow">OPERATING MANUAL · LEVEL 1</div>
+              <span id="howToPageIndicator" class="tutorial-step">1 / 7</span>
+            </div>
             <h2 class="modal-title">HOW TO PLAY</h2>
-            <div class="howto-grid">
+            <div id="howToGrid" class="howto-grid howto-paged">
               <div class="howto-block">
                 <h3>Phase 1: Substation Intro</h3>
-                <p>Use <kbd>←</kbd>/<kbd>→</kbd> to move, <kbd>A</kbd>/<kbd>D</kbd> to bend the strip until <strong>73°C–77°C</strong>, <kbd>E</kbd> to scan, and <kbd>SPACE</kbd> to activate the circuit latch.</p>
+                <p>Use <kbd>←</kbd>/<kbd>→</kbd> to move, <kbd>A</kbd>/<kbd>D</kbd> to bend the strip until
+                  <strong>73°C–77°C</strong>, <kbd>E</kbd> to scan, and <kbd>SPACE</kbd> to activate the circuit latch.
+                </p>
               </div>
               <div class="howto-block">
                 <h3>Phase 2: Bimetallic Bending</h3>
-                <p>Heating (<kbd>↑</kbd>) bends the copper/invar strip right; cooling (<kbd>↓</kbd>) bends it left. Smoothly align the strip with the <strong>30.0°</strong> target marker and press <kbd>SPACE</kbd> to verify.</p>
+                <p>Heating (<kbd>↑</kbd>) bends the copper/invar strip right; cooling (<kbd>↓</kbd>) bends it left.
+                  Smoothly align the strip with the <strong>30.0°</strong> target marker and press <kbd>SPACE</kbd> to
+                  verify.</p>
               </div>
               <div class="howto-block">
                 <h3>Phase 3: Heat Threshold</h3>
-                <p>Use <kbd>↑</kbd>/<kbd>↓</kbd> to heat the strip to <strong>98°C–102°C</strong> (target <strong>100°C</strong>) and press <kbd>SPACE</kbd> to activate.</p>
+                <p>Use <kbd>↑</kbd>/<kbd>↓</kbd> to heat the strip to <strong>98°C–102°C</strong> (target
+                  <strong>100°C</strong>) and press <kbd>SPACE</kbd> to activate.
+                </p>
               </div>
               <div class="howto-block">
                 <h3>Phase 4: First Circuit Challenge</h3>
-                <p>Keep Circuit A selected and adjust it with <kbd>A</kbd>/<kbd>D</kbd> to <strong>75°C</strong>, then activate it first. Switch with <kbd>TAB</kbd>, adjust Circuit B (<kbd>←</kbd>/<kbd>→</kbd>) to <strong>100°C</strong>, activate it, then press <kbd>SPACE</kbd> again for the <strong>Main Relay</strong>.</p>
+                <p>Keep Circuit A selected and adjust it with <kbd>A</kbd>/<kbd>D</kbd> to <strong>75°C</strong>, then
+                  activate it first. Switch with <kbd>TAB</kbd>, adjust Circuit B (<kbd>←</kbd>/<kbd>→</kbd>) to
+                  <strong>100°C</strong>, activate it, then press <kbd>SPACE</kbd> again for the <strong>Main
+                    Relay</strong>.
+                </p>
+              </div>
+              <div class="howto-block">
+                <h3>Level 2: Stages 5–8</h3>
+                <p><strong>Stage 5:</strong> Tune North &amp; South strips in order. <strong>Stage 6:</strong> Balance
+                  Cool, Mid &amp; Hot buses. <strong>Stage 7:</strong> Collect 3 moving tokens
+                  (<kbd>←</kbd>/<kbd>→</kbd>), then latch Token Gate. <strong>Stage 8:</strong> Cross wind with
+                  shelters, collect 3 tokens, and latch during <strong>SAFE</strong> windows.</p>
+              </div>
+              <div class="howto-block">
+                <h3>Level 3: Stages 9–12</h3>
+                <p><strong>Stage 9:</strong> Latch Surge Bus during <strong>SAFE</strong>. <strong>Stage 10:</strong>
+                  Collect 1 token and latch 2 buses between surges. <strong>Stage 11:</strong> Collect 2 wind-shifted
+                  tokens and tune 2 buses. <strong>Stage 12:</strong> Collect 2 tokens in wind and latch <strong>Center
+                    → North → South</strong> during <strong>SAFE</strong> windows.</p>
               </div>
               <div class="howto-block">
                 <h3>Phase 5: Final Circuit</h3>
-                <p>Move with <kbd>←</kbd>/<kbd>→</kbd> to collect energy tokens. Use <kbd>TAB</kbd> to select a bus, <kbd>A</kbd>/<kbd>D</kbd> to tune it, and <kbd>SPACE</kbd> to activate in order. Stages 19–20 add a cycling surge window; activate during SAFE.</p>
+                <p>Move with <kbd>←</kbd>/<kbd>→</kbd> to collect energy tokens. Use <kbd>TAB</kbd> to select a bus,
+                  <kbd>A</kbd>/<kbd>D</kbd> to tune it, and <kbd>SPACE</kbd> to activate in order. Stages 19–20 add a
+                  cycling surge window; activate during SAFE.
+                </p>
               </div>
             </div>
             <div class="modal-actions-row">
-              <button id="btnCloseHowTo" class="btn btn-cta" type="button">Back</button>
+              <button id="btnHowToPrev" class="btn btn-secondary" type="button">Previous</button>
+              <button id="btnHowToNext" class="btn btn-cta" type="button">Next</button>
+              <button id="btnCloseHowTo" class="btn btn-secondary" type="button">BACK TO MENU</button>
             </div>
           </div>
         </section>
@@ -319,7 +365,8 @@
           <div class="modal-card complete-card">
             <div id="completeEyebrow" class="modal-eyebrow text-green">CIRCUIT ONLINE · SUBSTATION STABILIZED</div>
             <h2 id="completeTitle" class="modal-title complete-title">PHASE 1 COMPLETED</h2>
-            <p id="completeSubtitle" class="modal-subtitle">Plasma conduit synchronized and circuit latch engaged cleanly.</p>
+            <p id="completeSubtitle" class="modal-subtitle">Plasma conduit synchronized and circuit latch engaged
+              cleanly.</p>
             <div class="score-panel">
               <div class="score-row">
                 <span id="scorePrecisionLabel">Thermal Precision Bonus</span>
@@ -352,10 +399,13 @@
           <div class="modal-card phase2-card">
             <div class="modal-eyebrow text-green">FINAL RELAY ONLINE · ALL STAGES COMPLETE</div>
             <h2 class="modal-title neon-title">G1715 COMPLETED</h2>
-            <p class="modal-subtitle">Congratulations. Every final circuit is synchronized and the main relay is stable.</p>
+            <p class="modal-subtitle">Congratulations. Every final circuit is synchronized and the main relay is stable.
+            </p>
             <div class="score-panel final-score-panel">
-              <div class="score-row"><span>FINAL SCORE</span><strong id="phase5CarryScore" class="score-total-value">0</strong></div>
-              <div class="score-row"><span>COMPLETED STAGES</span><strong id="phase5CompletedStages">17 · 18 · 19 · 20</strong></div>
+              <div class="score-row"><span>FINAL SCORE</span><strong id="phase5CarryScore"
+                  class="score-total-value">0</strong></div>
+              <div class="score-row"><span>COMPLETED STAGES</span><strong id="phase5CompletedStages">17 · 18 · 19 ·
+                  20</strong></div>
             </div>
             <div class="modal-actions-row">
               <button id="btnReplayFromPhase5" class="btn btn-secondary" type="button">Play Again</button>
@@ -406,4 +456,5 @@
 
   <script src="game.js"></script>
 </body>
+
 </html>

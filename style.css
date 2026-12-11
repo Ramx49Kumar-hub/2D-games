@@ -776,6 +776,8 @@ body {
 
 .howto-card {
   width: min(680px, 100%);
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
   text-align: left;
 }
 
@@ -1149,6 +1151,15 @@ body {
   box-shadow: 0 0 14px rgba(0, 229, 255, 0.16);
 }
 
+.stage-select-entry.stage-completed {
+  border-color: rgba(0, 255, 136, 0.52);
+  background: rgba(0, 62, 40, 0.38);
+}
+
+.stage-select-entry.stage-completed .stage-entry-number {
+  color: var(--neon-green);
+}
+
 .stage-select-entry.stage-locked {
   opacity: 0.64;
   cursor: not-allowed;
@@ -1333,6 +1344,33 @@ body {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+.howto-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.howto-paged {
+  grid-template-columns: 1fr;
+}
+
+.howto-paged .howto-block {
+  display: none;
+  min-height: 112px;
+}
+
+.howto-paged .howto-block.active-page {
+  display: block;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
 /* How to Play Grid */
